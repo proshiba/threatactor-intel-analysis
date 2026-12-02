@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-11-15T01:31:58Z",
+  "generated_at": "2026-12-02T01:40:00Z",
   "purpose": "既存プロファイルへ帰属できないが、将来いずれかのアクターへつながる可能性があるクラスタの継続観察台帳。profiles/ 配下ではないためUIには出ない。証拠が揃った時点でプロファイルへ昇格させるか、既存プロファイルへ統合する。",
   "promotion_policy": {
     "ui_visibility": "ui/build_data.py と ui/build_portal_index.py は profiles/<slug>/actor-profile.json のみを読む。この台帳はUIに反映されない。",
@@ -9806,6 +9806,30 @@
           "indicators": "ファイルハッシュ、ファイルパス、およびネットワーク指標（C2アドレス 185.186.245[.]144、fastcdn[.]bar を含む）。",
           "summary": "オープンソースのAIペネトレーションテスト自動化プラットフォーム CyberStrikeAI が実際の攻撃に用いられた事例の報告。LLMオーケストレータが行動を計画しツールを選択する。標的はアフリカとラテンアメリカの複数国の教育分野の組織。あるインシデントではエージェント展開からドメイン管理者侵害までが3〜4日で完了した。Kaspersky は既知グループへの結び付けを否定し、中国語のコメントと中国のサービスの使用から中国語話者の運用者との関連を示唆するにとどめる。securelist.com および securelist.ru の両方で公開されたが、tech-memo daily-news には未収録。",
           "verified_by_analyst": "原文を取得して確認した（アクセス日2026-11-07）。公開日2026-11-02、CyberStrikeAI がツール／フレームワークでありアクターではないこと、既知グループへの結び付けを否定する文、中国語話者の運用者への示唆、標的がアフリカ・ラテンアメリカの教育分野であること、監視期間の記述が無いこと、3〜4日という侵害速度、IOCセクションの存在とC2の例、HexStrike AI への言及が1箇所（まとめ部分の比較）のみであること、Taiwan / BOSSAI / bossjy / OpenClaw がいずれも言及されないことを直接確認した。"
+        },
+        {
+          "observed_on": "2026-12-02",
+          "publisher": "Microsoft Threat Intelligence",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/",
+          "title": "Threat actors use AI-assisted framework to target Linux systems",
+          "published_at": "2026-12-01",
+          "source_type": "primary-report",
+          "reliability": "vendor-direct-observation",
+          "activity_period": "原文は観測の暦日を示さない。相対的な時間記述のみ（数分でenterprise-data access、13分でpeerへシェルを配置、観測活動全体が数時間以内、コンソールは「within the past month」に差し替え）。参考文献中の2026年の日付は引用のアクセス日であり観測日ではない。活動期間は unknown を維持する。",
+          "targets": "ISP（加入者記録とpeerのLinuxサーバー）がアンカー事例。ほかに政府機関（業務アプリとID基盤）、小売（Talend連携サーバー、ERPホスト、ギフトカードデータ）、通信・決済事業者、国営鉄道事業者、ビジネススクール、大学、共用ホスティング事業者。**Microsoftは、ISP以外の7件がCyberStrikeAIによる運用であることを確認していないと明記している。**",
+          "malware": [],
+          "tools": [
+            "CyberStrikeAI（AIネイティブのペネトレーションテスト基盤。ISP侵入に結び付けられる）",
+            "ARTEX（運用者が改変し「Hounded」として再ブランド）",
+            "PHP Webシェル（zz接頭辞のPHP implantを含む）",
+            "JSPコマンドエンドポイント、名称不明のネイティブ実行ファイル",
+            "ntfy.sh（出力投稿に使う公開通知サービス）",
+            "ハンティングクエリが参照する ntlmrelayx / printerbug / PetitPotam / certipy"
+          ],
+          "iocs_published": true,
+          "indicators": "ISPアンカー事例のみ（Table 5）: IP 2.26.80.51（コンソールへの接続）、domain internet-money[.]xyz、IP 78.47.123.137（実行ファイル取得とリレー先）、SHA-256 9c70b61a4c0da2dd6d8c998a52c7b60c9d4005e2e36e658e94af9f18fb4f13f1（PHP Webシェル）。他7件のIOCは掲載されず、共有インフラも特定されていないと明記。",
+          "verified_by_analyst": "原文をWebFetchで取得して確認した。本文は実行主体を命名しておらず、名称不明の「threat actor-controlled CyberStrikeAI instance」と記すのみであることを直接確認した。Storm-0940 / Storm-3358 等の名称はサイドバーの関連記事要約と参照URLに現れるだけで、本文の帰属ではない。tech-memo daily-news には未収録。",
+          "summary": "CyberStrikeAIをLinux環境への侵入に用いた運用の事例報告。ISP事例ではIOCが公開されたが、実行主体は命名されておらず、他7件との同一性もMicrosoft自身が未確認としている。"
         }
       ],
       "related_profiles": [],
@@ -11868,6 +11892,25 @@
           "iocs_published": "Microsoft 記事内のIOC表（first seen 列と『Active as of 2026-11-06』の注記付き）。tech-memo 未収録のため日次IOC CSVには存在しない。",
           "cves": [],
           "verified_by_analyst": "原文を直接取得して確認した（アクセス日2026-11-13）。公開日2026-11-06、カンボジア拠点の侵入クラスタかつ金銭目的という記述、活動開始が2026年10月であること、標的が東南アジアの金融機関中心であること、WISP / vshell / AdaptixC2 の役割、ARTEX と netcat / curl の使用、IOCの first seen レンジと active 判定日、他の命名アクターへの紐付けが無いことをいずれも原文で確認している。"
+        },
+        {
+          "observed_on": "2026-12-02",
+          "publisher": "Microsoft Threat Intelligence",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/",
+          "title": "What defenders need to know about ARTEX, the agentic AI framework threat actors abuse",
+          "published_at": "2026-11-25",
+          "source_type": "primary-report",
+          "reliability": "vendor-direct-observation",
+          "activity_period": "本記事はARTEXの悪用を観測したアクターの列挙に留まり、Storm-3358固有の活動期間を新たに明示していない。既存observationの2026-10以降・2026-11-06時点でactiveという評価を更新する情報はない。公開日2026-11-25は観測日へ転用しない。",
+          "targets": "本記事はStorm-3358固有の標的を新たに述べていない。既存observationの「金融分野、主に東南アジア」を維持する。",
+          "malware": [],
+          "tools": [
+            "ARTEX（エージェント型AI攻勢フレームワーク）"
+          ],
+          "iocs_published": false,
+          "indicators": "本記事はStorm-3358固有のIOCを掲載していない。",
+          "verified_by_analyst": "公開一覧（Microsoft Security Blog）で記事の存在と公開日を確認し、原文の該当記述をWebFetchで確認した。根拠文は「MicrosoftがARTEXの利用を観測した攻撃者には、Storm-0940、Storm-3358、Onyx Sleet、Pearl Sleet、Crystal Typhoon、Salt Typhoonが含まれる。」に対応する。tech-memo 2026-11-27にも収録されている。",
+          "summary": "ARTEX悪用アクターの一覧にStorm-3358が再掲された。既存評価を追認するのみで、新たな活動期間・標的・IOCは示されていない。"
         }
       ],
       "related_profiles": [
@@ -13347,6 +13390,436 @@
         "UAT-11587 は既存775プロファイルおよび本台帳のいずれにも存在しない。別クラスタとして登録すべきか、Talos 原文を確認したうえで次回判断する。"
       ],
       "analyst_notes": "2026-11-12の日次チェックで、一次情報源巡回（Unit 42）により新規検知した。tech-memo 未収録かつアクター名なしのため日次キューの2系統では検知不能だった事例である。Antino という同一マルウェア名が Talos の UAT-11587 報告にも現れる点を未解決として残す。"
+    },
+    {
+      "cluster_id": "unknown-cluster--inception-extortion",
+      "primary_name": "Inception（データ恐喝グループ。自称。既存 profiles/inception とは別エンティティ）",
+      "aliases": [],
+      "entity_type": "actor-cluster",
+      "status": "tracking",
+      "first_seen": "2026-10",
+      "last_seen": "2026-11-21",
+      "time_basis": "ReversingLabs原文は「active since late October 2026」と記し、ハンティング指針の起点を2026-10-21とする。lure domainの登録は2026-10-26〜2026-11-17、リークサイトの索引化は2026-11-17、被害主張の掲載は2026-11-17（5件）、AutoZone 2026-11-19、Lucid Motors 2026-11-21。first_seen は month精度の下限として2026-10、last_seen はリークサイト掲載の最終日2026-11-21を採用した。domain登録日・リークサイト掲載日は恐喝活動の観測であって侵害実行日ではない点を明記する。公開日2026-11-23は観測日へ転用していない。",
+      "tracking_detected_on": "2026-12-02",
+      "detected_via": "2026-12-02の日次チェック。daily_check.py の review-queue で `Inception` が IOC CSV の構造化actor列（structured-actor-field、74 IOC観測）から既存 profiles/inception へ scope: exact として一致した。**これは名称衝突である。** 既存 profiles/inception は MITRE ATT&CK G0100 の諜報グループ（2014年から活動、alias: Cloud Atlas / Inception Framework、主にロシアを標的）であり、本クラスタは2026年10月下旬に出現したデータ恐喝グループで別エンティティ。原文（ReversingLabs、2026-11-23公開）を直接取得して確認した。",
+      "attribution": {
+        "state": "self-named-unattributed",
+        "actor_type": "financially-motivated-data-extortion",
+        "notes": "ReversingLabs原文は「a newly emerged data-extortion group calling itself Inception」と記す。国籍・国家支援の帰属は行っていない。原文が行う帰属はクラスタ内部の結び付けのみで、lure domain群と被害組織群を単一の「coordinated adversary」の共有パイプラインへ almost certainly の確度で結んでいる。原文は ShinyHunters、The Com、Okta の O-UNC-053 のいずれにも言及しておらず、既知アクターへの対応付けを行っていない。Oktaが O-UNC-053 と Inception の継続性を評価したとする記述は tech-memo 2026-11-26 の要約が別資料から引いたものであり、本原文の主張ではない。Okta資料そのものは本走査では未取得。"
+      },
+      "observations": [
+        {
+          "observed_on": "2026-12-02",
+          "publisher": "ReversingLabs",
+          "url": "https://www.reversinglabs.com/blog/threat-researchers-notebook-sso-vishing-campaign-associated-with-emerging-inception-extortion-group",
+          "title": "Threat Researcher's Notebook: SSO Vishing Campaign Associated with Emerging 'Inception' Extortion Group",
+          "published_at": "2026-11-23",
+          "source_type": "primary-report",
+          "reliability": "vendor-direct-observation",
+          "activity_period": "原文が明示する観測: 「active since late October 2026」。ハンティング起点2026-10-21。lure domain登録は2026-10-26〜2026-11-17（Henry Scheinのlureは2026-11-08、登録は被害掲載の3〜20日前、登録時刻は18:00〜00:59 UTCに集中）。リークサイト索引化2026-11-17。侵害そのものの実行日は原文に記載がない。",
+          "targets": "リークサイトの被害主張（原文は未検証と明記）: Advanced Micro Devices、Cigna Healthcare、Henry Schein、Paychex、PepsiCo、AutoZone、Lucid Motors。lure domainが示す標的候補は数十組織に及び、Dropbox、Western Union、Riot Games、Twitch、Nintendo、Paramount、Starbucks、Reddit、Tesla、OpenAI、Anthropic等が例示される。**これらはlureの標的であって侵害確認組織ではない。**",
+          "malware": [],
+          "tools": [
+            "vishing（音声フィッシング）によるSSO認証情報窃取。メールを経由しない",
+            "法務テーマのブランド類似lure domain（MX / DKIM / DMARCレコードを持たないweb専用）",
+            "訪問者を選別するフィッシングキット。Okta または NetIQ/OpenText Access Manager を模したSSOページを出し、対象外は正規サイトへ転送",
+            "registrar: NICENIC、NameSilo、Spaceship、Tucows（Njalla privacy service）。登録後すぐCloudflareへ移管、約15組のnameserverペア",
+            "Tor上のデータリークサイト"
+          ],
+          "iocs_published": true,
+          "indicators": "domain IOCを4段階で公開: confirmed 21件、被害組織に対応付けたlure domain、high confidence 41件、medium confidence 4件。Torリークサイトアドレスも記載。ハッシュ・IPの一覧は無い。",
+          "verified_by_analyst": "原文をWebFetchで取得して確認した。既存 profiles/inception（MITRE G0100、Cloud Atlas / Inception Framework）との同一性を原文は主張しておらず、旧Inceptionへの言及自体が存在しない。",
+          "summary": "2026年10月下旬に出現したと報告されるデータ恐喝グループ。vishingでSSO認証情報を奪い、Okta等を模したフィッシングページとTorリークサイトで恐喝する。"
+        }
+      ],
+      "related_profiles": [
+        {
+          "profile": "inception",
+          "relation": "name-collision",
+          "scope": "none",
+          "basis": "既存 profiles/inception は MITRE ATT&CK G0100 の諜報グループ（2014年から活動、alias: Cloud Atlas / Inception Framework、主にロシア・欧州・アジア・アフリカ・中東の政府機関と複数業種を標的）。本クラスタは2026年10月下旬に出現した金銭目的のデータ恐喝グループであり、活動時期・動機・手口・標的がいずれも異なる。ReversingLabs原文は旧Inceptionに一切言及していない。**同名だけを根拠に統合してはならない。**",
+          "assessment": "explicitly-distinct"
+        },
+        {
+          "profile": "unc6240",
+          "relation": "unresolved-possible-continuity",
+          "scope": "unknown",
+          "basis": "tech-memo 2026-11-26 の要約は、Oktaが過去にShinyHuntersへ関連付けた活動クラスタ O-UNC-053 について、インフラと手口の継続性からInception名義でデータを公開するようになった可能性が非常に高いと評価した旨を記す。ReversingLabs原文はこの評価を含まず、Okta資料そのものを本走査では取得できていない。したがって継続性は未検証であり、unc6240（ShinyHunters を overlapping aliasとして持つ）への統合判断は保留する。",
+          "assessment": "unresolved"
+        }
+      ],
+      "unresolved_questions": [
+        "Okta の O-UNC-053 → Inception 継続性評価の原典を取得して確認する必要がある。確認できれば unc6240 との関係スコープを決められる。",
+        "IOC CSV の74観測は profiles/inception（諜報グループ）へ一致しているため、レビューキューでは不採用とすべきである。本クラスタをプロファイルへ昇格した場合に、これらのIOCを移送するかを別途判断する。",
+        "リークサイトの被害主張は原文も未検証としており、被害組織として確定していない。"
+      ],
+      "analyst_notes": "本クラスタの最大の論点は、既存 profiles/inception との名称衝突である。daily_check.py は IOC CSV の actor 列 `Inception` を scope: exact で諜報グループのプロファイルへ一致させており、そのまま承認すると74件のIOCと恐喝活動が無関係な諜報クラスタへ混入する。excluded_name_collisions へは入れない。衝突先が「アクターでない名称」ではなく「別の実在アクター」であり、本クラスタ自体は継続追跡の対象であるため。独立した一次資料は現時点でReversingLabsの1本のみ（Okta資料は未取得）であり、昇格閾値は満たしていない。"
+    },
+    {
+      "cluster_id": "unknown-cluster--volant-manticore",
+      "primary_name": "Volant Manticore（Check Point Researchが新設した指定子）",
+      "aliases": [],
+      "entity_type": "intrusion-set",
+      "status": "tracking",
+      "first_seen": "2025-09",
+      "last_seen": "2026-10",
+      "time_basis": "Check Point原文は、より広い活動を2025年9月まで遡ると記す。キャンペーンの起点として明示されるのは2026年7月の偽CVによるキプロス拠点航空会社へのバックドア配布、2026年1月のWord文書キャンペーン（キプロス政府機関と推定）、2026年9月のサウジ標的への転換。運用者のコマンド履歴は2026年5月〜10月。first_seen は原文が遡る下限2025-09、last_seen はコマンド履歴の終端2026-10を month精度で採用した。公開日2026-11-24は観測日へ転用していない。",
+      "tracking_detected_on": "2026-12-02",
+      "detected_via": "2026-12-02の日次チェック。daily_check.py の「既存プロファイルに一致しない名前（IOC CSVのactor列）」で Volant Manticore が113観測（tech-memo 2026-11-26収録、IOC CSVの日付は2026-11-24）、かつ「本文から抽出した未登録のアクター名候補」にも現れた。既存775プロファイルのcanonical name / 検証済みalias、本台帳の clusters、excluded_name_collisions のいずれにも Volant Manticore は存在しない。",
+      "attribution": {
+        "state": "attributed-by-vendor",
+        "actor_type": "state-nexus-espionage-cluster",
+        "notes": "Check Pointは「a previously undocumented Iran-nexus threat group」として追跡を開始し、high confidence で Iran-nexus と評価する。イラン情報・国家安全省（MOIS）との結び付きは「少なくとも歴史的に」medium confidence であり、現在は別のイラン系機関の下で活動している可能性も排除していない。Iran-nexus という評価からmotivationを自動導出せず、原文の記述（諜報・情報収集）をそのまま保つ。"
+      },
+      "observations": [
+        {
+          "observed_on": "2026-12-02",
+          "publisher": "Check Point Research",
+          "url": "https://research.checkpoint.com/2026/volant-manticore-flying-under-the-radar/",
+          "title": "Volant Manticore: Flying Under the Radar",
+          "published_at": "2026-11-24",
+          "source_type": "primary-report",
+          "reliability": "vendor-direct-observation",
+          "activity_period": "原文が明示する観測: 活動は2025年9月まで遡る。2026年1月にキプロス政府機関と推定される標的へのWord文書キャンペーン。2026年7月に偽CVでキプロス拠点の航空会社へバックドアを配布。2026年9月にサウジアラビア標的へ転換。運用者のコマンド履歴は2026年5月〜10月。",
+          "targets": "キプロス: 通信事業者、航空会社（特にキプロス〜イスラエル路線を運航する1社）、重要インフラ、政府機関と推定される組織。サウジアラビア: 2026年9月以降フィッシングが急増し、医療分野に集中。原文はこれをサウジ・フーシ間の緊張の高まりと結び付けている。",
+          "malware": [
+            "KuboShell（64bit Windowsバックドア。IPFSをPinata pinning service経由でC2に使用）",
+            "Homa Framework（多段のpost-compromiseフレームワーク。PowerShell stager → PowerShell loader → MuddyC2Goクライアントを再実装したJavaScriptバックドア）",
+            "MilitaryHeritageProposal.doc（VBAバックドアを含む悪意あるWord文書）"
+          ],
+          "tools": [
+            "RMMツール: NetLock RMM、N-able RMM、MeshCentral",
+            "GoPhish（1台のサーバーで稼働）",
+            "Python SimpleHTTPServer の open directory（port 4444）"
+          ],
+          "iocs_published": true,
+          "indicators": "ファイルのSHA-256ハッシュ、ネットワーク指標（IPアドレス、ドメイン、URL）、メールアドレス2件を公開。",
+          "verified_by_analyst": "原文をWebFetchで取得して確認した。MuddyWaterとの関係について、原文が「separate threat cluster」と明記していることを直接確認した。",
+          "summary": "キプロスを主標的とし2026年9月以降サウジへ拡大したイラン系諜報クラスタ。KuboShellとHoma Frameworkを使い、RMMツールと悪意ある文書を組み合わせる。"
+        }
+      ],
+      "related_profiles": [
+        {
+          "profile": "muddywater",
+          "relation": "separate-cluster-with-shared-provenance",
+          "scope": "overlapping",
+          "basis": "Check Pointは Volant Manticore が「likely consists of former MuddyWater operators who branched off from the group」であり、現在は「separate threat cluster」として活動すると評価する。最終的な帰属は medium confidence で「a separate, independent group composed of former MuddyWater operators」であり、同一アクターではない。重複の根拠は3点: (1) Homa Frameworkの第3段ペイロードがMuddyWaterのMuddyC2Goフレームワークに酷似、(2) RMMツールと悪意ある文書の併用、侵害済みメールアカウントでのRMM事業者登録、(3) 双方がPython SimpleHTTPServerのopen directoryをport 4444で使用。**人員の出自の共有は同一Intrusion Setではない。exact identityへ昇格しない。**",
+          "assessment": "explicitly-separate"
+        }
+      ],
+      "unresolved_questions": [
+        "現在どのイラン系機関の下で活動しているかは原文もmedium confidenceで未確定（MOISとの結び付きは歴史的なものに限定）。",
+        "MuddyWaterからの分岐時期は原文に明示がない。",
+        "既存プロファイルへの統合ではなく独立プロファイルとしての昇格が妥当か。原文が「previously undocumented」「separate threat cluster」と明記している点は独立維持を支持するが、独立した一次資料は現時点でCheck Pointの1本のみ。"
+      ],
+      "analyst_notes": "レビューキューでは本記事が `muddywater` プロファイルへ candidate として一致している（record daily-record--6c4fecdb6702749a52af6873）。一致根拠文は「攻撃者はKuboShellで侵入先を調べた後、MuddyWaterのMuddyC2Goクライアントを再実装した侵入後の攻撃基盤「Homa Framework」を展開した。」であり、MuddyWaterは再実装元のフレームワークの出自として現れるだけで実行主体ではない。AGENT.md「アクター照合」の規則（製品・exploitの開発元と実際の攻撃実行主体を分離する）に該当するため、当該レコードは不採用とすべきである。"
+    },
+    {
+      "cluster_id": "unknown-cluster--uat-12643",
+      "primary_name": "UAT-12643（Cisco Talosの指定子。北朝鮮関連の疑い、金銭目的）",
+      "aliases": [],
+      "entity_type": "intrusion-set",
+      "status": "tracking",
+      "first_seen": "unknown",
+      "last_seen": "unknown",
+      "time_basis": "Talos原文はこのクラスタ自身のキャンペーン期間（開始・終了）を明示していない。記載される日付はいずれも外部報告の公開時期である: 2026年3月にSolanaブロックチェーンのdead-drop C2手法が報告、2026年6月にUNK_DeadDropによるOverlord RAT利用が報告、2026年10月に他アクターによるOverlord RATとSolana手法の利用が報告。これらは第三者資料の公開時期であって UAT-12643 の活動観測日ではないため、first_seen / last_seen は unknown を維持する。公開日2026-11-18も観測日へ転用しない。",
+      "tracking_detected_on": "2026-12-02",
+      "detected_via": "2026-12-02の日次チェックにおける一次情報源の公開一覧巡回（Cisco Talos）で検知した。tech-memo daily-news には未収録であり（キャッシュ全体をgrepして0件を確認）、IOC CSVのactor列・レビューキュー・未一致名候補のいずれにも現れない。既存775プロファイル、本台帳、excluded_name_collisions のいずれにも UAT-12643 は存在しない（台帳には uat-6275 / uat-10147 / uat-11473 / uat-11587 / uat-11823 / uat-11985 / uat-11988 / uat-12197 があるが別指定子）。",
+      "attribution": {
+        "state": "low-confidence-vendor-assessment",
+        "actor_type": "financially-motivated-intrusion-set",
+        "notes": "Talosは「a financially motivated threat group we are tracking as UAT-12643」と記す。北朝鮮関連については「Talos assesses with low confidence that UAT-12643 is a North Korea-aligned advanced persistent threat」とlow confidenceに留め、根拠を他の北朝鮮系APTとのTTP重複に置く。**low confidenceの評価を確定帰属へ昇格しない。** Talosは UAT-12643 を Lazarus にも Contagious Interview にも帰属させていない。クラスタ UNK_DeadDrop（「likely a North Korean threat actor」）が Overlord RAT を使用した旨、および外部研究者が Lazarus が同じSolana memo C2手法を用いたと報告した旨に言及するが、いずれも同一性の主張ではない。"
+      },
+      "observations": [
+        {
+          "observed_on": "2026-12-02",
+          "publisher": "Cisco Talos",
+          "url": "https://blog.talosintelligence.com/uat-12643-suspected-north-korea-aligned-actor-blends-blockchain-resilience-with-targeted-infostealing/",
+          "title": "UAT-12643: Suspected North Korea-aligned actor blends blockchain resilience with targeted infostealing",
+          "published_at": "2026-11-18",
+          "source_type": "primary-report",
+          "reliability": "vendor-direct-observation",
+          "activity_period": "原文はキャンペーン自身の開始・終了を明示しない。記載日付は外部報告の公開時期のみ（2026-03 Solana dead-drop C2手法、2026-06 UNK_DeadDropのOverlord RAT、2026-10 他アクターによる両者の利用）。",
+          "targets": "地理: 英語・フランス語・スペイン語・ポルトガル語のキーワード収集から欧州の可能性。業種: 暗号資産保有者、ゲームプラットフォームのアカウント保有者、財務・経理担当者、VoIPソフトフォン利用者（コールセンターや企業電話環境を含む）、Viber利用者。",
+          "malware": [
+            "Overlord RAT（Go実装。Solanaのmemoを使ったC2 URL発見機構とBSoDの kill flag を持つ）",
+            "Good Game（Python製インフォスティーラー v1.1.2。公開ツールをアクターが利用）",
+            "複数暗号資産対応のクリップボードハイジャッカー（C++）"
+          ],
+          "tools": [
+            "武器化LNKファイル",
+            "HTAドロッパー",
+            "MSBuild の dl.xml ローダー",
+            "LNK生成スクリプト",
+            "トロイの木馬化したViberとmicrosip関連のlure",
+            "Discord webhook と gofile.io による持ち出し"
+          ],
+          "iocs_published": true,
+          "indicators": "TalosのGitHubリポジトリ（Cisco-Talos/IOCs、2026/11）でIOCを公開。記事中にClamAVシグネチャとSnortルール（SID 1:67491、1:67490、7:75、7:74）を列挙。",
+          "verified_by_analyst": "原文をWebFetchで取得して確認した。北朝鮮関連の評価がlow confidenceであること、Lazarus / Contagious Interview への帰属を行っていないことを直接確認した。GitHubのIOCファイル本体は本走査では未取得。",
+          "summary": "Solanaブロックチェーンのmemoをdead-dropとしてC2 URLを配信し耐障害性を得るOverlord RATを用い、暗号資産・ゲームアカウント・財務担当者・VoIP利用者を狙う金銭目的クラスタ。北朝鮮関連はlow confidence。"
+        }
+      ],
+      "related_profiles": [
+        {
+          "profile": "lazarus",
+          "relation": "shared-technique-only",
+          "scope": "unknown",
+          "basis": "外部研究者が Lazarus が同じ Solana memo C2 手法を用いたと報告した旨にTalosが言及するのみ。Talos自身は UAT-12643 を Lazarus へ帰属させていない。手法の共有だけでアクター関係を追加しない（AGENT.md「アクター間関係」）。",
+          "assessment": "unresolved"
+        },
+        {
+          "profile": "contagious-interview",
+          "relation": "not-asserted",
+          "scope": "unknown",
+          "basis": "Talos原文は Contagious Interview への帰属を行っていない。同時期のレビューキューには別件で contagious-interview への candidate 一致があるが（Socket の NuGet 記事）、別資料・別活動であり本クラスタとは無関係。",
+          "assessment": "unresolved"
+        }
+      ],
+      "unresolved_questions": [
+        "UAT-12643 自身の活動観測期間が原文に無い。TalosのGitHub IOCファイルに観測日列があれば first_seen / last_seen を特定できる可能性がある。",
+        "UNK_DeadDrop（Proofpoint系の指定子と推定）との関係。Overlord RAT を共有するが同一性の主張はない。別クラスタとして分離を維持する。",
+        "Overlord RAT が複数アクターに共有されるコモディティなのか UAT-12643 固有なのか。原文は2026年10月に他アクターの利用が報告されたと記すため、共有の可能性が高い。"
+      ],
+      "analyst_notes": "tech-memo の daily-news に載らず一次情報源巡回でのみ検知した例である（公開2026-11-18、走査窓内）。独立した一次資料は現時点でTalosの1本のみであり昇格閾値は満たしていない。Overlord RAT は複数アクターが利用すると原文自身が記すため、マルウェア共有を根拠に既存の北朝鮮系プロファイルへ寄せない。"
+    },
+    {
+      "cluster_id": "unknown-cluster--auditteam",
+      "primary_name": "AuditTeam（Kaspersky GReATの指定子。OpsAgentフレームワークを使う恐喝グループ）",
+      "aliases": [],
+      "entity_type": "intrusion-set",
+      "status": "tracking",
+      "first_seen": "2026-01-05",
+      "last_seen": "2026-10",
+      "time_basis": "Kaspersky原文は「The campaign began in January 2026 and remained active through October 2026, at a minimum」と記す。内訳は、GitHubのcommit履歴がキャンペーン開始を2026-01-05と示し、最初の不審な活動の発見が2026-03-10、リークサイトの初掲載被害が2026-02-21、新しいOpsAgent C2ドメインの追加が2026-08-19、リポジトリのcommitが2026-09-29まで継続、リポジトリ自体は2026年11月に削除された。first_seen はcommit履歴が示す2026-01-05、last_seen は原文が活動継続を明示する2026-10（month精度、下限）を採用した。リポジトリ削除とcommitの日付は運用インフラの観測であり個別攻撃の実行日ではない。公開日2026-11-18は観測日へ転用していない。",
+      "tracking_detected_on": "2026-12-02",
+      "detected_via": "2026-12-02の日次チェックにおける一次情報源の公開一覧巡回（Kaspersky Securelist）で検知した。tech-memo daily-news には未収録であり（キャッシュ全体をgrepして0件を確認）、IOC CSVのactor列・レビューキュー・未一致名候補のいずれにも現れない。既存775プロファイル、本台帳、excluded_name_collisions のいずれにも AuditTeam / OpsAgent は存在しない。",
+      "attribution": {
+        "state": "attributed-by-vendor",
+        "actor_type": "financially-motivated-ransomware-extortion",
+        "notes": "Kasperskyは「AuditTeam is an active threat group that uses the OpsAgent framework」と記し、グループ名とツール名（OpsAgent）を分離している。本活動のAuditTeamへの帰属はhigh confidenceで、根拠は身代金通知の書式、Torリークサイト、remediation-report方式の3点。国籍・国家支援の帰属は行っていない。既知の命名済みアクターへの対応付けも述べられていない。身代金要求を「Audit & Consulting fee」と称する点が命名の由来とみられる。"
+      },
+      "observations": [
+        {
+          "observed_on": "2026-12-02",
+          "publisher": "Kaspersky GReAT",
+          "url": "https://securelist.com/auditteam-opsagent-forced-audit/122031/",
+          "title": "The forced audit: how AuditTeam's OpsAgent framework masks ransomware as consulting",
+          "published_at": "2026-11-18",
+          "source_type": "primary-report",
+          "reliability": "vendor-direct-observation",
+          "activity_period": "原文が明示する観測: 「The campaign began in January 2026 and remained active through October 2026, at a minimum」。GitHub commit履歴による開始2026-01-05、最初の不審活動の発見2026-03-10、リークサイト初掲載2026-02-21、新C2ドメイン追加2026-08-19、commit継続2026-09-29、リポジトリ削除2026-11。",
+          "targets": "観測された被害: 中国、フィリピン、セネガル、イタリア、フィンランド、香港、ロシア。リークサイトの主張（未検証）: トルコ、タイ、ウクライナ、アルゼンチン、韓国、日本、スペイン。業種は「異なる業種にまたがる」とのみ記され特定されていない。**リークサイトの主張は被害確定ではない。**",
+          "malware": [
+            "OpsAgent implant（C++版 5.2.8。後にRustで書き直され OpsAgent-rs となる）",
+            "ローダー（C、.NET、Rustの3系統）",
+            "AV/EDR killerモジュール（Beijing Jiangmin Antivirus（KVシリーズ）を装う署名済みドライバ kvcore.sys を利用）",
+            "Cryptorモジュール（AES-CBC または ChaCha20、鍵交換はX25519）"
+          ],
+          "tools": [
+            "mimikatz（埋め込みではなく遠隔配信されるペイロード）",
+            "pass-the-hash",
+            "CloudFront のC2ドメイン",
+            "GitHub（C2設定のホスティング）",
+            "Torリークサイト"
+          ],
+          "iocs_published": true,
+          "indicators": "ファイルハッシュ（stager群とドライバ）、ファイルパス、CloudFrontのC2ドメイン、IP 157.20.104.111、C2設定をホストしていたGitHubページを公開。",
+          "verified_by_analyst": "原文をWebFetchで取得して確認した。AuditTeamがグループ名、OpsAgentがフレームワーク名として分離されていることを直接確認した。先行の公開言及として dbdigest.com（2026年3月）と DeXpose（2026年6月）が挙げられているが、いずれも本走査では未取得。",
+          "summary": "身代金要求を「Audit & Consulting fee」と称し、ランサムウェアをコンサルティングに見せかける恐喝グループ。OpsAgent（C++からRustへ移行）と署名済みドライバによるAV/EDR無効化を用いる。"
+        }
+      ],
+      "related_profiles": [],
+      "unresolved_questions": [
+        "先行言及（dbdigest.com 2026-03、DeXpose 2026-06）が独立した一次資料として昇格閾値を満たすか。いずれも未取得であり、取得して性質を評価する必要がある。",
+        "署名済みドライバが Beijing Jiangmin Antivirus（KVシリーズ）を装う点について、原文は同社自身の関与を主張していない。**vendorや製品の使用を、そのvendor自身による攻撃と解釈しない。**",
+        "被害業種が原文で特定されていない。",
+        "ロシアを含む被害が観測されている点は、ロシア系アクターの典型的な自国回避と整合しないが、原文は国籍帰属を行っていないため推論しない。"
+      ],
+      "analyst_notes": "tech-memo の daily-news に載らず一次情報源巡回でのみ検知した例である（公開2026-11-18、走査窓内）。Kasperskyは本活動のAuditTeamへの帰属をhigh confidenceとするが、独立した一次資料は現時点で1本のみであり昇格閾値は満たしていない。OpsAgent はツール名であり、台帳のクラスタ名には用いない。"
+    },
+    {
+      "cluster_id": "unknown-cluster--operation-shadowcloud",
+      "primary_name": "Operation ShadowCloud（Kasperskyのキャンペーン名。運用者の呼称は未確立）",
+      "aliases": [],
+      "entity_type": "campaign",
+      "status": "tracking",
+      "first_seen": "2026",
+      "last_seen": "unknown",
+      "time_basis": "Kaspersky原文は「In early 2026, we identified a new, active intrusion campaign」と記すのみで、開始・終了の具体日を示さない。リポジトリ作成日（2024年9月〜2025年12月）から「the threat actor has been preparing the infrastructure of this operation since at least the end of 2024」と評価されるが、これはインフラ準備の観測であって攻撃実行日ではないため活動期間へ転用しない。Part 2の帰属表に現れる staging directory の作成日（FamousSparrow 2026.03.06 / GitDoor 2026.03.05、CopperTurtle 2026.05.03 / GitDoor 2026.05.04）も同一システム上の配備近接を示す観測であり、キャンペーン全体の期間ではない。first_seen は原文の「early 2026」に対応する year精度の 2026、last_seen は明示が無いため unknown とする。公開日2026-11-17は観測日へ転用していない。",
+      "tracking_detected_on": "2026-12-02",
+      "detected_via": "2026-12-02の日次チェックにおける一次情報源の公開一覧巡回（Kaspersky Securelist）で検知した。tech-memo daily-news には未収録であり（キャッシュ全体をgrepして ShadowCloud / GitDoor / GraphDoor いずれも0件を確認）、IOC CSVのactor列・レビューキュー・未一致名候補のいずれにも現れない。既存775プロファイル、本台帳、excluded_name_collisions のいずれにも Operation ShadowCloud / GitDoor / GraphDoor は存在しない。",
+      "attribution": {
+        "state": "explicitly-unattributed",
+        "actor_type": "unknown",
+        "notes": "Kasperskyは「Currently, we lack sufficient information to definitively attribute this activity to a specific threat group」と明記する。中国語話者グループ FamousSparrow と CopperTurtle との重複を報告し「it suggests that a Chinese-speaking group may be developing and/or utilizing the GitDoor and GraphDoor backdoors」と述べるが、重複は「do not prove a direct link」と自ら限定しており確度は低い。**キャンペーン名を実行主体の呼称として扱わない。** 運用者固有の呼称は与えられていない。Part 1 は Sophos のブリーフ（URLスラッグに bronze-sandcastle を含む）へリンクするが、Kaspersky本文は本活動を BRONZE SANDCASTLE へ帰属させていない。"
+      },
+      "observations": [
+        {
+          "observed_on": "2026-12-02",
+          "publisher": "Kaspersky GReAT",
+          "url": "https://securelist.com/operation-shadowcloud-gitdoor/122004/",
+          "title": "Operation ShadowCloud: cloud service-based backdoors targeting government networks in Asia and Africa. Part 1",
+          "published_at": "2026-11-17",
+          "source_type": "primary-report",
+          "reliability": "vendor-direct-observation",
+          "activity_period": "原文が明示する観測: 「In early 2026, we identified a new, active intrusion campaign」。具体日なし。リポジトリ作成日2024-09〜2025-12はインフラ準備の観測。台湾の組織における2件のMeshAgentインスタンスの感染時期は原文に記載がない。",
+          "targets": "「We found victims in Asia and Africa, primarily within the government sector.」。台湾の組織内で2件のMeshAgentインスタンスを確認。国別の内訳は台湾以外明示されていない。",
+          "malware": [
+            "GitDoor（GitHubをC2に使うバックドア）",
+            "GraphDoor（SharePoint、Ably等をC2に使うバックドア）",
+            "Type 1 / Type 2 ローダー（DLL名: jli.dll、SbieDll.dll、python39.dll、WINMM.dll、libcef.dll）",
+            "改変版 Erfrp クライアント",
+            "Ablyベースの proxy プラグイン",
+            "WhatsApp鍵抽出モジュール",
+            "キーロガー"
+          ],
+          "tools": [
+            "MeshAgent（MeshCentralエージェント。正規ツールの悪用）",
+            "サイドロード対象の正規バイナリ: javaw.exe、start.exe（Sandboxie）、pythonw.exe、zoomit.exe",
+            "Mimikatz（リネームされたバイナリ）、CookieKatz、PetitPotam、WinPTYベースのシェル",
+            "upload.gofile.io（正規クラウドストレージの悪用）"
+          ],
+          "iocs_published": true,
+          "indicators": "ファイルハッシュ、MeshAgentのC2 IP 27.102.66.162、GitHubリポジトリ、upload.gofile.io を公開。",
+          "verified_by_analyst": "Part 1 の原文をWebFetchで取得して確認した。本文がアクターを命名・帰属していないことを直接確認した。",
+          "summary": "GitHubやSharePoint等の正規クラウドサービスをC2に用いるGitDoor / GraphDoorバックドアで、アジア・アフリカの政府機関を狙う侵入キャンペーン。Part 1はGitDoorを扱う。"
+        },
+        {
+          "observed_on": "2026-12-02",
+          "publisher": "Kaspersky GReAT",
+          "url": "https://securelist.com/operation-shadowcloud-graphdoor/122005/",
+          "title": "Operation ShadowCloud: cloud service-based backdoors targeting government networks in Asia and Africa. Part 2",
+          "published_at": "2026-11-17",
+          "source_type": "primary-report",
+          "reliability": "vendor-direct-observation",
+          "activity_period": "原文は活動期間を明示しない。帰属表に現れる staging directory 作成日は FamousSparrow 2026.03.06 / GitDoor 2026.03.05、CopperTurtle 2026.05.03 / GitDoor 2026.05.04。同一システム上でGitDoor配備から1日以内に各implantが配備されたと記す。これらは配備近接の観測であり活動期間ではない。",
+          "targets": "見出しの「government networks in Asia and Africa」のみ。本文は被害業種・国・組織の詳細を示さない。",
+          "malware": [
+            "GraphDoor（SharePoint、Ably等をC2に使うバックドア）"
+          ],
+          "tools": [],
+          "iocs_published": true,
+          "indicators": "Part 2はFamousSparrow / CopperTurtleとの重複を示す帰属表を含む。",
+          "verified_by_analyst": "Part 2 の原文をWebFetchで取得して確認した。「Currently, we lack sufficient information to definitively attribute this activity to a specific threat group」および重複が「do not prove a direct link」であることを直接確認した。",
+          "summary": "Part 2はGraphDoorを扱い、中国語話者グループ FamousSparrow と CopperTurtle との重複を検討する。ただしKasperskyは特定グループへの帰属を明示的に保留している。"
+        }
+      ],
+      "related_profiles": [
+        {
+          "profile": "famoussparrow",
+          "relation": "co-occurrence-on-same-systems",
+          "scope": "unknown",
+          "basis": "Part 2 の帰属表は、同一システム上で FamousSparrow のimplant（staging directory作成2026.03.06）とGitDoor（2026.03.05）が1日以内に配備されたことを示す。Kasperskyはこれを「中国語話者グループがGitDoor / GraphDoorを開発または利用している可能性」を示唆する材料としつつ、「do not prove a direct link」と明記し特定グループへの帰属を保留している。**同一システム上の共起だけでアクター同一性や関係を追加しない（AGENT.md「アクター間関係」）。** famoussparrow は既存プロファイル（最終活動2026-06-17）。",
+          "assessment": "unresolved"
+        }
+      ],
+      "related_organizations": [],
+      "unresolved_questions": [
+        "CopperTurtle に対応する既存プロファイルが存在するか未確認。本走査では既存775プロファイルの照合を行っていない。",
+        "運用者の呼称が未確立であるため、キャンペーン単位の追跡に留まる。将来ベンダーが運用者を命名した場合に本エントリへ対応付ける。",
+        "Part 1 がリンクする Sophos ブリーフ（URLスラッグに bronze-sandcastle を含む）と本活動の関係。Kaspersky本文は BRONZE SANDCASTLE へ帰属させておらず、台帳の unknown-cluster--bronze-sandcastle とは別エンティティとして分離を維持する。Sophos原文は本走査では未取得。",
+        "GitDoor / GraphDoor が単一運用者固有か複数クラスタで共有されるかが未確定。Part 2 の重複検討はむしろ共有の可能性を示す。"
+      ],
+      "analyst_notes": "tech-memo の daily-news に載らず一次情報源巡回でのみ検知した例である（公開2026-11-17、走査窓内）。Kaspersky自身が帰属を明示的に保留しているため、entity_type は campaign とし、ghostaction / glassworm と同じ扱い（運用者未命名のキャンペーン）に揃えた。マルウェア名 GitDoor / GraphDoor をクラスタ名や alias に昇格しない。"
+    },
+    {
+      "cluster_id": "unknown-cluster--liminal-panda",
+      "primary_name": "LIMINAL PANDA（CrowdStrike由来の指定子。モバイル通信網を狙う）",
+      "aliases": [],
+      "entity_type": "intrusion-set",
+      "status": "tracking",
+      "first_seen": "2026-Q1",
+      "last_seen": "unknown",
+      "time_basis": "Enea原文は、GTP-Cインターフェース上のLIMINAL PANDA / GTPDoor活動を複数の顧客オペレーターで「from Q1 2026 onwards」検知したと記す。POST Luxembourgが GTPDoor の GTP-C 活動を公表したのは2026年7月。CrowdStrikeの当初評価は2024年11月。GTPDoor自体の初報はHaxRobによる2024年2月。first_seen は Enea の検知窓 2026-Q1 を採用し、終期の明示は無いため last_seen は unknown とする。他資料の公開時期（2024-11、2026-07、2024-02）および Enea の公開日2026-11-11は観測日へ転用しない。",
+      "tracking_detected_on": "2026-12-02",
+      "detected_via": "2026-12-02の日次チェック。daily_check.py の「既存プロファイルに一致しない名前（IOC CSVのactor列）」で LIMINAL PANDA が1観測、LIMINAL PANDA (moderate confidence) が1観測（tech-memo 2026-11-16収録、IOC CSVの観測日2026-11-11）。既存775プロファイルのcanonical name / 検証済みalias、本台帳の clusters、excluded_name_collisions のいずれにも LIMINAL PANDA は存在しない。",
+      "attribution": {
+        "state": "low-confidence-vendor-assessment",
+        "actor_type": "state-nexus-espionage-cluster",
+        "notes": "LIMINAL PANDA は Enea が命名したものではなく、原文は「publicly reported」なアクターとして扱い、背景としてCrowdStrikeとPalo Alto Unit 42を引用する（命名の初出元は原文に明示されていない）。CrowdStrikeは2024年11月に、その活動が「aligns with China-nexus cyber operations」とlow confidenceで評価した。Brandefenseは一部の側面が中国国家安全部の地方局の代理で運用されているとmoderate confidenceで評価した。**low / moderate confidenceの評価を確定帰属へ昇格しない。** 原文は Unit 42 の CL-STA-0969 にも言及するが同一性の主張はない。"
+      },
+      "observations": [
+        {
+          "observed_on": "2026-12-02",
+          "publisher": "Enea（Threat Intelligence Unit）",
+          "url": "https://www.enea.com/insights/the-enemy-within-tracking-liminal-panda-and-silentair-through-mobile-networks/",
+          "title": "The Enemy Within: Tracking LIMINAL PANDA and SilentAir Through Mobile Networks",
+          "published_at": "2026-11-11",
+          "source_type": "primary-report",
+          "reliability": "vendor-direct-observation",
+          "activity_period": "原文が明示する観測: GTP-Cインターフェース上のLIMINAL PANDA / GTPDoor活動を複数の顧客オペレーターで「from Q1 2026 onwards」検知。POST Luxembourgの公表は2026年7月。Eneaは両グループを「18+ months」追跡したと記す。終期の明示はない。",
+          "targets": "複数のモバイルネットワークオペレーター。直接観測または強く示唆される感染が5〜10オペレーター、さらに「several dozen」が疑われる。重点地域はアジア、アフリカ、ラテンアメリカ。業種はモバイル通信事業者とその加入者。",
+          "malware": [
+            "GTPDoor v1 / v2（初報はHaxRob、2024年2月）",
+            "GTPDoor v3（GTP-Uベース。GTP-U-Door / GTPDoor(U) とも呼ばれる）",
+            "EchoBackdoor",
+            "SCTPE（CrowdStrikeの呼称は SIGweaver）"
+          ],
+          "tools": [
+            "改変版 SGSNemu",
+            "SIGTRANslator",
+            "Cordscan"
+          ],
+          "iocs_published": true,
+          "indicators": "限定的。サンプル参照としてMD5ハッシュ2件のみ: GTPDoor v3 (35f0d4d0c5519a2957338e448fce53bc)、SCTPE (da35d98c9a22e8ede93595d21fe7e63e)。ネットワーク指標の一覧は本文に無い。",
+          "verified_by_analyst": "原文をWebFetchで取得して確認した。Key Takeawaysの更新が2026-11-12付であることも確認した。LIMINAL PANDA の命名がEnea由来でないこと、CrowdStrikeの評価がlow confidenceであることを直接確認した。CrowdStrike原文および Unit 42 CL-STA-0969 原文は本走査では未取得。",
+          "summary": "GTPDoor系バックドアでモバイル通信網のGTP-C / GTP-Uインターフェースに潜伏し、アジア・アフリカ・ラテンアメリカのオペレーターを狙うクラスタ。EneaはQ1 2026以降の検知を報告する。"
+        }
+      ],
+      "related_profiles": [],
+      "unresolved_questions": [
+        "LIMINAL PANDA の命名初出元（CrowdStrike 2024年11月と推定）の原文を取得して確認する必要がある。確認できれば独立した一次資料2本目となり昇格閾値に関わる。",
+        "Unit 42 の CL-STA-0969 との関係。原文は言及のみで同一性を主張していない。",
+        "GTPDoor は2024年2月にHaxRobが初報した公開マルウェアであり、複数アクターに共有され得る。マルウェア共有を根拠にアクター同一性を推定しない。",
+        "台帳の unknown-cluster--silentair とは Enea が明示的に非関連としている（下記 silentair エントリ参照）。"
+      ],
+      "analyst_notes": "IOC CSV のactor列に `LIMINAL PANDA` と `LIMINAL PANDA (moderate confidence)` の2表記が各1観測で現れている。後者は確度修飾付きの表記であり、AGENT.md により自動承認対象外。確度修飾を外した正規名への寄せ付けは config.json の actor_value_aliases の対象になり得るが、原典が単一のexact対応を明示する表記に限るという条件があり、確度修飾は観測ごとの評価であるため本走査では追加を提案しない。"
+    },
+    {
+      "cluster_id": "unknown-cluster--silentair",
+      "primary_name": "SilentAir（Eneaが新設した指定子。モバイル通信網を狙う）",
+      "aliases": [],
+      "entity_type": "intrusion-set",
+      "status": "tracking",
+      "first_seen": "2025",
+      "last_seen": "unknown",
+      "time_basis": "Enea原文は SilentAir の不審なシグナリング活動を「since early 2025」観測したと記し、追跡調査でさらに以前の活動も判明したとする。具体日は示されない。first_seen は year精度の 2025（下限）とし、終期の明示が無いため last_seen は unknown とする。Eneaは両グループを「18+ months」追跡したと記すが、これは追跡期間であって活動期間ではない。公開日2026-11-11は観測日へ転用していない。",
+      "tracking_detected_on": "2026-12-02",
+      "detected_via": "2026-12-02の日次チェックにおける LIMINAL PANDA の原文確認時に併せて検知した。SilentAir 自体は IOC CSV のactor列にも未一致名候補にも現れていない（daily_check.py の2系統のいずれにも出ていない）。既存775プロファイル、本台帳、excluded_name_collisions のいずれにも SilentAir は存在しない。",
+      "attribution": {
+        "state": "low-confidence-vendor-assessment",
+        "actor_type": "state-nexus-espionage-cluster",
+        "notes": "Eneaは「We name this threat actor SilentAir」と自ら命名し、新しい国家級アクターであることをhigh confidenceで評価する。ただし活動の性格については「aligns with China-nexus cyber-operations」をlow confidenceに留める。**「新しい国家級アクターである」ことのhigh confidenceを、China-nexus帰属のhigh confidenceと混同しない。** 中国の携帯網と加入者が標的から外れている旨の記述があるが、標的の地理からスポンサー国を推定しない。Eneaは HiddenArt（ロシア関連）との結び付きも明示的に否定している。"
+      },
+      "observations": [
+        {
+          "observed_on": "2026-12-02",
+          "publisher": "Enea（Threat Intelligence Unit）",
+          "url": "https://www.enea.com/insights/the-enemy-within-tracking-liminal-panda-and-silentair-through-mobile-networks/",
+          "title": "The Enemy Within: Tracking LIMINAL PANDA and SilentAir Through Mobile Networks",
+          "published_at": "2026-11-11",
+          "source_type": "primary-report",
+          "reliability": "vendor-direct-observation",
+          "activity_period": "原文が明示する観測: 不審なシグナリング活動を「since early 2025」観測。追跡調査でさらに以前の活動も判明。具体日なし。",
+          "targets": "主な外部標的は台湾。発信元は少なくとも6か国のアジア諸国で特定され、攻撃対象はさらに十数か国・地域に及ぶ（東南アジア・東アジア、東アフリカ、中央アジア、中東、南アジア、欧州）。標的に政治・政府のVIPを含む。中国の携帯網と加入者は標的になっていない。業種はモバイル通信事業者とその加入者（政府関係者を含む）。",
+          "malware": [],
+          "tools": [
+            "Silent SMS（多用）"
+          ],
+          "iocs_published": false,
+          "indicators": "SilentAir固有のIOCは公開されていない。Eneaはそのバイナリを解析できていないと記す。SCTPEに一部似るが、SCTPEの既知の能力を超える挙動を示すとされる。",
+          "verified_by_analyst": "原文をWebFetchで取得して確認した。LIMINAL PANDA との結び付きが「possible but unconfirmed」であり、Eneaが「This is why we do not directly associate the two at this time」と明記していることを直接確認した。",
+          "summary": "Eneaが新規に命名した、モバイル通信網のシグナリングを悪用するクラスタ。Silent SMSを多用し台湾を主標的とする。バイナリ未解析でIOCは未公開。"
+        }
+      ],
+      "related_profiles": [],
+      "unresolved_questions": [
+        "バイナリが未解析でありIOCも未公開のため、独立検証の手段が限られる。",
+        "SCTPE との関係。類似するが既知能力を超える挙動を示すとされ、同一ツールか別実装か未確定。",
+        "独立した一次資料は現時点でEneaの1本のみであり昇格閾値を満たしていない。"
+      ],
+      "analyst_notes": "LIMINAL PANDA との関係について、Eneaは「a link to LIMINAL PANDA is possible but unconfirmed」とし「This is why we do not directly associate the two at this time」と明記している。将来の誤統合を防ぐため、両者を別クラスタとして分離し、この非関連の明示をAGENT.mdの指示どおり記録する。HiddenArt（ロシア関連）との結び付きもEneaが明示的に否定している。"
     }
   ],
   "excluded_name_collisions": [
