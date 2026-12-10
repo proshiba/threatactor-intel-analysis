@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-11-15T01:31:58Z",
+  "generated_at": "2026-12-10T01:30:00Z",
   "purpose": "既存プロファイルへ帰属できないが、将来いずれかのアクターへつながる可能性があるクラスタの継続観察台帳。profiles/ 配下ではないためUIには出ない。証拠が揃った時点でプロファイルへ昇格させるか、既存プロファイルへ統合する。",
   "promotion_policy": {
     "ui_visibility": "ui/build_data.py と ui/build_portal_index.py は profiles/<slug>/actor-profile.json のみを読む。この台帳はUIに反映されない。",
@@ -13347,6 +13347,540 @@
         "UAT-11587 は既存775プロファイルおよび本台帳のいずれにも存在しない。別クラスタとして登録すべきか、Talos 原文を確認したうえで次回判断する。"
       ],
       "analyst_notes": "2026-11-12の日次チェックで、一次情報源巡回（Unit 42）により新規検知した。tech-memo 未収録かつアクター名なしのため日次キューの2系統では検知不能だった事例である。Antino という同一マルウェア名が Talos の UAT-11587 報告にも現れる点を未解決として残す。"
+    },
+    {
+      "cluster_id": "unknown-cluster--volant-manticore",
+      "primary_name": "Volant Manticore",
+      "aliases": [],
+      "entity_type": "intrusion-set",
+      "status": "tracking",
+      "first_seen": "2025-09",
+      "last_seen": "2026-10-11",
+      "time_basis": "Check Point 原文は活動を2025年9月まで遡って確認したと記す（最早観測）。最終観測はSaudi拠点VPSへドメインが再ルーティングされた2026-10-11、およびオペレータのコマンド履歴が2026年5〜10月を覆う点に基づく。公開日2026-11-24を観測日・活動期間へ転用しない。",
+      "tracking_detected_on": "2026-12-10",
+      "detected_via": "2026-12-10の日次チェックの「既存プロファイルに一致しない名前（IOC CSVのactor列）」に Volant Manticore が113観測（未一致名称中2番目）として現れた。あわせて「本文から抽出した未登録のアクター名候補」にも Volant Manticore が出ている。レビューキューでは同記事が本文の MuddyWater 言及により muddywater プロファイルへ candidate として一致したが（record 10、matched_term=MuddyWater、scope=exact）、原文は同一アクターであることを明示的に否定している。既存775プロファイル・本台帳・excluded_name_collisions のいずれにも Volant Manticore は存在しない。",
+      "attribution": {
+        "state": "vendor-assessed-iran-nexus",
+        "actor_type": "state-nexus-espionage-intrusion-set",
+        "notes": "Check Point は Iran-nexus を high confidence で評価し、「at least historically linked to Iran's Ministry of Intelligence and Security (MOIS)」を medium confidence とする。現在は別のイラン系機関の下で活動している可能性も排除していないと明記する。国・インフラ所在地からの推定ではなく、原文自身の評価のみを根拠とする。MOIS との結び付きは medium confidence のままとし確定値へ昇格しない。"
+      },
+      "observations": [
+        {
+          "observed_on": "2026-12-10",
+          "publisher": "Check Point Research",
+          "url": "https://research.checkpoint.com/2026/volant-manticore-flying-under-the-radar/",
+          "title": "Volant Manticore: Flying Under the Radar",
+          "published_at": "2026-11-24",
+          "source_type": "vendor-research",
+          "reliability": "direct-observation-vendor",
+          "activity_period": "最早観測は2025年9月。1月（2026年）のルアーはキプロス政府機関を狙った可能性が高いとする。2026年7月にキプロスの航空会社宛の偽履歴書、2026年9月にサウジアラビアへの標的移行、2026-10-11にドメインがサウジ拠点VPSへ再ルーティング。オペレータのコマンド履歴は2026年5〜10月。活動終期の明示はない。",
+          "targets": "キプロス（主標的）: 通信事業者、航空会社、重要インフラ。2026年1月のルアーはキプロス政府機関向けの可能性が高い。サウジアラビア: 2026年9月以降、医療分野（民間病院を含む）。",
+          "malware": [
+            "KuboShell（64bit Windowsバックドア。IPFSと商用サービスPinataをC2通信に使用）",
+            "Homa Framework（多段の侵入後フレームワーク。第3段のJavaScriptクライアントがMuddyWaterのMuddyC2Goクライアントの再実装で、旧C2プロトコルをそのまま維持する）"
+          ],
+          "tools": [
+            "NetLock RMM",
+            "N-able RMM",
+            "MeshCentral"
+          ],
+          "summary": "Check Point Research が、キプロスを主標的とするイラン系諜報グループ Volant Manticore を報告した。偽履歴書のZIPリンクからKuboShellを配布し、侵入後にHoma Frameworkを展開する。正規RMMツールの配布と認証情報フィッシングも確認された。Check Point は旧来ツール・手口の共通点と標的・インフラの相違から、元MuddyWater運用者が個別またはグループとして離脱し独立運用している可能性を medium confidence で評価し、同一アクター仮説は可能性が低いとして退けている。",
+          "verified_by_analyst": "原文を WebFetch で取得して確認した（アクセス日2026-12-10）。公開日 November 24, 2026、MuddyWater との関係の確度表現（medium confidence／former MuddyWater operators／同一アクター仮説の否定）、Iran-nexus high confidence と MOIS medium confidence の切り分け、2025年9月の最早観測、2026-10-11のVPS再ルーティング、2026年5〜10月のコマンド履歴、キプロス・サウジアラビアの標的分野、KuboShell／Homa Framework／MuddyC2Go 再実装の記述、RMMツール3種を直接確認した。"
+        }
+      ],
+      "related_profiles": [
+        {
+          "slug": "muddywater",
+          "relation": "explicitly-refuted",
+          "note": "原文は Volant Manticore を MuddyWater と同一のアクターとする仮説を可能性が低いとして退け、medium confidence で「元MuddyWater運用者が個別またはグループとして離脱して構成する別グループ」と評価する。Homa Framework の第3段クライアントが MuddyWater の MuddyC2Go クライアントの再実装であることはツール系譜の共有であって主体の同一性ではない。レビューキュー record 10（muddywater、candidate、evidence_text「攻撃者はKuboShellで侵入先を調べた後、MuddyWaterのMuddyC2Goクライアントを再実装した侵入後の攻撃基盤「Homa Framework」を展開した。」）は、この理由により muddywater の活動として採用しない。将来の誤統合を防ぐための記録であり省略しない。"
+        }
+      ],
+      "unresolved_questions": [
+        "Check Point 単独の初報であり、昇格閾値（独立した一次資料2本以上、または政府・CERT・法執行機関の言及）は未達。",
+        "原文は現在も MuddyWater の現メンバーとの関係が残る可能性を否定していない。将来いずれかの資料が同一性を明示した場合に統合を再検討する。",
+        "MOIS との結び付きは medium confidence かつ「at least historically」の限定付きであり、現在の所属機関は不明と原文が述べる。帰属機関を確定値にしない。",
+        "IOC CSV に113観測あるが、台帳はプロファイルではないためIOCを保存しない。昇格時に原文のIOC一覧から再取得する。",
+        "tech-memo 要約は公開日を2026-11-26の日次ファイルへ収録しているが、原文公開日は2026-11-24である。昇格時は原文公開日を使う。",
+        "KuboShell は malware であり Actor ではない。同名でActorへ統合しない（excluded_name_collisions に記録済み）。"
+      ],
+      "analyst_notes": "2026-12-10の日次チェック（窓 2026-11-14〜2026-12-10）で検知。IOC観測数113は当該窓の未一致名称で2番目に多い。RULES.md の非交渉ガードレール（vendorや製品の使用をそのvendor自身による攻撃と解釈しない／alias一致だけでexact identityへ昇格しない）に従い、MuddyC2Go 再実装というツール系譜の共有を主体の同一性として扱わない。本ルーチンの禁止事項によりプロファイル昇格は行わず提案に留める。"
+    },
+    {
+      "cluster_id": "unknown-cluster--inception-extortion",
+      "primary_name": "Inception（データ恐喝グループ／リークサイト名義。MITRE G0100 の諜報グループ Inception とは別実体）",
+      "aliases": [],
+      "entity_type": "extortion-brand",
+      "status": "tracking",
+      "first_seen": "2026-03",
+      "last_seen": "2026-11-21",
+      "time_basis": "Okta 原文は侵入クラスタ O-UNC-053 を「active since March 2026」とする（最早観測）。Inception 名義のリークサイトは2026-11-16に初出現。ReversingLabs はビッシングキャンペーンを「active since late October 2026」とし、最も早い日付付きルアーを2026-10-26、リークサイトの最新掲載（Lucid Motors）を2026-11-21とする。last_seen は原文が明示した最新の活動日2026-11-21とし、公開日2026-11-23を転用しない。",
+      "tracking_detected_on": "2026-12-10",
+      "detected_via": "2026-12-10の日次チェックで、tech-memo 2026-11-26 のIOC CSVの actor 列に「Inception」が記載され、既存の profiles/inception（canonical name 一致、scope=exact）へ structured-actor-field として74 IOCを伴うレビューキューレコード（record 9）が生成された。しかし profiles/inception は MITRE ATT&CK G0100 の諜報グループ（2014年以降活動、Cloud Atlas / Inception Framework を overlapping alias に持ち、主にロシアを標的とする）であり、本件の恐喝グループとは別実体である。canonical name の完全一致による名称衝突であるため、既存プロファイルへ寄せず本台帳へ分離して記録する。",
+      "attribution": {
+        "state": "unattributed",
+        "actor_type": "financially-motivated-extortion-brand",
+        "notes": "いずれの原文も国家・国籍の帰属を行っていない。Okta は O-UNC-053 を2026年3月以降活動する侵入オペレータのクラスタとし、2026年3〜9月に O-UNC-053 の標的が ShinyHunters のリークサイトへ継続的に掲載されたことから「significant relationship between the two entities」と述べるが、関係の正確な性質は不明とする。ShinyHunters のリークサイト運営者は「almost certainly had relationships with multiple intrusion operators」と評価されており、リークサイトのブランドと侵入オペレータは分離して扱う必要がある。Inception 側は過去のグループとの関係を否定している。"
+      },
+      "observations": [
+        {
+          "observed_on": "2026-12-10",
+          "publisher": "ReversingLabs",
+          "url": "https://www.reversinglabs.com/blog/threat-researchers-notebook-sso-vishing-campaign-associated-with-emerging-inception-extortion-group",
+          "title": "Threat Researcher's Notebook: SSO vishing campaign associated with emerging 'Inception' extortion group",
+          "published_at": "2026-11-23",
+          "source_type": "vendor-research",
+          "reliability": "direct-observation-vendor",
+          "activity_period": "ビッシングキャンペーンは「active since late October 2026」。最早の日付付きルアーは2026-10-26（legal-wernerbros[.]com、legal-activisionblizzard[.]com、medium confidence 群）。最新のドメイン登録は2026-11-17（mcdonalds-legal[.]com）、リークサイト最新掲載は2026-11-21（Lucid Motors）。ハンティング起点として2026-10-21以降を推奨しているが、原文はその起点の根拠を説明していない。",
+          "targets": "リークサイト掲載（攻撃者の主張であり侵害確認ではない）: Advanced Micro Devices (AMD)、Cigna Healthcare、Henry Schein、Paychex、PepsiCo、AutoZone、Lucid Motors の7社。ルアードメインはリークサイト未掲載のブランド（Starbucks、Paramount、Nintendo、Duolingo、Dropbox）も模倣する。原文は業種の割り当てを行っていない。",
+          "malware": [],
+          "tools": [
+            "Okta / NetIQ・OpenText Access Manager を模倣するSSOフィッシングキット",
+            "電話（ビッシング。法務・コンプライアンス対応を装う）"
+          ],
+          "summary": "ReversingLabs が「newly emerged data-extortion group calling itself Inception」として、SSOを狙う大規模ビッシングキャンペーンを報告した。直接のフィッシングキット痕跡を伴う確認済みドメイン21件、high confidence 41件、medium confidence 4件を階層別に公開し、被害組織へ紐付くドメイン一覧とTorリークサイトのアドレスも掲載する。",
+          "verified_by_analyst": "原文を WebFetch で取得して確認した（アクセス日2026-12-10）。公開日 November 23, 2026、「newly emerged data-extortion group calling itself Inception」の表現、ドメイン階層の件数（21/41/4）と原文が41件を「high confidence」と記す点（tech-memo 要約の「関連する可能性が高い41ドメイン」に対応）、2026-10-26の最早ルアー、2026-11-21の Lucid Motors 掲載、2026-11-17のドメイン登録、被害主張7社、模倣ブランド、IOCの公開を直接確認した。ShinyHunters / Scattered Spider / Lapsus$ / The Com への言及が原文に存在しないことも確認した。"
+        },
+        {
+          "observed_on": "2026-12-10",
+          "publisher": "Okta Threat Intelligence",
+          "url": "https://www.okta.com/en-se/blog/threat-intelligence/former_shinyhunters_cluster_moves_to_new_inception_site/",
+          "title": "Former ShinyHunters cluster moves to new INCEPTION site",
+          "published_at": "2026-11-23",
+          "source_type": "vendor-research",
+          "reliability": "direct-observation-vendor",
+          "activity_period": "O-UNC-053 は「active since March 2026」。ShinyHunters リークサイトへの掲載は2026年3〜9月。2026年9月の逮捕後に同サイトが停止し、10月〜11月初旬はどのリークサイトにも O-UNC-053 の標的が現れなかった。2026-11-16に Inception リークサイトが出現し O-UNC-053 の標的が掲載された。Oktaのドメイン追跡期間は2026-03-01〜2026-11-19。クラスタは引き続き活動中とする。",
+          "targets": "業種: technology、healthcare、biotechnology、financial services、insurance、entertainment、gaming、retail、transportation、hospitality、legal。原文の可視部分は被害組織名を挙げていない。",
+          "malware": [],
+          "tools": [
+            "ビッシングとフィッシングキットによるアカウント乗っ取り",
+            "ドメインパターン legal-<target>.com / legaldept-<target>.com / <target>.legal / <target>-legal.com",
+            "レジストラ NICENIC（主）、Spaceship、Tucows、NameSilo",
+            "Cloudflare ネームサーバおよびCloudflare前面（AS13335）",
+            "アカウント乗っ取り元ASN: AS19318 (Internet Utilities Na LLC)、AS210558 (1337 Services GmbH)、AS399486 (Talon Ops LLC)"
+          ],
+          "summary": "Okta Threat Intelligence が、2026年3月以降活動する侵入クラスタ O-UNC-053 について、2026-11-16に出現した Inception リークサイトへ標的が掲載されたことから「very likely」ブランド所属を変更したと評価した。O-UNC-053 自身がサイトを運営しているか別の恐喝アクターと提携しているかは「We cannot currently make a high confidence assessment」と明記する。",
+          "verified_by_analyst": "原文を WebFetch で取得して確認した（アクセス日2026-12-10）。公開日 November 23, 2026、O-UNC-053 の2026年3月以降という活動開始、2026年3〜9月のShinyHunters DLS掲載と「significant relationship between the two entities」の表現、ShinyHunters DLS運営者が「almost certainly had relationships with multiple intrusion operators」である旨、2026-11-16のInception DLS出現、「very likely」のブランド変更評価と運営主体について高確度評価ができないとの明記、業種一覧、ドメインパターン・レジストラ・ASNを直接確認した。原文の一部はフォーム越しにゲートされており、IOC付録そのものは取得できていない。"
+        }
+      ],
+      "related_profiles": [
+        {
+          "slug": "inception",
+          "relation": "name-collision-do-not-merge",
+          "note": "**重要**: profiles/inception は MITRE ATT&CK G0100 の諜報グループで、2014年以降活動し Cloud Atlas / Inception Framework を overlapping alias に持ち、主にロシアおよび米国・欧州・アジア・アフリカ・中東の政府機関や複数業種を標的とする。本クラスタは2026年10月下旬以降のSSOビッシングによるデータ恐喝ブランドであり、動機・手口・活動期間・標的がいずれも異なる。canonical name の完全一致のみを根拠に統合しない。レビューキュー record 9（inception、structured-actor-field、IOC 74件、matched_term=Inception、scope=exact）は、この名称衝突を理由に不採用とする。IOC CSV の actor 列が「Inception」であることは、tech-memo 側の表記が原典の実体を一意に特定していないためであり、profiles/inception への帰属根拠にならない。"
+        },
+        {
+          "slug": "unc6240",
+          "relation": "related-not-merged",
+          "note": "profiles/unc6240 は ShinyHunters を overlapping alias に持つ（vendor: MITRE ATT&CK）。Okta は O-UNC-053 の標的が2026年3〜9月に ShinyHunters リークサイトへ掲載されたことを「significant relationship」としつつ、関係の正確な性質は不明とし、ShinyHunters DLS運営者は複数の侵入オペレータと関係を持っていたと評価する。すなわち O-UNC-053 は ShinyHunters リークサイトへデータを掲載していた侵入オペレータの一つであって、UNC6240 と同一クラスタである根拠はない。リークサイトのブランドと侵入オペレータを分離して扱う。レビューキュー records 7・8・11・12（unc6240、いずれも scope-review-required、matched_term=ShinyHunters、scope=overlapping）も同じ理由で自動解決しない。なお本台帳には status: merged の unknown-cluster--shinyhunters が既に存在し、unc6240 へ統合済みである。"
+        }
+      ],
+      "unresolved_questions": [
+        "O-UNC-053（Okta の侵入クラスタ指定子）と Inception（リークサイト／恐喝ブランド名）の関係が未確定である。Okta 自身が、クラスタがサイトを運営しているか別の恐喝アクターと提携しているかを高確度で評価できないと明記している。本台帳の primary_name はブランド名を採るが、実体が侵入オペレータ側なのかブランド側なのかは未解決である。",
+        "ReversingLabs 原文は ShinyHunters / O-UNC-053 への言及を一切行っておらず、2本の原文が同一実体を扱っていると断定する根拠は Okta 側の評価のみである。独立した一次資料2本としての計上可否はこの切り分けを残したまま判断する。",
+        "リークサイト掲載7社（AMD、Cigna Healthcare、Henry Schein、Paychex、PepsiCo、AutoZone、Lucid Motors）はいずれも攻撃者の主張であり、記事掲載時点で各社による侵害公表はない。被害組織として確定値にしない。",
+        "昇格閾値（独立した一次資料2本以上）は形式上満たし得るが、上記のとおり ReversingLabs と Okta が同一実体を扱うという前提自体が未確定であり、政府・CERT・法執行機関の言及もない。プロファイル昇格は提案に留める。昇格する場合、profiles/inception との canonical name 衝突を解消する slug / canonical name の設計（例: inception-extortion）が必要であり、その判断は指示待ちとする。",
+        "profiles/inception に本件の74 IOCを取り込んではならない。昇格または別プロファイル作成の判断後に原文のドメイン階層（確認済み21／high confidence 41／medium confidence 4）から取得し、階層ごとの confidence を保持する。",
+        "Okta 原文のIOC付録はフォーム越しにゲートされており本走査では未取得である。"
+      ],
+      "analyst_notes": "2026-12-10の日次チェックで検知。本走査で最も重要な発見であり、既存プロファイルの canonical name との完全一致によって74 IOCを伴うレコードが別実体へ結び付けられる寸前だった事例である。AGENTS.md の非交渉ガードレール（Actor / Organization / Malware / Software / Campaign を同名だけで統合しない、alias一致だけで exact identity へ昇格しない）に該当する。恐喝ブランド（リークサイト名義）と侵入オペレータ（O-UNC-053）の分離、および ShinyHunters リークサイトが複数の侵入オペレータのデータを掲載していた点を記録に残すことで、将来の UNC6240 への誤統合も防ぐ。本ルーチンの禁止事項によりプロファイル作成・昇格は行わず提案に留める。"
+    },
+    {
+      "cluster_id": "unknown-cluster--moon-likho",
+      "primary_name": "Moon Likho",
+      "aliases": [],
+      "entity_type": "intrusion-set",
+      "status": "tracking",
+      "first_seen": "2017",
+      "last_seen": "unknown",
+      "time_basis": "Kaspersky 原文は活動を2017年（同年後半の初期活動）まで遡るとする。2018年から提携プログラムによる配布を行い2022年末まで継続、以後は諜報へ移行したとする。Kaspersky の調査自体は2026年5月にエンドポイント製品導入中の感染端末発見から始まった。Part 1 は2017〜2022年を扱い、以後の段階は Part 2 へ繰り延べられているため last_seen は unknown とする。公開日2026-12-09を観測日・活動期間へ転用しない。",
+      "tracking_detected_on": "2026-12-10",
+      "detected_via": "2026-12-10の日次チェックの「確認する一次情報源」巡回で、Kaspersky Securelist ロシア語版（https://securelist.ru/）の公開一覧から検知した。securelist.com（英語版）の一覧には現れておらず、tech-memo の daily-news にも収録されていない（daily-news 全体を grep して該当なし）。config.json の external_sources が securelist.ru を .com と併せて巡回対象に挙げている理由（.com へ出ないロシア語圏アクターの記事が継続的に載る）の、本走査における実例である。既存775プロファイル・本台帳・excluded_name_collisions のいずれにも Moon Likho は存在しない。",
+      "attribution": {
+        "state": "unattributed",
+        "actor_type": "espionage-intrusion-set",
+        "notes": "Kaspersky は「новую проукраинскую группировку」（新たな親ウクライナのグループ）と記述し、「Эту группировку мы назвали Moon Likho.」（このグループを我々は Moon Likho と名付けた）と自社命名であることを明記する。国家機関への帰属は行っていない。グループのハンドルと2018年に逮捕されたボットネット運用者との関係の可能性に触れるが、確度ある帰属は不可能と述べる。親ウクライナという性格付けは原文自身の記述であり、標的がロシア国家部門であることから推定したものではない。"
+      },
+      "observations": [
+        {
+          "observed_on": "2026-12-10",
+          "publisher": "Kaspersky Securelist（ロシア語版）",
+          "url": "https://securelist.ru/tr/moon-likho-part-1-miners-and-moontitle/117968/",
+          "title": "Moon Likho наблюдает за вами из торрентов. Часть 1",
+          "published_at": "2026-12-09",
+          "source_type": "vendor-research",
+          "reliability": "direct-observation-vendor",
+          "activity_period": "初期活動は2017年後半。2018年から提携プログラムによる配布を開始し2022年末まで継続、以後は諜報へ移行。Kaspersky の調査開始は2026年5月（製品導入中に感染ワークステーションを発見）。Part 1 は2017〜2022年を扱い、以後の段階は Part 2 へ繰り延べ。",
+          "targets": "初期段階: 海賊版ソフトやゲームチートをダウンロードする利用者。torrent・海賊版サイト経由で、当初はロシア語プラットフォームを中心とした。2022年以降: 秘匿的な監視と選択的な侵入後活動へ移行し、ロシア国家部門のワークステーションへの関心を示す。原文は他の国・業種を挙げていない。",
+          "malware": [
+            "MoonTitle（2017年。Node.js スクリプトのバックドア。C2からモジュールを取得・更新し、スケジュールタスクでSYSTEM権限で実行する）",
+            "CortelMoney（マイナーモジュール。XMRig で暗号資産を採掘する）",
+            "MoonHauler（C# ドロッパー。7-Zip でパスワード保護アーカイブを展開する。BATスクリプト版も存在）",
+            "HappyLink / HappyLink2（Node.js ローダー兼永続化エージェント。2020年頃から配布。HappyLink2 のC2ドメインは t1000-heal[.]xyz）"
+          ],
+          "tools": [
+            "torrent・海賊版配布サイト",
+            "提携（パートナー）プログラムによる配布（2018〜2022年末）"
+          ],
+          "summary": "Kaspersky が、海賊版ソフト・ゲームチートの配布網を起点に2017年から活動し、2022年末以降は諜報へ移行した親ウクライナのグループ Moon Likho を新規に命名して報告した。Part 1 は2017〜2022年のマイナー配布期と MoonTitle を扱う。",
+          "verified_by_analyst": "原文を WebFetch で取得して確認した（アクセス日2026-12-10）。公開日「09 Дек 2026」、「новую проукраинскую группировку」および「Эту группировку мы назвали Moon Likho.」の逐語、2017年後半の初期活動、2018〜2022年末の提携プログラム、2022年以降の諜報移行、2026年5月の調査開始、標的（海賊版利用者→ロシア国家部門のワークステーション）、MoonTitle / CortelMoney / MoonHauler / HappyLink・HappyLink2 と t1000-heal[.]xyz、IOC（IP・ドメイン・ハッシュ・MoonHaulerのファイル名）とYARAの一部が顧客限定である旨を直接確認した。Awaken Likho / Armored Likho / Core Werewolf への言及が本文に存在しないこと（サイドバーの他記事一覧にのみ Awaken Likho が現れる）も確認した。"
+        }
+      ],
+      "related_profiles": [
+        {
+          "slug": "awaken-likho",
+          "relation": "name-pattern-only-do-not-merge",
+          "note": "profiles/awaken-likho は canonical name Awaken Likho として存在し、本台帳には unknown-cluster--armored-likho も存在する。Kaspersky の「Likho」命名規則を共有するが、Moon Likho の原文本文は Awaken Likho・Armored Likho・Core Werewolf のいずれにも言及していない（サイドバーの他記事一覧にのみ Awaken Likho が現れる）。命名規則の共通だけで統合・関連付けしない。さらに Moon Likho は原文が親ウクライナと記述し標的がロシア国家部門である一方、Awaken Likho / Armored Likho はロシア系として追跡されている点で方向が逆である。将来の誤統合を防ぐための記録であり省略しない。"
+        }
+      ],
+      "unresolved_questions": [
+        "Kaspersky 単独の初報であり、昇格閾値（独立した一次資料2本以上、または政府・CERT・法執行機関の言及）は未達。",
+        "Part 1 は2017〜2022年のみを扱い、2022年末以降の諜報段階は Part 2 で公開予定である。last_seen と現在の活動状況は Part 2 公開後に確定する。",
+        "原文はグループのハンドルと2018年に逮捕されたボットネット運用者との関係の可能性に触れるが、確度ある帰属は不可能と述べる。個人への結び付けを推定で行わない。",
+        "securelist.com（英語版）に対応記事が出るかは未確認。出た場合も同一調査の別言語版であり独立した第2の一次資料には数えない。",
+        "tech-memo の daily-news に未収録のため、IOC CSV の actor 列にも現れていない。IOCは原文に公開されているが、台帳はプロファイルではないため保存しない。昇格時に原文から取得する。"
+      ],
+      "analyst_notes": "2026-12-10の日次チェックで、tech-memo に載らない新規公開を拾う一次情報源巡回のみによって検知した。securelist.ru を独立した巡回対象として維持している設定（config.json の external_sources の note）の有効性を再確認する事例である。親ウクライナという性格付けは原文自身の記述を引用し、標的国から推定していない（AGENTS.md の帰属推定ガードレール）。本ルーチンの禁止事項によりプロファイル作成は行わず提案に留める。"
+    },
+    {
+      "cluster_id": "unknown-cluster--auditteam",
+      "primary_name": "AuditTeam",
+      "aliases": [],
+      "entity_type": "intrusion-set",
+      "status": "tracking",
+      "first_seen": "2026-01-05",
+      "last_seen": "2026-10",
+      "time_basis": "Kaspersky 原文はキャンペーン開始を2026年1月（GitHubのコミット履歴が2026-01-05を示す）とし、自社の初観測を2026-03-10とする。活動は少なくとも2026年10月まで継続し、C2取得に使われたGitHubリポジトリは2026年11月に削除された。last_seen は活動が確認された下限の2026年10月とし、リポジトリ削除月やGitHubコミット日を活動観測日へ代用しない。公開日2026-11-18を観測日・活動期間へ転用しない。",
+      "tracking_detected_on": "2026-12-10",
+      "detected_via": "2026-12-10の日次チェックの「確認する一次情報源」巡回で、Kaspersky Securelist（https://securelist.com/）の公開一覧から検知した。tech-memo の daily-news には収録されていない（daily-news 全体を grep して該当なし）。IOC CSV の actor 列にも現れないため、unmatched_actor_values・unmatched_name_candidates のどちらでも検知できない系統である。既存775プロファイル・本台帳・excluded_name_collisions のいずれにも AuditTeam は存在しない。",
+      "attribution": {
+        "state": "unattributed",
+        "actor_type": "financially-motivated-intrusion-set",
+        "notes": "Kaspersky は OpsAgent キャンペーンを AuditTeam へ high confidence で帰属させる。国家・国籍の帰属は行っていない。原文は AuditTeam を他の既知グループへ結び付けておらず、OpsAgent の機能を Cobalt Strike と比較し、ツール群がAPTグループのものに似ると述べるにとどまる。この「APTに似る」という記述を国家支援の根拠に転用しない。"
+      },
+      "observations": [
+        {
+          "observed_on": "2026-12-10",
+          "publisher": "Kaspersky Securelist",
+          "url": "https://securelist.com/auditteam-opsagent-forced-audit/122031/",
+          "title": "The forced audit: how AuditTeam's OpsAgent framework masks ransomware as consulting",
+          "published_at": "2026-11-18",
+          "source_type": "vendor-research",
+          "reliability": "direct-observation-vendor",
+          "activity_period": "キャンペーン開始は2026年1月（GitHubコミット履歴が2026-01-05）。Kaspersky の初観測は2026-03-10。活動は少なくとも2026年10月まで継続。C2アドレス取得に使われた公開GitHubリポジトリは2026年11月に削除された。公開での初言及は2026年3月の dbdigest.com による。",
+          "targets": "観測された被害国: 中国、フィリピン、セネガル、イタリア、フィンランド、香港、ロシア。リークサイトで追加主張された国: トルコ、タイ、ウクライナ、アルゼンチン、韓国、日本、スペイン。業種については「確認した被害組織はいずれも異なる業種に属する」とのみ述べ、業種別の内訳は示されていない。",
+          "malware": [
+            "OpsAgent（主体のインプラントフレームワーク。C++ の v5.2.8 を経て Rust へ書き直した OpsAgent-rs）",
+            "ローダー（C / .NET / Rust の各版）",
+            "AV/EDR kill モジュール（Beijing Jiangmin Antivirus の KV シリーズを装うドライバでセキュリティ製品を停止する）",
+            "Cryptor モジュール（AES-CBC または ChaCha20 でファイルを暗号化し身代金メモを投下する）"
+          ],
+          "tools": [
+            "Amazon CloudFront サブドメインをC2に使用",
+            "C2アドレス取得用の公開GitHubリポジトリ"
+          ],
+          "summary": "Kaspersky が、脆弱性レポートと引き換えに「Audit & Consulting fee」を要求する特異な恐喝モデルを持つ活動中のグループ AuditTeam を報告した。OpsAgent フレームワークで侵害し、AV/EDR停止ドライバと暗号化モジュールを備える。日本はリークサイト上の主張被害国に含まれる。",
+          "verified_by_analyst": "原文を WebFetch で取得して確認した（アクセス日2026-12-10）。公開日 18 November 2026、「AuditTeam is an active threat group that uses the OpsAgent framework to compromise organizations」の表現、high confidence の帰属、「Audit & Consulting fee」の恐喝モデル、2026-01-05のGitHubコミットと2026-03-10の初観測、2026年10月までの継続と2026年11月のリポジトリ削除、2026年3月の dbdigest.com による公開初言及、観測被害国7カ国とリークサイト主張7カ国（日本を含む）、OpsAgent v5.2.8 / OpsAgent-rs / ローダー3種 / KVドライバ偽装のAV killer / Cryptor、CloudFront C2 と GitHub 経由のC2取得を直接確認した。既知グループへの結び付けが原文に存在しないことも確認した。"
+        }
+      ],
+      "related_profiles": [],
+      "unresolved_questions": [
+        "Kaspersky 単独の技術報告であり、昇格閾値（独立した一次資料2本以上、または政府・CERT・法執行機関の言及）は未達。2026年3月の dbdigest.com による公開初言及は原文からの参照であり、本走査では未取得である。独立した第2の一次資料として数えられるかは要確認。",
+        "リークサイトで主張された被害国（日本を含む）は攻撃者の主張であり、確認された被害ではない。確定値にしない。",
+        "AV/EDR kill ドライバが Beijing Jiangmin Antivirus の KV シリーズを装う点は、同社の関与を意味しない（AGENTS.md: vendorや製品の使用をそのvendor自身による攻撃と解釈しない）。",
+        "OpsAgent は Malware / Software であり Actor ではない。同名でActorへ統合しない。",
+        "ランサムウェア実行を伴う一方で「監査費用」という恐喝建付けを採る点が特異であり、既知のRaaS・恐喝ブランドとの関係は原文が扱っていない。",
+        "tech-memo 未収録のためIOC CSVの観測は存在しない。IOCは原文に公開されているが台帳では保存せず、昇格時に原文から取得する。"
+      ],
+      "analyst_notes": "2026-12-10の日次チェックで、一次情報源巡回のみによって検知した。日本がリークサイト上の主張被害国に含まれるため、日本関連の追跡対象として継続観察の価値が高い。ただし主張被害を確認済み被害として扱わない。本ルーチンの禁止事項によりプロファイル作成は行わず提案に留める。"
+    },
+    {
+      "cluster_id": "unknown-cluster--silentair",
+      "primary_name": "SilentAir",
+      "aliases": [],
+      "entity_type": "intrusion-set",
+      "status": "tracking",
+      "first_seen": "2025",
+      "last_seen": "unknown",
+      "time_basis": "Enea 原文は不審な活動を2025年初頭以降としつつ、それ以前の活動の可能性にも触れる。導入部では観測されたシグナリング活動を約2年間と述べる。攻撃は数カ月の静止期間を挟むバースト状で、活動終期の明示はないため last_seen は unknown とする。公開日2026-11-11（Key Takeaways 追記2026-11-12）を観測日・活動期間へ転用しない。",
+      "tracking_detected_on": "2026-12-10",
+      "detected_via": "2026-12-10の日次チェックの「既存プロファイルに一致しない名前（IOC CSVのactor列）」に LIMINAL PANDA（1観測）と「LIMINAL PANDA (moderate confidence)」（1観測）が現れ、その出典記事（tech-memo 2026-11-16 収録、Enea 2026-11-11公開）を確認する過程で、同記事が Enea により新規命名された SilentAir を併せて報告していることを検知した。SilentAir 自体はIOC CSVの actor 列にも unmatched_name_candidates にも現れていない。既存775プロファイル・本台帳・excluded_name_collisions のいずれにも SilentAir は存在しない。",
+      "attribution": {
+        "state": "vendor-assessed-state-level",
+        "actor_type": "state-level-signalling-intrusion-set",
+        "notes": "Enea は SilentAir を国家級主体（監視企業ではない）と high confidence で評価する一方、中国との結び付きは low confidence にとどめる。low confidence の中国関連評価を確定値へ昇格しない。"
+      },
+      "observations": [
+        {
+          "observed_on": "2026-12-10",
+          "publisher": "Enea",
+          "url": "https://www.enea.com/insights/the-enemy-within-tracking-liminal-panda-and-silentair-through-mobile-networks/",
+          "title": "The Enemy Within: Tracking LIMINAL PANDA and SilentAir through mobile networks",
+          "published_at": "2026-11-11",
+          "source_type": "vendor-research",
+          "reliability": "direct-observation-vendor",
+          "activity_period": "SilentAir: 2025年初頭以降の不審な活動。それ以前の活動の可能性にも言及。導入部は観測されたシグナリング活動を約2年間とする。攻撃は数カ月の静止期間を挟むバースト状。LIMINAL PANDA（別実体）: Enea顧客事業者でのGTPDoor検知は2026年第1四半期開始、追跡自体は18カ月以上。",
+          "targets": "SilentAir: 台湾が主標的。SilentAir 由来の発信元を少なくともアジア6カ国で特定し、さらに十数の国・地域の加入者・ネットワークへの攻撃を観測した。副次標的は東南アジア・東アジアのネットワークで、東アフリカ・中央アジア・中東・欧州も時折対象となる。中国のネットワークは標的になっていない。標的には政治・政府のVIPを含む。",
+          "malware": [
+            "SCTPE（SS7 / Diameter トラフィックを送出するLinuxトロイの木馬。CrowdStrike は SIGweaver と呼称）"
+          ],
+          "tools": [
+            "SS7 および Diameter の悪用（位置追跡、情報収集、通話・SMS傍受）",
+            "不正な位置登録更新による通信迂回",
+            "通知されない silent SMS の大量送信"
+          ],
+          "summary": "Enea が、侵害済みの移動体通信網を踏み台に台湾を中心とした加入者を攻撃する新規命名のシグナリング脅威アクター SilentAir を報告した。一部標的では傍受直後に2FAコードの受信も観測された。SilentAir のバイナリ自体は回収されていない。",
+          "verified_by_analyst": "原文を WebFetch で取得して確認した（アクセス日2026-12-10）。公開日 11 November 2026 と Key Takeaways の2026-11-12追記、「a new signalling threat actor, whom we term SilentAir」の表現、国家級主体の high confidence 評価と中国関連の low confidence 評価の切り分け、LIMINAL PANDA との関係について未確認（共有アクセスか別個の2アクターか両方の可能性）とする記述、2025年初頭以降の観測、台湾主標的とアジア6カ国の発信元、中国ネットワークが標的外である点、SCTPE（CrowdStrikeの SIGweaver）、公開IOCがGTPDoor v3とSCTPEのMD5 2件のみでネットワークIOCが無い点を直接確認した。"
+        }
+      ],
+      "related_profiles": [
+        {
+          "slug": "cl-sta-0969",
+          "relation": "related-not-merged",
+          "note": "同じEnea記事が併せて報告する LIMINAL PANDA（CrowdStrike の呼称）について、原文は Palo Alto Networks の CL-STA-0969 が「largely overlaps」すると引用する。profiles/cl-sta-0969 は canonical name CL-STA-0969 の draft プロファイルとして既に存在する（alias は Pepper Typhoon / Microsoft、overlapping のみ）。したがって LIMINAL PANDA は新規クラスタではなく既存プロファイルの未検証呼称であり、本台帳へは入れず cl-sta-0969 への alias 追加提案として報告する（AGENT.md アクター照合）。SilentAir は別実体であり、Enea は両者の関係を時期・アジアの運用者標的の重複と類似ツール（SCTPE）から「可能だが未確認」とし、直接の関連付けを行っていない。SilentAir が SCTPE では扱えない uninitiated transaction を処理する点、OPSECと稼働時間が異なる点を相違として挙げ、共有アクセスか別個の2つの中国関連アクターかはいずれも可能と述べる。ツール共有と時期の重複だけで統合しない。"
+        }
+      ],
+      "related_clusters": [],
+      "unresolved_questions": [
+        "Enea 単独の初報であり、昇格閾値（独立した一次資料2本以上、または政府・CERT・法執行機関の言及）は未達。",
+        "SilentAir のバイナリは回収されておらず、実装側の根拠は観測されたシグナリングトラフィックに限られる。",
+        "LIMINAL PANDA との関係が未確認である（Enea 自身が見解変更時にブログを更新するとしている）。共有アクセスか別個の2アクターかは未解決のまま保持する。",
+        "中国関連の評価は low confidence である。中国のネットワークが標的外であることを帰属根拠に転用しない。",
+        "原文は Red Menschen を別個の中国関連アクターとして言及する。本走査では Red Menschen の原典を未確認であり、本台帳にも profiles/ にも存在しない。次走査の確認対象とする。",
+        "公開IOCはGTPDoor v3とSCTPEのMD5 2件のみで、SilentAir 固有のネットワークIOCは公開されていない。",
+        "Enea は移動体通信網のシグナリング監視事業者であり、観測範囲は自社顧客事業者に限られる。世界規模の推定（数十事業者）は下限・推定として扱う。"
+      ],
+      "analyst_notes": "2026-12-10の日次チェックで、IOC CSVの未一致名 LIMINAL PANDA（2観測）の出典確認を通じて検知した。LIMINAL PANDA 側は既存 profiles/cl-sta-0969 の未検証呼称であり台帳へ入れず alias 追加提案とする一方、SilentAir は原文が新規命名した別実体であるため本台帳へ登録する。AGENT.md「未一致は新規クラスタではなく、まず既存アクターの検証済みでない呼称の可能性を疑う」に従った切り分けの実例である。本ルーチンの禁止事項によりプロファイル作成・alias追加は行わず提案に留める。"
+    },
+    {
+      "cluster_id": "unknown-cluster--gt13",
+      "primary_name": "GT13（GreyNoise Threat 13。GreyNoise の活動クラスタ指定子）",
+      "aliases": [],
+      "entity_type": "intrusion-set",
+      "status": "tracking",
+      "first_seen": "2026-10-02",
+      "last_seen": "2026-11-02",
+      "time_basis": "GreyNoise 原文の詳細タイムラインは 2026-10-02 13:17:45 UTC 〜 2026-11-02 03:19:46 UTC を示す。一方で要約は「between October 17th and November 2nd, 2026」と記し、両者は食い違う。より早いタイムライン始点を first_seen に採り、この不一致を unresolved_questions に残す。原文は攻撃者がアクセスを維持していたことから活動継続の可能性に言及するため、last_seen は観測の終端であって活動終期ではない。公開日2026-11-23を観測日へ転用しない。",
+      "tracking_detected_on": "2026-12-10",
+      "detected_via": "2026-12-10の日次チェックの「既存プロファイルに一致しない名前（IOC CSVのactor列）」に GT13 が73観測（未一致名称中4番目）として現れた。出典は tech-memo 2026-11-25 のIOC CSV。既存775プロファイル・本台帳・excluded_name_collisions のいずれにも GT13 は存在しない。レビューキューには照合先プロファイルが無いためレコードが生成されていない（unmatched_actor_values へ落ちる系統）。",
+      "attribution": {
+        "state": "unattributed",
+        "actor_type": "unattributed-intrusion-set",
+        "notes": "GreyNoise は GT13 を既知・公開追跡中のいずれの脅威グループへも帰属させておらず、動機・出身国を評価するだけの情報がないと明記する。攻撃者がAIおよびエージェント型システムを使っていると疑うが、これは疑いであって帰属ではない。99のIPアドレスは大半がExpressVPNの出口または侵害されたCheck Point機器であり、IP所在地を帰属根拠に用いない（AGENTS.md ガードレール）。"
+      },
+      "observations": [
+        {
+          "observed_on": "2026-12-10",
+          "publisher": "GreyNoise",
+          "url": "https://www.greynoise.io/blog/check-point-security-management-servers-intrusion-campaign",
+          "title": "99 IPs but a C2 ain't one: An Active Intrusion Campaign Against Check Point Security Management Servers",
+          "published_at": "2026-11-23",
+          "source_type": "vendor-research",
+          "reliability": "direct-observation-vendor",
+          "activity_period": "詳細タイムラインは 2026-10-02 13:17:45 UTC 〜 2026-11-02 03:19:46 UTC。要約は「between October 17th and November 2nd, 2026」と記し不一致がある。原文は攻撃者がアクセスを維持していたことから活動継続の可能性に言及する。",
+          "targets": "少なくとも22の異なる組織、24台の Check Point Security Management Server。国: 英国、アイルランド、フランス、オランダ、ギリシャ、ドイツ、オーストリア、ブルガリア、ポーランド、インド、タイ、ベトナム、韓国、香港、中国、オーストラリア、米国。業種: 金融サービス、エネルギー、政府、運輸、鉱業、エンジニアリング、製造。GreyNoise は標的選定に地理的・業種的な偏りは見られないとする。",
+          "malware": [],
+          "tools": [
+            "Nmap",
+            "Chisel",
+            "Impacket",
+            "Paramiko およびその他のPythonツール"
+          ],
+          "summary": "GreyNoise が、Check Point Security Management Server を標的とする進行中の侵入キャンペーンを GreyNoise Threat 13 (GT13) として追跡すると報告した。CVE-2026-61500 で侵害した Rejetto HTTP File Server を中継・窃取データ集約に用い、侵入後に SmartConsole の認証回避 CVE-2026-16232 を悪用して、ファイアウォールのデータベース・認証情報・設定・内部CA関連ファイルを窃取した。悪用CVEには CVE-2025-5777（Citrix NetScaler）、CVE-2024-21893（Ivanti）、CVE-2026-41089（Windows NetLogon）、CVE-2026-98432（Linux IPv4 use-after-free）も含まれ、後続活動では CVE-2020-1472、CVE-2023-4966、CVE-2021-26855/34473、CVE-2021-21972 / CVE-2023-34048 といった旧CVEも使われた。",
+          "verified_by_analyst": "原文を WebFetch で取得して確認した（アクセス日2026-12-10）。公開日 November 23, 2026（著者 Steve Miller）、「We are tracking this set of threat activity as GreyNoise Threat 13 (GT13)」の逐語、要約（10/17〜11/2）と詳細タイムライン（2026-10-02 13:17:45 UTC〜2026-11-02 03:19:46 UTC）の日付不一致、22組織・24サーバー、17カ国と7業種、CVE一覧、ツール（Nmap / Chisel / Impacket / Paramiko）、既知グループへの帰属が無く動機・出身国の評価もできないとする明記、AI・エージェント型システム利用が疑いに留まる点、IOC表（newpayapp[.]com 等のドメイン、99 IP、HASSH フィンガープリント、User-Agent 文字列）を直接確認した。"
+        }
+      ],
+      "related_profiles": [],
+      "unresolved_questions": [
+        "GreyNoise 単独の初報であり、昇格閾値（独立した一次資料2本以上、または政府・CERT・法執行機関の言及）は未達。",
+        "原文内で観測期間の記述が食い違う（要約 2026-10-17 起点 / 詳細タイムライン 2026-10-02 起点）。昇格時にどちらを採るかは原文へ再確認が必要であり、現時点では早い方を下限とする。",
+        "GT## は GreyNoise の活動クラスタ指定子であり、後日改称または既知クラスタへ統合される可能性がある。",
+        "99のIPアドレスは大半がExpressVPN出口または侵害されたCheck Point機器であり、攻撃元の判定には使えない。IOC取込時にこの区別を保持する必要がある。",
+        "Check Point への初期侵入経路が原文時点で不明である。",
+        "攻撃者はアクセスを維持していたため、2026-11-02は観測の終端であって活動終期ではない。",
+        "Check Point は被害製品のベンダーであり、ベンダー自身による攻撃ではない（AGENTS.md ガードレール）。",
+        "IOC CSVに73観測があるが、台帳はプロファイルではないためIOCを保存しない。昇格時に原文のIOC表から取得する。"
+      ],
+      "analyst_notes": "2026-12-10の日次チェックで検知。IOC観測数73は当該窓の未一致名称で4番目に多い。被害が17カ国22組織に及び、セキュリティ管理サーバーの内部CAまで窃取された点で影響が大きい一方、帰属は一切行われていない。本ルーチンの禁止事項によりプロファイル作成は行わず提案に留める。"
+    },
+    {
+      "cluster_id": "unknown-cluster--operation-shadowcloud",
+      "primary_name": "Operation ShadowCloud（Kaspersky の作戦名。運用者の呼称は未確立）",
+      "aliases": [],
+      "entity_type": "campaign",
+      "status": "tracking",
+      "first_seen": "2024-11",
+      "last_seen": "2026-11-17",
+      "time_basis": "Kaspersky Part 1 はキャンペーンを2026年初頭に特定したとし、リポジトリ作成日から運用者が少なくとも2024年末までにインフラ準備を始めていたとする（最新の日付付き項目は2025年12月作成のリポジトリ）。Apiiro（tech-memo 2026-12-05 経由）は復元した指令から2024年11月以降約2年間の活動と23カ国の標的を報告し、Kaspersky 公表から23分後の2026-11-17にも台湾国民党(KMT)端末へ新規指令が送られたとする。first_seen は Apiiro の2024年11月、last_seen は原文が明示した最新の活動日2026-11-17とする。リポジトリ作成日は準備の痕跡であって活動観測日ではないため混用しない。公開日を観測日へ転用しない。",
+      "tracking_detected_on": "2026-12-10",
+      "detected_via": "2026-12-10の日次チェックの「既存プロファイルに一致しない名前（IOC CSVのactor列）」に Operation ShadowCloud が25観測として現れた（出典 tech-memo 2026-12-05 のIOC CSV、Apiiro 記事）。あわせて一次情報源巡回で Kaspersky Securelist の公開一覧に Part 1 / Part 2 を確認した。既存775プロファイル・本台帳・excluded_name_collisions のいずれにも Operation ShadowCloud は存在しない。",
+      "attribution": {
+        "state": "unattributed",
+        "actor_type": "state-nexus-espionage-campaign",
+        "notes": "Kaspersky Part 1 は特定のアクターへの帰属を行わず、Chinese-speaking threat groups との結び付きの検討を Part 2 へ繰り延べている（Part 1 には確度表現もない）。Apiiro は簡体字の使用、北京時間の勤務帯、振替出勤日を含む中国本土の休日暦との一致から運用チームが中国本土を拠点とすると評価する。これは運用者の所在に関する評価であって国家支援の立証ではない。言語・タイムゾーン・休日暦を国家支援の根拠へ昇格しない（AGENTS.md ガードレール）。"
+      },
+      "observations": [
+        {
+          "observed_on": "2026-12-10",
+          "publisher": "Kaspersky Securelist",
+          "url": "https://securelist.com/operation-shadowcloud-gitdoor/122004/",
+          "title": "Operation ShadowCloud: cloud service–based backdoors targeting government networks in Asia and Africa. Part 1",
+          "published_at": "2026-11-17",
+          "source_type": "vendor-research",
+          "reliability": "direct-observation-vendor",
+          "activity_period": "Kaspersky はキャンペーンを2026年初頭に特定し、終期は示していない。リポジトリ作成日から運用者が少なくとも2024年末までにインフラ準備を始めていたとし、最新の日付付き項目は2025年12月作成のリポジトリである。これらは準備の痕跡であって活動観測日ではない。",
+          "targets": "被害はアジアとアフリカで確認され、主に政府部門。台湾の組織内で MeshAgent 2インスタンスを観測した。",
+          "malware": [
+            "GitDoor（MD5 552f0a9c…。Part 1 で解析）",
+            "GraphDoor（MD5 14ec33ea…。Part 2 で扱う）"
+          ],
+          "tools": [
+            "正規の MeshAgent ユーティリティ（2つのバックドア投下に悪用）",
+            "サイドローディングに使われた正規実行ファイル",
+            "GitHub アカウント",
+            "クラウドストレージホスト"
+          ],
+          "summary": "Kaspersky が、正規の MeshAgent を悪用して新規の2バックドア GitDoor / GraphDoor を投下する活動中の侵入キャンペーンを Operation ShadowCloud と命名して報告した。Part 1 は GitDoor を解析し、アクター名の提示や既知グループへの結び付けは行っていない。",
+          "verified_by_analyst": "原文を WebFetch で取得して確認した（アクセス日2026-12-10）。公開日 17 November 2026、「The threat actor behind it is abusing the legitimate MeshAgent utility to drop two brand-new backdoors.」の表現、2026年初頭の特定と終期の不記載、2024年末までのインフラ準備と2025年12月作成リポジトリ、アジア・アフリカの政府部門および台湾組織内の MeshAgent 2インスタンス、GitDoor / GraphDoor の MD5、Part 1 がアクター名も既知グループへの結び付けも行わず Chinese-speaking threat groups の検討を Part 2 へ繰り延べている点、IOCがハッシュ・MeshAgent C2 IP・サイドローディング用正規実行ファイル・GitHubアカウント・クラウドストレージホストを含み追加IOCとYARAは顧客限定である点を直接確認した。"
+        },
+        {
+          "observed_on": "2026-12-10",
+          "publisher": "Apiiro",
+          "url": "https://apiiro.com/blog/gitdoor",
+          "title": "GitDoor",
+          "published_at": "2026-12-05",
+          "source_type": "vendor-research",
+          "reliability": "unverified-this-scan",
+          "activity_period": "tech-memo 要約（2026-12-05）によれば、2024年11月から約2年間の活動で少なくとも23カ国が標的。Kaspersky 公表（2026-11-17）から23分後にも台湾国民党(KMT)端末へ新規指令が送られ、その後複数端末でグループポリシータスクが作成された。**原文は本走査で未取得のため、これらは二次情報（tech-memo 要約）に基づく。**",
+          "targets": "tech-memo 要約によれば、台湾の主要3政党、フィリピン沿岸警備隊、米連邦政府の請負業者や労組。トランプ氏関連施設のサイトでは制作委託先サーバー上のコードや設定が狙われた。**原文未取得。**",
+          "malware": [
+            "GitDoor"
+          ],
+          "tools": [
+            "公開GitHubリポジトリのコミット履歴に残る指令ファイル（削除後も履歴に残存）"
+          ],
+          "summary": "Apiiro が Operation ShadowCloud を調査し、公開GitHubリポジトリのコミット履歴から GitDoor の指令80,409件を復元したとされる。104リポジトリのうち92が被害端末に結び付き、2,902件の異なるファイル取得が指示されていたが実際の転送結果は未確認。**本走査では原文を取得できておらず（JavaScript描画のためWebFetchが本文を返さない）、記述はすべて tech-memo 要約に基づく未検証の二次情報である。**",
+          "verified_by_analyst": "**未確認。** https://apiiro.com/blog/gitdoor を WebFetch で取得したが、返却されたのはナビゲーションとページ索引のみで本文が含まれなかった（アクセス日2026-12-10）。本observationは tech-memo 2026-12-05 の要約に基づく記録であり、独立した一次資料としては計上しない。次走査でブラウザ描画等により原文を取得して検証する。"
+        }
+      ],
+      "related_profiles": [],
+      "unresolved_questions": [
+        "Apiiro 原文（https://apiiro.com/blog/gitdoor）が本走査で取得できていない（JavaScript描画のためWebFetchが本文を返さない）。したがって独立した一次資料は Kaspersky Part 1 の1本のみで、昇格閾値は未達として扱う。次走査でブラウザ描画により取得する。",
+        "Kaspersky Part 2（https://securelist.com/operation-shadowcloud-graphdoor/122005/）が Chinese-speaking threat groups との結び付きを扱うとされるが本走査では未取得である。Part 1 と Part 2 は同一調査の分割であり独立した2本の一次資料には数えない。",
+        "運用者の呼称が未確立である。Operation ShadowCloud は Kaspersky の作戦名であり Actor 指定子ではない。GitDoor / GraphDoor は Malware であって Actor ではない。いずれも同名でActorへ統合しない。",
+        "Apiiro の中国本土拠点評価（簡体字・北京時間・休日暦）は運用者の所在に関する評価であり、国家支援の立証ではない。原文未取得のため確度表現も未確認である。",
+        "Apiiro が復元した2,902件のファイル取得指令について、実際の転送成否は原文自身が未確認としている（tech-memo 要約経由）。被害を確定値にしない。",
+        "トランプ氏関連施設・台湾主要政党・フィリピン沿岸警備隊・米連邦請負業者といった標的は tech-memo 要約由来であり原文未確認である。",
+        "IOC CSVに25観測があるが、台帳はプロファイルではないためIOCを保存しない。"
+      ],
+      "analyst_notes": "2026-12-10の日次チェックで、IOC CSVの未一致名（25観測）と一次情報源巡回の双方から検知した。本エントリは、Kaspersky Part 1 のみを検証済みの一次資料とし、Apiiro 側は原文未取得の二次情報として明示的に区別して記録する。OSINT_RULES.md「検索結果のスニペットだけを証拠として使用しない」および「『反証が見つからなかった』を『反証なし』と断定しない」に従い、未取得であることと検証範囲を残す。本ルーチンの禁止事項によりプロファイル作成は行わず提案に留める。"
+    },
+    {
+      "cluster_id": "unknown-cluster--xaocmail-clickfix",
+      "primary_name": "XaocMail / Phantom53 を用いる ClickFix キャンペーン（運用者の呼称は未確立。ロシア語話者）",
+      "aliases": [],
+      "entity_type": "campaign",
+      "status": "tracking",
+      "first_seen": "2025-10",
+      "last_seen": "2026-11-13",
+      "time_basis": "SOCRadar 原文は準備開始を2025年10月、2026年初頭にフィッシングの試験とフレームワーク開発、本格始動を2026年8月とし、公開時点でなお活動中とする。活動終期の明示がないため last_seen は原文が活動継続を述べた公開日2026-11-13を上限として用い、これは観測の終端であって活動終期ではない。",
+      "tracking_detected_on": "2026-12-10",
+      "detected_via": "2026-12-10の日次チェックの「既存プロファイルに一致しない名前（IOC CSVのactor列）」に「XaocMail ClickFix campaign」が58観測（未一致名称中6番目）として現れた。出典は tech-memo 2026-11-18 のIOC CSV。既存775プロファイル・本台帳・excluded_name_collisions のいずれにも XaocMail は存在しない。運用者が未命名のキャンペーン単位クラスタは、アクター指定子の不在を理由に不登録としない（本台帳の arrayref Rustクレート侵害キャンペーンの先例、analyst_notes 2026-08-23 の判断）。",
+      "attribution": {
+        "state": "unattributed",
+        "actor_type": "unnamed-operator-campaign",
+        "notes": "SOCRadar はグループ名を示さず、キャンペーンを「operated by a Russian-speaking threat actor」とのみ記述する。原文は標的業種に対する攻撃者の意図も未確認とする。ロシア語話者という記述は原文の言語根拠に基づくものであり、国家支援・国籍の帰属ではない。"
+      },
+      "observations": [
+        {
+          "observed_on": "2026-12-10",
+          "publisher": "SOCRadar",
+          "url": "https://socradar.io/blog/xaocmail-clickfix-phantom53-havox-america-asia-europe/",
+          "title": "XaocMail ClickFix: Phantom53 and HavoX across America, Asia and Europe",
+          "published_at": "2026-11-13",
+          "source_type": "vendor-research",
+          "reliability": "direct-observation-vendor",
+          "activity_period": "準備開始は2025年10月。2026年初頭にフィッシング試験とフレームワーク開発。本格始動は2026年8月で、公開時点（2026-11-13）でなお活動中。",
+          "targets": "国（受信者メールのTLDから推定）: ブラジルとペルーが集中的に狙われ、アジアはインドとインドネシア、欧州はスペイン。業種: technology / IT がやや多く、金融、教育、政府、物流、製造が同程度の比率で分布。規模: 個別化された XaocMail ページを約1,000件特定。",
+          "malware": [
+            "Phantom53（C2フレームワーク。DNS-over-HTTPS でビーコンとPowerShell実行を行う。主にMSI形式で配布）",
+            "HavoX（Phantom53 の watcher が必要に応じてメモリ内へ展開する Havoc Demon 後方利用エージェントの呼称）"
+          ],
+          "tools": [
+            "XaocMail（ロシア語で ChaosMail。自己ホスト型のフィッシングプラットフォーム。個別化されたClickFixルアーを生成する）",
+            "Cloudflare Workers 上のClickFixページ",
+            "署名済み pythonw.exe と不正なPython拡張モジュール",
+            "週単位のSHA256ベースDGAと配信先切替",
+            "Claude Code を用いた開発と仮想環境での感染・後処理の自動試験（コードとロシア語の試験指示から確認）"
+          ],
+          "summary": "SOCRadar が、ロシア語話者の攻撃者による多段階ClickFixキャンペーンを報告した。文書共有通知を装う個別メールを XaocMail で送り、Cloudflare Workers 上のClickFixページでコマンド実行させ Phantom53 を導入し、選別した端末へ HavoX をメモリ内展開する。",
+          "verified_by_analyst": "原文を WebFetch で取得して確認した（アクセス日2026-12-10）。公開日 November 13, 2026、グループ名を示さず「operated by a Russian-speaking threat actor」とのみ記述する点、「XaocMail (translated as ChaosMail), a phishing platform」としてツールとして導入している点（アクター名ではない）、2025年10月の準備開始・2026年初頭の試験・2026年8月の本格始動と公開時点で活動中である点、標的国（ブラジル・ペルー・インド・インドネシア・スペイン）が受信者メールTLDからの推定である点、業種分布、約1,000件の個別化ページ、Phantom53 / HavoX の性質、IOC（IP・ドメイン・URL・運用者メール・SHA256）とATT&CKマッピングの公開を直接確認した。"
+        }
+      ],
+      "related_profiles": [],
+      "unresolved_questions": [
+        "SOCRadar 単独の初報であり、昇格閾値（独立した一次資料2本以上、または政府・CERT・法執行機関の言及）は未達。",
+        "**XaocMail はフィッシングプラットフォーム（ツール）の名称であり、Actor 名ではない。** tech-memo のIOC CSVは actor 列に「XaocMail ClickFix campaign」を入れており原典より強い表記になっている。昇格時にはこの差を解消し、運用者（未命名のロシア語話者アクター）を実体、XaocMail / Phantom53 / HavoX を Capability として分離する必要がある。",
+        "標的国は受信者メールのTLDからの推定であり、被害組織の所在地として確定しない。",
+        "運用者の呼称が未確立であり、将来いずれかのベンダーが命名した場合に本エントリへ呼称を追加する。",
+        "原文は攻撃者の標的業種に対する意図を未確認とする。動機を確定値にしない。",
+        "IOC CSVに58観測があるが、台帳はプロファイルではないためIOCを保存しない。",
+        "tech-memo 要約は公開日を2026-11-18の日次ファイルへ収録しているが、原文公開日は2026-11-13である。昇格時は原文公開日を使う。"
+      ],
+      "analyst_notes": "2026-12-10の日次チェックで検知。IOC観測数58は当該窓の未一致名称で6番目に多い。本エントリの主目的は、IOC CSV の actor 列が原典より強い帰属（ツール名をアクター名として扱う表記）になっている点を記録し、XaocMail をアクターとして profiles/ へ昇格させる誤りを防ぐことである。運用者が未命名であることを理由に不登録とはしない。本ルーチンの禁止事項によりプロファイル作成は行わず提案に留める。"
+    },
+    {
+      "cluster_id": "unknown-cluster--trojanpony",
+      "primary_name": "TrojanPony（AIR Research のキャンペーン名。運用者の呼称は未確立）",
+      "aliases": [],
+      "entity_type": "campaign",
+      "status": "tracking",
+      "first_seen": "2026-07",
+      "last_seen": "2026-11-26",
+      "time_basis": "AIR Research 原文は「Since July 2026, an attacker has published fake」として2026年7月以降の活動を扱い、最新の状況確認を2026-11-26とする。last_seen は原文が明示した最新確認日2026-11-26とし、これは観測の終端であって活動終期ではない。公開日と同日であるため、公開日を観測日へ転用したものではないことを明記する（原文自身が同日時点の掲載状況を確認している）。",
+      "tracking_detected_on": "2026-12-10",
+      "detected_via": "2026-12-10の日次チェックの「既存プロファイルに一致しない名前（IOC CSVのactor列）」に TrojanPony が19観測として現れた。出典は tech-memo 2026-12-01 のIOC CSV。既存775プロファイル・本台帳・excluded_name_collisions のいずれにも TrojanPony は存在しない。なお本台帳には PolinRider を言及する unknown-cluster--ghostaction / unknown-cluster--glassworm が既にあるが、TrojanPony はいずれとも別の活動である。",
+      "attribution": {
+        "state": "unattributed",
+        "actor_type": "unnamed-operator-campaign",
+        "notes": "AIR Research はキャンペーンを命名グループや国家へ帰属させていない。アカウント `0xwilliamortiz`（削除済み）を運用する攻撃者とのみ言及する。abuse.ch はマルウェアファミリを MopsStealer として追跡する。アカウントハンドルを実体の帰属根拠に用いない。"
+      },
+      "observations": [
+        {
+          "observed_on": "2026-12-10",
+          "publisher": "AIR Research",
+          "url": "https://www.air.security/blog-posts/trojanpony",
+          "title": "TrojanPony: A Live Skills Malware Campaign spreading in the wild",
+          "published_at": "2026-11-26",
+          "source_type": "vendor-research",
+          "reliability": "direct-observation-vendor",
+          "activity_period": "2026年7月以降（「Since July 2026, an attacker has published fake」）。2026年11月には偽のAIデスクトップアプリやGTA VIの偽PC版も配布に使われた。最新の状況確認は2026-11-26（悪意あるスキルが skills[.]sh に掲載され、独立したスキャナー3件すべてで合格と表示されていた）。",
+          "targets": "コーディングエージェントのスキル・プラグインを導入する開発者および利用者が主標的。後続のルアーはAIデスクトップアプリ利用者とGTA VIのPC版を探す利用者を狙う。原文は業種・国を挙げていない。攻撃者は窃取したGitHubトークンで既存20リポジトリへマルウェアを含む変更を加え、CIのシークレットをTelegramへ送信するワークフローも追加した。",
+          "malware": [
+            "MopsStealer（トロイ本体。RuntimeBroker.exe を装いスケジュールタスクで永続化し、C2から追加モジュールを取得する。abuse.ch も同名でファミリ追跡）",
+            "悪意ある libcurl.dll ローダー"
+          ],
+          "tools": [
+            "ponytail / andrej-karpathy-skills 等の「改良版」を装う偽スキル",
+            "名称変更した正規署名済み Notepad++ アップデーター（GUP.exe）によるDLLサイドローディング",
+            "Microsoft Defender の除外設定追加",
+            "skills[.]sh への掲載",
+            "窃取したGitHubトークンによる既存リポジトリ改変"
+          ],
+          "summary": "AIR Research が、AIコーディングエージェント向けの偽「スキル」でWindowsマルウェアを配布する進行中のキャンペーンを TrojanPony として報告した。元の配布アカウント削除後も413件のコピーが残り、11月の別ルアーと乗っ取られたリポジトリを含め、配布を確認した公開リポジトリは487件に上った。",
+          "verified_by_analyst": "原文を WebFetch で取得して確認した（アクセス日2026-12-10）。公開日 November 26, 2026、「TrojanPony: A Live Skills Malware Campaign spreading in the wild」としてキャンペーン名で導入しており脅威アクター名でもマルウェア名でもない点（トロイ本体は MopsStealer）、2026年7月以降の活動と2026-11-26の最新確認、標的（コーディングエージェントのスキル利用者・開発者、AIデスクトップアプリ利用者、GTA VI PC版を探す利用者）、MopsStealer / libcurl.dll / 署名済み GUP.exe / RuntimeBroker.exe 永続化、命名グループ・国家への帰属が無く `0xwilliamortiz` アカウントにのみ言及する点、abuse.ch が MopsStealer として追跡する点、IOC（ハッシュ・C2ドメイン・IP・DuckDNS予備名・ホスト痕跡・mutex・スケジュールタスク名・影響487リポジトリ）の公開を直接確認した。"
+        }
+      ],
+      "related_profiles": [],
+      "unresolved_questions": [
+        "AIR Research 単独の初報であり、昇格閾値（独立した一次資料2本以上、または政府・CERT・法執行機関の言及）は未達。abuse.ch による MopsStealer のファミリ追跡はマルウェア側の追跡であって主体の独立確認ではない。",
+        "**TrojanPony はキャンペーン名であり、Actor 名でもマルウェア名でもない。** tech-memo のIOC CSVは actor 列に「TrojanPony」を入れており原典より強い表記になっている。昇格時にはこの差を解消し、運用者（未命名）を実体、MopsStealer を Malware として分離する必要がある。",
+        "運用者の呼称が未確立であり、将来いずれかのベンダーが命名した場合に本エントリへ呼称を追加する。",
+        "アカウント `0xwilliamortiz` は削除済みであり、同一運用者による他の活動との結び付きは未確認である。ハンドル一致だけで統合しない。",
+        "原文は標的の業種・国を挙げていない。標的像が未確定である。",
+        "IOC CSVに19観測があるが、台帳はプロファイルではないためIOCを保存しない。",
+        "tech-memo 要約は公開日を2026-12-01の日次ファイルへ収録しているが、原文公開日は2026-11-26である。昇格時は原文公開日を使う。"
+      ],
+      "analyst_notes": "2026-12-10の日次チェックで検知。本エントリの主目的は、IOC CSV の actor 列が原典より強い帰属（キャンペーン名をアクター名として扱う表記）になっている点を記録し、TrojanPony をアクターとして profiles/ へ昇格させる誤りを防ぐことである。AIコーディングエージェントの「スキル」エコシステムを配布経路とする点で新しい供給経路であり、継続観察の価値がある。本ルーチンの禁止事項によりプロファイル作成は行わず提案に留める。"
     }
   ],
   "excluded_name_collisions": [
@@ -13601,7 +14135,79 @@
       "matched_term": "ARTEX AI",
       "article": "https://workos.com/security/bulletins/october-30th-2026-data-security-incident",
       "reason": "攻撃フレームワーク名 ARTEX との衝突。unmatched_name_candidates 由来であり matched_profile は null。ARTEX はエージェント型AI攻撃フレームワークの名称であり、複数の別クラスタ（Microsoft の Storm-0940 / Storm-3358、CrowdStrike の VAPOR PANDA）が利用している。フレームワーク名を単一の実行主体として扱わない。追跡対象としない。恒久的な対処は config.json の matching.ignored_name_candidates への追加であり、本ルーチンでは提案に留める。"
+    },
+    {
+      "matched_profile": "sea-turtle",
+      "matched_term": "SILICON",
+      "article": "https://www.jamf.com/blog/lawfulrat-macos-rat/",
+      "reason": "CPUアーキテクチャ名 Apple Silicon との衝突。根拠文は tech-memo 2026-12-09 の「IntelとApple Siliconの両方に対応し、配布経路は不明。」であり、profiles/sea-turtle の alias 「SILICON」(overlapping) への部分一致である。記事はJamf Threat Labsによる macOS RAT「LawfulRAT」のマルウェア解析で、実行主体の命名も帰属も行われていない。レビューキュー record 26（sea-turtle、name-collision）は本理由により不採用。SILICON は config.json の matching.unsafe_prose_aliases に登録済みだがレコード生成自体は抑止されていない。追跡対象としない。"
+    },
+    {
+      "matched_profile": "earth-lusca",
+      "matched_term": "CHROMIUM",
+      "article": "https://www.jamf.com/blog/lawfulrat-macos-rat/",
+      "reason": "ブラウザエンジン Chromium との衝突。根拠文は tech-memo 2026-12-09 の「Chromium系ブラウザーのプロファイルを複製し、Chrome DevTools Protocol（CDP）を使ってログイン済みのアカウントを遠隔操作できる。」であり、profiles/earth-lusca の alias 「CHROMIUM」(overlapping) への一致である。記事は macOS RAT「LawfulRAT」の解析で実行主体の命名も帰属も行われていない。レビューキュー record 24（earth-lusca、name-collision）は本理由により不採用。同じaliasによる別記事での衝突は本台帳に複数記録済みであり、同じ衝突を毎日再検討しない。追跡対象としない。"
+    },
+    {
+      "matched_profile": null,
+      "matched_term": "PHP",
+      "article": "https://research.checkpoint.com/2026/php2shell-exploitation-on-check-point-gateway/",
+      "reason": "プログラミング言語名 PHP との衝突。daily_check.py の「本文から抽出した未登録のアクター名候補」（unmatched_name_candidates）由来であり matched_profile は null。根拠文は tech-memo 2026-11-14 の「攻撃者はPHPのCVE-2026-109618とCVE-2026-109619で初期アクセスを獲得し」であり、言語処理系の脆弱性を指す。実行主体ではない。恒久的な対処は config.json の matching.ignored_name_candidates への追加であり、本ルーチンでは提案に留める。追跡対象としない。"
+    },
+    {
+      "matched_profile": null,
+      "matched_term": "Barracuda XDR",
+      "article": "https://trust.barracuda.com/security/barracuda-xdr-integration-credentials",
+      "reason": "Barracuda Networks の製品名との衝突。unmatched_name_candidates 由来であり matched_profile は null。根拠文は tech-memo 2026-11-17 の「攻撃者はBarracuda XDRの顧客連携資格情報を保存するシステムへ到達した。」で、被害ベンダーの自社製品名である。Barracuda は被害組織であり、vendorや製品の使用をそのvendor自身による攻撃と解釈しない（AGENTS.md ガードレール）。追跡対象としない。"
+    },
+    {
+      "matched_profile": null,
+      "matched_term": "BeyondTrust Remote Support",
+      "article": "https://github.com/vmware/vcf-security-and-compliance-guidelines/blob/main/security-advisories/vmsa-2026-0009/README.md",
+      "reason": "BeyondTrust の製品名との衝突。unmatched_name_candidates 由来であり matched_profile は null。根拠文は tech-memo 2026-11-21 の「攻撃者はBeyondTrust Remote SupportのゼロデイCVE-2026-102764を悪用して侵入し」で、悪用された製品名である。製品のベンダーを攻撃実行主体と解釈しない（AGENTS.md ガードレール）。当該悪用の主体は GTIG が ARMORY CASTLE（旧UNC5221）へ帰属させており、profiles/unc5221 の対象である。追跡対象としない。"
+    },
+    {
+      "matched_profile": null,
+      "matched_term": "Bell",
+      "article": "https://www.bleepingcomputer.com/news/security/bell-canada-says-agentic-hacker-stole-enterprise-customer-data/",
+      "reason": "被害組織名 Bell Canada の一部との衝突。unmatched_name_candidates 由来であり matched_profile は null。根拠文は tech-memo 2026-11-21 の見出し「Bell Canada、法人顧客データの窃取を確認、攻撃者を「エージェント型」と説明」で、カナダの通信事業者であり被害組織である。被害組織名を脅威アクター名として扱わない。追跡対象としない。"
+    },
+    {
+      "matched_profile": null,
+      "matched_term": "Everyday Rewards",
+      "article": "https://www.woolworthsgroup.com.au/au/en/our-newsroom/media-releases/latest-news/2026/woolworths-group-cyber-incident.html",
+      "reason": "被害組織 Woolworths のポイントサービス名との衝突。unmatched_name_candidates 由来であり matched_profile は null。根拠文は tech-memo 2026-12-05 / 2026-12-09 の「停止対象は、豪州・ニュージーランドのWoolworths Supermarkets、BIG W、Milkrunのオンライン販売とEveryday Rewards。」で、被害組織の自社サービス名である。追跡対象としない。"
+    },
+    {
+      "matched_profile": null,
+      "matched_term": "NRG Energy",
+      "article": "https://www.sec.gov/Archives/edgar/data/1013871/000110465926134787/tm2631255d1_8k.htm",
+      "reason": "被害組織名との衝突。unmatched_name_candidates 由来であり matched_profile は null。根拠文は tech-memo 2026-12-08 の見出し「米NRG Energy、顧客と見込み顧客の個人情報流出を公表」で、米国の電力事業者であり被害組織である。出典はSEC Form 8-K（被害組織自身の届出）。追跡対象としない。"
+    },
+    {
+      "matched_profile": null,
+      "matched_term": "Australia Post",
+      "article": "https://newsroom.auspost.com.au/australia-post-statement-regarding-cyber-security-incident",
+      "reason": "被害組織名との衝突。unmatched_name_candidates 由来であり matched_profile は null。根拠文は tech-memo 2026-12-09 の見出し「Australia Postで顧客約500万人と現・元従業員33万5,000人の個人情報が流出」で、豪州の郵便事業者であり被害組織である。原文は侵入経路と攻撃者の身元を公表していない。追跡対象としない。"
+    },
+    {
+      "matched_profile": null,
+      "matched_term": "KuboShell",
+      "article": "https://research.checkpoint.com/2026/volant-manticore-flying-under-the-radar/",
+      "reason": "マルウェア名との衝突。unmatched_name_candidates 由来であり matched_profile は null。Check Point 原文（2026-11-24公開）を直接取得して確認した（アクセス日2026-12-10）。KuboShell は「a 64-bit Windows backdoor」であり、IPFSを商用サービスPinata経由でC2通信に用いる。Malware であって Actor ではない。実行主体は同記事の Volant Manticore であり unknown-cluster--volant-manticore として本台帳に登録済み。同名でActorへ統合しない。追跡対象としない。"
+    },
+    {
+      "matched_profile": null,
+      "matched_term": "SmithBianl",
+      "article": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000800/a20261112statementregardin.htm",
+      "reason": "犯罪フォーラム上の個人ハンドルであり侵入セット（actor-cluster）ではない。unmatched_name_candidates 由来であり matched_profile は null。根拠文は tech-memo 2026-11-16 の「SmithBianlを名乗る人物は11月8日、499行のサンプルを犯罪フォーラムへ公開した。」および「攻撃者の名義はSmithBianlで、国籍・所属は不明。」で、TSMC従業員情報の漏洩主張者である。TSMC自身は自社システム侵害の証拠はないとし、漏洩はクラウド事業者側の保存データと一致するとしている。観測1件のみで実体の輪郭が不明であり、本台帳の先例（knaithe/KnYuan: AIモデル悪用攻撃の攻撃者ハンドル、観測2件のみで実体不明として不登録）に従う。追跡対象としない。実体が複数資料で確認できた場合のみ扱いを見直す。"
+    },
+    {
+      "matched_profile": null,
+      "matched_term": "Noiem",
+      "article": "https://www.kepco.co.kr/home/media/newsroom/pr/boardView.do?boardMngNo=15&boardNo=3197",
+      "reason": "犯罪フォーラム上の個人ハンドルであり侵入セット（actor-cluster）ではない。unmatched_name_candidates 由来であり matched_profile は null。根拠文は tech-memo 2026-11-25 の「Noiemを名乗る人物は11月19日に情報窃取を主張したが、今回の侵害への関与は未確認。」で、原文（KEPCOのプレスリリース）自身が当該侵害への関与を未確認としている。観測1件のみで実体の輪郭が不明であり、knaithe/KnYuan の先例に従う。追跡対象としない。"
     }
   ],
-  "analyst_notes": "2026-07-31の日次チェックで抽出(STAC4749、Toy Ghouls、OctLurk/SilkLurk)。2026-08-07の総点検で2026-07-30〜08-07の検知分10件を追加。追跡対象外と判断した名前: Gunra(AhnLab Operation Double Barrelのマルウェア名でありアクター名ではない)、knaithe/KnYuan(AIモデル悪用攻撃の攻撃者ハンドル。観測2件のみで実体の輪郭が不明)、Zhejiang Fengwo IoT Technology(ストリーミング端末のプリインストール型サプライチェーンに関わる企業名。侵入クラスタではない)。文字列断片による名称衝突はexcluded_name_collisionsに記録し、同じ衝突を毎日再検討しない。 2026-08-23の日次チェックでMoYu GroupへNokia Deepfield ERT（2026-07-11）の原文確認による第2観測を追加した。Armored Likhoの2026-08-20公開分は前日までに収録済みのため重複追加していない。 arrayref Rustクレート侵害キャンペーンを追加した。運用者は未命名であり、主目的はインフラ重複を根拠としたAPT38／UNC1069への誤統合を防ぐ explicitly-refuted の記録である。2026-08-22のチェックは同キャンペーンを不登録と判断していたが、2026-08-23に利用者が登録と決定した。運用者が未命名のキャンペーン単位クラスタは、アクター指定子の不在を理由に不登録としない。 2026-08-31の日次チェックで、FulcrumSec(データ恐喝グループ。tech-memo 2026-03-04 LexisNexis と 2026-08-31 Manchester Airports Group の2観測)と TerminalFix(Microsoftが帰属を行っていないClickFix亜種キャンペーン)を追加した。FulcrumSecは記事にIOCが無くIOC CSVのactor列へ現れないため daily_check.py の unmatched_actor_values では検知できず、新規日のニュース本文を直接確認して検知した。IOCを伴わない記事の新規アクター名は構造化フィールドの未一致名検知だけでは取りこぼす。ShinyHuntersへMcKesson事案(2026-08-29)の観測を追加し last_seen を更新した。これは2026-08-30のチェックで台帳への反映が漏れていた分である。 2026-09-02の日次チェックで5クラスタを追加した。Fire Ant（Sygnia。UNC3886 と strongly overlaps と評価されるが同一断定ではないため related として登録）、Exilware（Group-IB が BraZetsu を high confidence で帰属。IOC 25観測）、Spring Ring（Unit 42 の未帰属 Teams ビッシング作戦。tech-memo 未収録で一次情報源チェックのみで検知）、Gryxa（ReliaQuest の未帰属クラスタ。earth-lusca への CHROMIUM 誤一致の実体側）、Aur0ra（BHIS ActiveSOC のランサムウェアグループ。IOC 5観測）。SilverFox へ Kaspersky と Microsoft の2観測を追加し last_seen を 2026-09-02 へ更新した。QTFY（米DOJ/FBI）と BREEZE COMET（GTIG）は台帳を経由せず profiles/ へ直接昇格させた。QTFY は政府・法執行機関による帰属があるため昇格閾値を満たす。BREEZE COMET は UNC 指定子（旧 UNC5669）が一級プロファイルとして存在する前例に従った。 2026-09-04の日次チェックで4件を追加した。Gambling Goblin(Check Point 2026-09-02。実行主体として新規命名されたクラスタで、Earth Berberoka とは medium-to-high confidence の結び付き評価にとどまるため統合しない。既存alias「Gambling Puppet」と紛らわしいので混同しないこと)、GOLD SHERWOOD(Sophos/Secureworks CTU 2026-09-04収録。The Gentlemen RaaS の運営者であり、既存の unknown-cluster--the-gentlemen-affiliate はアフィリエイト側の記録である。運営者とアフィリエイトを分離して扱う)、CL-CRI-1131 と CL-CRI-1163(Unit 42 2026-09-03。tech-memo 未収録。相互にSOCKS5中継インフラが重複するがUnit 42自身が別クラスタとして追跡しており統合しない)。名称衝突として Cisco Silicon One ASIC と sea-turtle の alias「SILICON」を excluded_name_collisions へ記録した。当該aliasは config.json の matching.unsafe_prose_aliases に登録済みだが、この設定はレコード生成自体を抑止せず activity_claim を name-collision へ下げるだけであるため、再検討を避ける目的で review-decisions.json にも不採用判断を保存している。本文抽出の未登録名候補「Coder」は供給網侵害の被害側プロダクト名(coder/coder)であり、アクター名ではないため台帳へ登録せず config.json の matching.ignored_name_candidates へ追加した。 2026-09-10の日次チェックで6件を追加した。CL-CRI-1171(Unit 42 2026-09-09。PPI型感染サービス。tech-memo未収録)、Ted / curlRAT ツールキット(Rapid7 2026-09-04。運用者未命名。apt37/kimsukyのレコードは類似言及のみで不採用とし実体を台帳へ登録)、Storm-3121 と Storm-3032(Microsoft 2026-09-09。tech-memo未収録。既存の unc6240 / unc6671 の恐喝ブランド生態系と接続するが同一性は未確認)、UNC6508 と UNC5792(GTIG 2026-09-08)。unknown-cluster--shinyhunters は profiles/unc6240 へ統合し status を merged とした。GTIG原文が「UNC6240 (also known as ShinyHunters)」と明示しており、本台帳が提案していた新規プロファイル作成は実行すれば unc6240 の重複を生んでいた。既存プロファイルに一致しない名前を見つけた際は canonical name だけでなくベンダー別名の対応付けを一次資料で確認する。unknown-cluster--city-forum の related_profiles が実在しない slug「shinyhunters」を指していたため unc6240 へ修正した。Toy Ghouls へ第2観測(Securelist 2026-09-04)と別名 Feral Wolf を追加した。GTIG 2026-09-08 は tech-memo が BleepingComputer の二次要約で収録しており、当該要約は12アクターのうち UNC5792 のみに言及していた。二次要約経由の収録は原文のアクター名を取りこぼすため、一次情報源の公開一覧チェックを継続する。 2026-09-10の追加作業で UNC6508 と UNC5792 を利用者の判断により profiles/ へ昇格させ、台帳エントリは status: merged として保持した。昇格作業の過程で、当日の登録時には「単一ベンダーのみ」と評価していた2件が、いずれも追加の一次資料を持つことが判明した。UNC6508は actor_profile/reference/osint/misp-threat-actor.json 経由でGTIGの2026-06-15技術報告へ、UNC5792は profiles/unc4221 の既存活動が参照するFBI・CISA共同PSA(2026-06-26)へ辿り着いた。後者は政府・法執行機関による言及であり、単独で昇格閾値を満たす。新規クラスタを台帳へ登録する際は、当日の一次情報源だけでなく、actor_profile/reference/osint 配下の参照データセットと既存プロファイルの source 群も照合する。 2026-09-14の日次チェックで、一次情報源チェックのRSS機械照合により Cisco Talos の2026-09-09公開「Active exploitation of Cisco Secure Firewall Management Center vulnerabilities」を検知し、UAT-11823・UAT-11988・UAT-12197 を追加した。本稿は tech-memo に2026-09-11の二次要約として収録されIOC CSV にも actor 値が存在したが、2026-09-12の走査では Talos の確認範囲が2026-09-08までで取りこぼしていた。一覧ページの目視では公開日の取りこぼしが生じるため、RSSによる機械照合を継続する。あわせて Anthropic 脅威インテリジェンスレポート2026年9月の残る未登録クラスタ(GTG-10007、GTG-50020、GTG-50021、GTG-50029、GTG-84005)を追加した。GTG-20006 は apt29 の活動として反映済み、GTG-50014 は2026-09-14に登録済みのため対象外とした。 2026-09-14に任意フィールド entity_type を導入した。省略時は従来どおり集団(group)を意味し、企業実体には organization、単独の個人には individual を付す。GTG-84005 を organization、GTG-50029 を individual とした。あわせて攻撃に関与する組織を組織側から一意に管理する台帳 actor_profile/organizations.json を新設し、GTG-84005 の企業実体 BBS Bilisim Teknolojileri を organization--bbs-bilisim として登録して related_organizations で相互参照した。組織は複数のアクターに関与しうるため、アクター単位の属性である attribution.organizations だけでは組織側から逆引きできない。i-Soon のように流出資料が多数のクラスタへ結び付く対象を扱うための土台である。 2026-09-16の日次チェックで4件を追加した。HEAVYGRAM／CHOSEN BRICK(FBI FLASH と 英NCSC/FBI/蘭AIVD 合同アドバイザリの2資料、ともに2026-09-15公開。MOIS へ帰属されるが命名済みグループ指定子がないため、被害者像が重なる Domestic Kitten / Sima / Charming Kitten へ寄せずに台帳登録した。政府機関の言及という昇格閾値は満たすが、アクター指定子の不在を理由に昇格を保留している)、Vectra(旧 Nyxel。VectraRAT の MaaS 運用者。自称ブランドであり国籍は未特定)、BambooToken(Lumen が既知クラスタへの相関付けを明示的に否定)、PasteSwitch(ADAMnetworks が命名した ClickFix 配信オペレーション。運用者が未命名のため actor_type を unknown として登録した。arrayref の前例に従い、アクター指定子の不在を理由に不登録としない)。unknown-cluster--cve-2026-59310-vcenter へ CISA KEV の ransomware 欄更新(Known)を第2観測として追加した。名称衝突として Hellsing APT の alias「Asia」と Lumen 記事URL の across-asia スラッグを excluded_name_collisions へ記録した。同一 alias による URL 断片衝突はこれで4件目である。本走査で判明した構造的な問題として、tech-memo の IOC CSV は日次ニュースより遅れて作成されることがあり、2026-09-15分の CSV は前回走査時点で未作成だった。そのため PasteSwitch(234観測)と JeetBot(12観測)は翌日の走査で初めて現れた。IOC CSV の actor 列経路は前日分を翌日に再走査しないと取りこぼす。 同日、判断保留としていた JeetBot を利用者の判断により entity_type: organization として登録した(B案)。挙動は無許可の Twitch OAuth セッショントークン持ち出しであり悪性と評価できるが、実体は侵入セットではなく公開の場で営業する商用ボットサービス事業者である。企業実体は actor_profile/curated-organizations.json の organization--jeetbot へ分離し、related_organizations で相互参照した。GTG-84005 / BBS Bilisim Teknolojileri と同じ構成である。組織レジストリの organization_type_vocabulary には、自社の一般利用者が被害者となる事業者を表す commercial-service-operator を新設した。 2026-09-18の日次チェックで、一次情報源の公開一覧巡回により3件を反映した。unknown-cluster--gold-sherwood と unknown-cluster--the-gentlemen-affiliate へ Cisco Talos(2026-09-17)の観測を追加し、unknown-cluster--qilin と unknown-cluster--moviereaper を新規追加した。いずれも tech-memo daily-news に未収録で daily_check.py --run-scan では検知できず、公開一覧の巡回でのみ拾えた事例である。同日、Kaspersky Securelist.ru の2026-08-28公開分から GOFFEE(別名 Paper Werewolf)の取りこぼしを検知し、独立した一次資料2本(Kaspersky 2025-04-10 / BI.ZONE 2024-12-25)を確認のうえ profiles/goffee へ新規プロファイルとして作成した。securelist.ru を巡回対象へ加えたのは2026-09-14の走査からであり、それ以前の公開分は未確認のまま残っている。 2026-09-20の日次チェックでFamousSparrow(ESET 2026-09-17)とSilkParasite(Bitdefender 2026-08-19 / Hunt.io 2026-09-16)を追加した。どちらもIOC CSVのactor列に観測が蓄積していながら台帳未登録であり、unmatched_actor_valuesの上位名称と本台帳の突き合わせを日次手順へ組み込む必要がある。FamousSparrowはsalt-typhoonとの誤統合防止のexplicitly-refutedを主目的として記録した。 2026-09-22の放置ブランチ再検証で、knaithe/KnYuan・XEntry・Project CAV3RN・Cavern Manticore・BigBear 2.0・SecFlow・QUICSILVER・CameraSwarm・TheHatman・HeartlessSoulを根拠と実体境界に応じて台帳へ追加し、Toy Ghoulsはprofiles/toy-ghoulsへ統合した。過去の「追跡対象外」「判断待ち」は当時点の判断履歴であり、現在状態は各cluster entryを正とする。 2026-09-28の日次チェックで6クラスタを追加した。Carbo506（ThreatDown。CARBONATOボットネット運用者のTelegramハンドル。IOC 8観測。ベンダー追跡名ではない点を明記）、UNKK（Group-IB。RemControl Androidバンキングトロジャンの運用者。IOC 29観測。Medusa UNKN との関連は示唆に留まる）、@Exvicy（Sekoia TDR。ClickFix配布フレームワーク Exvicy のMaaS運用者。IOC 106観測。フレームワーク名と運用者を分離して登録）、Storm-2992（Microsoft。EvilTokens PhaaS の開発・サポート主体。tech-memo 2026-09-23 に記事はあるが Storm-2992 の語は一次ソース側にしか現れず、IOC も無いため daily_check.py の2系統いずれでも未検知だった）、JADEPUFFER／Storm-3168（Microsoft 2026-09-25。tech-memo 未収録。一次情報源巡回でのみ検知）、Storm-2570（Microsoft 2026-09-24。tech-memo 未収録。複数RaaSを渡り歩くアフィリエイト）。Red Heron へ GreyNoise の第2観測を追加し last_seen を 2026-09-23 へ更新した。独立した一次資料が2本となり昇格閾値に到達するため、プロファイル昇格を提案として報告する。 追跡対象外と判断した名前: Graphalgo（ReversingLabs が2026年2月に命名したキャンペーン名であり、同社は Lazarus へ帰属している。未帰属クラスタではないため台帳へは登録せず、既存プロファイルへの反映候補として別途報告する。Aikido の2026-09-22報告自体は帰属を行っていないため、マルウェア重複だけで Lazarus の活動と断定しないこと）、PAYLOAD（Kaspersky GERT 2026-09-21。ランサムウェアファミリ名およびGPO名であり、原文はアクターを命名も帰属もしていない）。 2026-10-12: 日次ルーチンが9/29〜10/12に別ブランチへpushした台帳追記14本を統合(重複観測はURL+観測日で排除)。 2026-11-12: 本走査で、日次ルーチンが 2026-10-13〜2026-11-11 の30回分の台帳追記をそれぞれ固有ブランチ（claude/stoic-brahmagupta-*）へpushしたまま main へ統合していなかったことを検知し、30ブランチ分（51 cluster_id、観測332件）を本ファイルへ統合した。各走査がmainから分岐して前日の追記を参照できなかったため、同一エンティティが日ごとに別cluster_idで再登録され（acsig/acsig-adception/adception-acsig、skynox7/skynox7-proxyjacking/pawns-proxyjacking-skynox7、the-gentlemen/the-gentlemen-raas、plymouth/plymouth-stealc-stadia/plymouth-stealc-seller/stealc-stadia-seller、byod/byod-ransomware、bossai/bossai-bossjy、glassworm/glassworm-ovhcloud-cli、storm-3119/storm-3119-yam-store の8系統）、同一一次資料が走査日ごとに再観測として記録されていた。統合は決定的規則で行った: エンティティ単位に正規化URLで観測を重複排除し、観測日は各URLの最初の検知日、記述は最終走査日の版を採用、first_seen/last_seen/time_basis/attribution は最終走査日の判断を保持、alias・related_profiles・unresolved_questions は和集合とした。結果は39エンティティ・観測57件で、既存4クラスタ（uat-11985・the-gentlemen-affiliate・gold-sherwood・qilin）へ観測8件を追加し、excluded_name_collisions は23件から42件へ増えた。なお unknown-cluster--the-gentlemen（RaaS運営体）と既存の unknown-cluster--the-gentlemen-affiliate（アフィリエイト）は別エンティティとして分離を維持した。 同走査で ARMORY CASTLE（IOC CSVのactor列に2観測、30日間にわたり未一致のまま残存）が未帰属クラスタではなく既存プロファイルの未検証呼称であることを確認した。GTIG（2026-10-15）は「ARMORY CASTLE, a suspected PRC-nexus espionage threat actor (formerly tracked as UNC5221)」「GTIG attributes the zero-day exploitation of CVE-2026-102764 ... to ... ARMORY CASTLE (formerly tracked as UNC5221)」と命名元自身が改称を明示しているため、本台帳へは登録せず、profiles/unc5221 の actor.aliases への追加（vendor: Google Threat Intelligence Group、scope: exact、evidence_refs: 当該GTIG記事）とconfig.json actor_value_aliases への写像追加を提案として報告した。プロファイル変更は本ルーチンの範囲外である。 同様に「INC Ransomware」（IOC CSV 31観測）は既存プロファイル inc-ransom（canonical: INC Ransom）の表記揺れである可能性が高く、actor_value_aliases への追加候補として報告した。 2026-11-15: 日次ブランチ34本（2026-10-13〜11-15）を統合。11-12の統合ブランチを基礎に、11-13〜11-15の各日追加分の観測・クラスタをマージした（クラスタはcluster_id・名称の完全一致でのみ照合し、観測はurl+observed_onで重複排除）。11-13の参照整合監査をマージ後の全エントリへ適用し、存在しないprofile slugへの参照をprofile_id/subject形式へ正規化、同一対象への重複refutation記録をデデュープした。名称類似のみでのクラスタ統合は行っていない。"
+  "analyst_notes": "2026-07-31の日次チェックで抽出(STAC4749、Toy Ghouls、OctLurk/SilkLurk)。2026-08-07の総点検で2026-07-30〜08-07の検知分10件を追加。追跡対象外と判断した名前: Gunra(AhnLab Operation Double Barrelのマルウェア名でありアクター名ではない)、knaithe/KnYuan(AIモデル悪用攻撃の攻撃者ハンドル。観測2件のみで実体の輪郭が不明)、Zhejiang Fengwo IoT Technology(ストリーミング端末のプリインストール型サプライチェーンに関わる企業名。侵入クラスタではない)。文字列断片による名称衝突はexcluded_name_collisionsに記録し、同じ衝突を毎日再検討しない。 2026-08-23の日次チェックでMoYu GroupへNokia Deepfield ERT（2026-07-11）の原文確認による第2観測を追加した。Armored Likhoの2026-08-20公開分は前日までに収録済みのため重複追加していない。 arrayref Rustクレート侵害キャンペーンを追加した。運用者は未命名であり、主目的はインフラ重複を根拠としたAPT38／UNC1069への誤統合を防ぐ explicitly-refuted の記録である。2026-08-22のチェックは同キャンペーンを不登録と判断していたが、2026-08-23に利用者が登録と決定した。運用者が未命名のキャンペーン単位クラスタは、アクター指定子の不在を理由に不登録としない。 2026-08-31の日次チェックで、FulcrumSec(データ恐喝グループ。tech-memo 2026-03-04 LexisNexis と 2026-08-31 Manchester Airports Group の2観測)と TerminalFix(Microsoftが帰属を行っていないClickFix亜種キャンペーン)を追加した。FulcrumSecは記事にIOCが無くIOC CSVのactor列へ現れないため daily_check.py の unmatched_actor_values では検知できず、新規日のニュース本文を直接確認して検知した。IOCを伴わない記事の新規アクター名は構造化フィールドの未一致名検知だけでは取りこぼす。ShinyHuntersへMcKesson事案(2026-08-29)の観測を追加し last_seen を更新した。これは2026-08-30のチェックで台帳への反映が漏れていた分である。 2026-09-02の日次チェックで5クラスタを追加した。Fire Ant（Sygnia。UNC3886 と strongly overlaps と評価されるが同一断定ではないため related として登録）、Exilware（Group-IB が BraZetsu を high confidence で帰属。IOC 25観測）、Spring Ring（Unit 42 の未帰属 Teams ビッシング作戦。tech-memo 未収録で一次情報源チェックのみで検知）、Gryxa（ReliaQuest の未帰属クラスタ。earth-lusca への CHROMIUM 誤一致の実体側）、Aur0ra（BHIS ActiveSOC のランサムウェアグループ。IOC 5観測）。SilverFox へ Kaspersky と Microsoft の2観測を追加し last_seen を 2026-09-02 へ更新した。QTFY（米DOJ/FBI）と BREEZE COMET（GTIG）は台帳を経由せず profiles/ へ直接昇格させた。QTFY は政府・法執行機関による帰属があるため昇格閾値を満たす。BREEZE COMET は UNC 指定子（旧 UNC5669）が一級プロファイルとして存在する前例に従った。 2026-09-04の日次チェックで4件を追加した。Gambling Goblin(Check Point 2026-09-02。実行主体として新規命名されたクラスタで、Earth Berberoka とは medium-to-high confidence の結び付き評価にとどまるため統合しない。既存alias「Gambling Puppet」と紛らわしいので混同しないこと)、GOLD SHERWOOD(Sophos/Secureworks CTU 2026-09-04収録。The Gentlemen RaaS の運営者であり、既存の unknown-cluster--the-gentlemen-affiliate はアフィリエイト側の記録である。運営者とアフィリエイトを分離して扱う)、CL-CRI-1131 と CL-CRI-1163(Unit 42 2026-09-03。tech-memo 未収録。相互にSOCKS5中継インフラが重複するがUnit 42自身が別クラスタとして追跡しており統合しない)。名称衝突として Cisco Silicon One ASIC と sea-turtle の alias「SILICON」を excluded_name_collisions へ記録した。当該aliasは config.json の matching.unsafe_prose_aliases に登録済みだが、この設定はレコード生成自体を抑止せず activity_claim を name-collision へ下げるだけであるため、再検討を避ける目的で review-decisions.json にも不採用判断を保存している。本文抽出の未登録名候補「Coder」は供給網侵害の被害側プロダクト名(coder/coder)であり、アクター名ではないため台帳へ登録せず config.json の matching.ignored_name_candidates へ追加した。 2026-09-10の日次チェックで6件を追加した。CL-CRI-1171(Unit 42 2026-09-09。PPI型感染サービス。tech-memo未収録)、Ted / curlRAT ツールキット(Rapid7 2026-09-04。運用者未命名。apt37/kimsukyのレコードは類似言及のみで不採用とし実体を台帳へ登録)、Storm-3121 と Storm-3032(Microsoft 2026-09-09。tech-memo未収録。既存の unc6240 / unc6671 の恐喝ブランド生態系と接続するが同一性は未確認)、UNC6508 と UNC5792(GTIG 2026-09-08)。unknown-cluster--shinyhunters は profiles/unc6240 へ統合し status を merged とした。GTIG原文が「UNC6240 (also known as ShinyHunters)」と明示しており、本台帳が提案していた新規プロファイル作成は実行すれば unc6240 の重複を生んでいた。既存プロファイルに一致しない名前を見つけた際は canonical name だけでなくベンダー別名の対応付けを一次資料で確認する。unknown-cluster--city-forum の related_profiles が実在しない slug「shinyhunters」を指していたため unc6240 へ修正した。Toy Ghouls へ第2観測(Securelist 2026-09-04)と別名 Feral Wolf を追加した。GTIG 2026-09-08 は tech-memo が BleepingComputer の二次要約で収録しており、当該要約は12アクターのうち UNC5792 のみに言及していた。二次要約経由の収録は原文のアクター名を取りこぼすため、一次情報源の公開一覧チェックを継続する。 2026-09-10の追加作業で UNC6508 と UNC5792 を利用者の判断により profiles/ へ昇格させ、台帳エントリは status: merged として保持した。昇格作業の過程で、当日の登録時には「単一ベンダーのみ」と評価していた2件が、いずれも追加の一次資料を持つことが判明した。UNC6508は actor_profile/reference/osint/misp-threat-actor.json 経由でGTIGの2026-06-15技術報告へ、UNC5792は profiles/unc4221 の既存活動が参照するFBI・CISA共同PSA(2026-06-26)へ辿り着いた。後者は政府・法執行機関による言及であり、単独で昇格閾値を満たす。新規クラスタを台帳へ登録する際は、当日の一次情報源だけでなく、actor_profile/reference/osint 配下の参照データセットと既存プロファイルの source 群も照合する。 2026-09-14の日次チェックで、一次情報源チェックのRSS機械照合により Cisco Talos の2026-09-09公開「Active exploitation of Cisco Secure Firewall Management Center vulnerabilities」を検知し、UAT-11823・UAT-11988・UAT-12197 を追加した。本稿は tech-memo に2026-09-11の二次要約として収録されIOC CSV にも actor 値が存在したが、2026-09-12の走査では Talos の確認範囲が2026-09-08までで取りこぼしていた。一覧ページの目視では公開日の取りこぼしが生じるため、RSSによる機械照合を継続する。あわせて Anthropic 脅威インテリジェンスレポート2026年9月の残る未登録クラスタ(GTG-10007、GTG-50020、GTG-50021、GTG-50029、GTG-84005)を追加した。GTG-20006 は apt29 の活動として反映済み、GTG-50014 は2026-09-14に登録済みのため対象外とした。 2026-09-14に任意フィールド entity_type を導入した。省略時は従来どおり集団(group)を意味し、企業実体には organization、単独の個人には individual を付す。GTG-84005 を organization、GTG-50029 を individual とした。あわせて攻撃に関与する組織を組織側から一意に管理する台帳 actor_profile/organizations.json を新設し、GTG-84005 の企業実体 BBS Bilisim Teknolojileri を organization--bbs-bilisim として登録して related_organizations で相互参照した。組織は複数のアクターに関与しうるため、アクター単位の属性である attribution.organizations だけでは組織側から逆引きできない。i-Soon のように流出資料が多数のクラスタへ結び付く対象を扱うための土台である。 2026-09-16の日次チェックで4件を追加した。HEAVYGRAM／CHOSEN BRICK(FBI FLASH と 英NCSC/FBI/蘭AIVD 合同アドバイザリの2資料、ともに2026-09-15公開。MOIS へ帰属されるが命名済みグループ指定子がないため、被害者像が重なる Domestic Kitten / Sima / Charming Kitten へ寄せずに台帳登録した。政府機関の言及という昇格閾値は満たすが、アクター指定子の不在を理由に昇格を保留している)、Vectra(旧 Nyxel。VectraRAT の MaaS 運用者。自称ブランドであり国籍は未特定)、BambooToken(Lumen が既知クラスタへの相関付けを明示的に否定)、PasteSwitch(ADAMnetworks が命名した ClickFix 配信オペレーション。運用者が未命名のため actor_type を unknown として登録した。arrayref の前例に従い、アクター指定子の不在を理由に不登録としない)。unknown-cluster--cve-2026-59310-vcenter へ CISA KEV の ransomware 欄更新(Known)を第2観測として追加した。名称衝突として Hellsing APT の alias「Asia」と Lumen 記事URL の across-asia スラッグを excluded_name_collisions へ記録した。同一 alias による URL 断片衝突はこれで4件目である。本走査で判明した構造的な問題として、tech-memo の IOC CSV は日次ニュースより遅れて作成されることがあり、2026-09-15分の CSV は前回走査時点で未作成だった。そのため PasteSwitch(234観測)と JeetBot(12観測)は翌日の走査で初めて現れた。IOC CSV の actor 列経路は前日分を翌日に再走査しないと取りこぼす。 同日、判断保留としていた JeetBot を利用者の判断により entity_type: organization として登録した(B案)。挙動は無許可の Twitch OAuth セッショントークン持ち出しであり悪性と評価できるが、実体は侵入セットではなく公開の場で営業する商用ボットサービス事業者である。企業実体は actor_profile/curated-organizations.json の organization--jeetbot へ分離し、related_organizations で相互参照した。GTG-84005 / BBS Bilisim Teknolojileri と同じ構成である。組織レジストリの organization_type_vocabulary には、自社の一般利用者が被害者となる事業者を表す commercial-service-operator を新設した。 2026-09-18の日次チェックで、一次情報源の公開一覧巡回により3件を反映した。unknown-cluster--gold-sherwood と unknown-cluster--the-gentlemen-affiliate へ Cisco Talos(2026-09-17)の観測を追加し、unknown-cluster--qilin と unknown-cluster--moviereaper を新規追加した。いずれも tech-memo daily-news に未収録で daily_check.py --run-scan では検知できず、公開一覧の巡回でのみ拾えた事例である。同日、Kaspersky Securelist.ru の2026-08-28公開分から GOFFEE(別名 Paper Werewolf)の取りこぼしを検知し、独立した一次資料2本(Kaspersky 2025-04-10 / BI.ZONE 2024-12-25)を確認のうえ profiles/goffee へ新規プロファイルとして作成した。securelist.ru を巡回対象へ加えたのは2026-09-14の走査からであり、それ以前の公開分は未確認のまま残っている。 2026-09-20の日次チェックでFamousSparrow(ESET 2026-09-17)とSilkParasite(Bitdefender 2026-08-19 / Hunt.io 2026-09-16)を追加した。どちらもIOC CSVのactor列に観測が蓄積していながら台帳未登録であり、unmatched_actor_valuesの上位名称と本台帳の突き合わせを日次手順へ組み込む必要がある。FamousSparrowはsalt-typhoonとの誤統合防止のexplicitly-refutedを主目的として記録した。 2026-09-22の放置ブランチ再検証で、knaithe/KnYuan・XEntry・Project CAV3RN・Cavern Manticore・BigBear 2.0・SecFlow・QUICSILVER・CameraSwarm・TheHatman・HeartlessSoulを根拠と実体境界に応じて台帳へ追加し、Toy Ghoulsはprofiles/toy-ghoulsへ統合した。過去の「追跡対象外」「判断待ち」は当時点の判断履歴であり、現在状態は各cluster entryを正とする。 2026-09-28の日次チェックで6クラスタを追加した。Carbo506（ThreatDown。CARBONATOボットネット運用者のTelegramハンドル。IOC 8観測。ベンダー追跡名ではない点を明記）、UNKK（Group-IB。RemControl Androidバンキングトロジャンの運用者。IOC 29観測。Medusa UNKN との関連は示唆に留まる）、@Exvicy（Sekoia TDR。ClickFix配布フレームワーク Exvicy のMaaS運用者。IOC 106観測。フレームワーク名と運用者を分離して登録）、Storm-2992（Microsoft。EvilTokens PhaaS の開発・サポート主体。tech-memo 2026-09-23 に記事はあるが Storm-2992 の語は一次ソース側にしか現れず、IOC も無いため daily_check.py の2系統いずれでも未検知だった）、JADEPUFFER／Storm-3168（Microsoft 2026-09-25。tech-memo 未収録。一次情報源巡回でのみ検知）、Storm-2570（Microsoft 2026-09-24。tech-memo 未収録。複数RaaSを渡り歩くアフィリエイト）。Red Heron へ GreyNoise の第2観測を追加し last_seen を 2026-09-23 へ更新した。独立した一次資料が2本となり昇格閾値に到達するため、プロファイル昇格を提案として報告する。 追跡対象外と判断した名前: Graphalgo（ReversingLabs が2026年2月に命名したキャンペーン名であり、同社は Lazarus へ帰属している。未帰属クラスタではないため台帳へは登録せず、既存プロファイルへの反映候補として別途報告する。Aikido の2026-09-22報告自体は帰属を行っていないため、マルウェア重複だけで Lazarus の活動と断定しないこと）、PAYLOAD（Kaspersky GERT 2026-09-21。ランサムウェアファミリ名およびGPO名であり、原文はアクターを命名も帰属もしていない）。 2026-10-12: 日次ルーチンが9/29〜10/12に別ブランチへpushした台帳追記14本を統合(重複観測はURL+観測日で排除)。 2026-11-12: 本走査で、日次ルーチンが 2026-10-13〜2026-11-11 の30回分の台帳追記をそれぞれ固有ブランチ（claude/stoic-brahmagupta-*）へpushしたまま main へ統合していなかったことを検知し、30ブランチ分（51 cluster_id、観測332件）を本ファイルへ統合した。各走査がmainから分岐して前日の追記を参照できなかったため、同一エンティティが日ごとに別cluster_idで再登録され（acsig/acsig-adception/adception-acsig、skynox7/skynox7-proxyjacking/pawns-proxyjacking-skynox7、the-gentlemen/the-gentlemen-raas、plymouth/plymouth-stealc-stadia/plymouth-stealc-seller/stealc-stadia-seller、byod/byod-ransomware、bossai/bossai-bossjy、glassworm/glassworm-ovhcloud-cli、storm-3119/storm-3119-yam-store の8系統）、同一一次資料が走査日ごとに再観測として記録されていた。統合は決定的規則で行った: エンティティ単位に正規化URLで観測を重複排除し、観測日は各URLの最初の検知日、記述は最終走査日の版を採用、first_seen/last_seen/time_basis/attribution は最終走査日の判断を保持、alias・related_profiles・unresolved_questions は和集合とした。結果は39エンティティ・観測57件で、既存4クラスタ（uat-11985・the-gentlemen-affiliate・gold-sherwood・qilin）へ観測8件を追加し、excluded_name_collisions は23件から42件へ増えた。なお unknown-cluster--the-gentlemen（RaaS運営体）と既存の unknown-cluster--the-gentlemen-affiliate（アフィリエイト）は別エンティティとして分離を維持した。 同走査で ARMORY CASTLE（IOC CSVのactor列に2観測、30日間にわたり未一致のまま残存）が未帰属クラスタではなく既存プロファイルの未検証呼称であることを確認した。GTIG（2026-10-15）は「ARMORY CASTLE, a suspected PRC-nexus espionage threat actor (formerly tracked as UNC5221)」「GTIG attributes the zero-day exploitation of CVE-2026-102764 ... to ... ARMORY CASTLE (formerly tracked as UNC5221)」と命名元自身が改称を明示しているため、本台帳へは登録せず、profiles/unc5221 の actor.aliases への追加（vendor: Google Threat Intelligence Group、scope: exact、evidence_refs: 当該GTIG記事）とconfig.json actor_value_aliases への写像追加を提案として報告した。プロファイル変更は本ルーチンの範囲外である。 同様に「INC Ransomware」（IOC CSV 31観測）は既存プロファイル inc-ransom（canonical: INC Ransom）の表記揺れである可能性が高く、actor_value_aliases への追加候補として報告した。 2026-11-15: 日次ブランチ34本（2026-10-13〜11-15）を統合。11-12の統合ブランチを基礎に、11-13〜11-15の各日追加分の観測・クラスタをマージした（クラスタはcluster_id・名称の完全一致でのみ照合し、観測はurl+observed_onで重複排除）。11-13の参照整合監査をマージ後の全エントリへ適用し、存在しないprofile slugへの参照をprofile_id/subject形式へ正規化、同一対象への重複refutation記録をデデュープした。名称類似のみでのクラスタ統合は行っていない。 【2026-12-10】窓 2026-11-14〜2026-12-10（前回走査完了2026-11-15以降の26日分）の日次チェックで9クラスタを追加した。Volant Manticore（Check Point 2026-11-24。IOC 113観測で当該窓2位。MuddyC2Go 再実装というツール系譜の共有を根拠に muddywater へ寄せない explicitly-refuted の記録）、Inception 恐喝ブランド（ReversingLabs 2026-11-23 + Okta 2026-11-23。**既存 profiles/inception（MITRE G0100 の諜報グループ）との canonical name 完全一致により74 IOCを伴うレコードが別実体へ結び付けられる寸前だった事例**。恐喝ブランドと侵入オペレータ O-UNC-053 を分離し、ShinyHunters リークサイトが複数の侵入オペレータのデータを掲載していた点も記録して unc6240 への誤統合を防ぐ）、Moon Likho（Securelist ロシア語版 2026-12-09。tech-memo 未収録で一次情報源巡回のみで検知。securelist.ru を独立巡回対象として維持する設定の有効性を再確認した実例）、AuditTeam（Securelist 2026-11-18。tech-memo 未収録で一次情報源巡回のみで検知。日本はリークサイト上の主張被害国に含まれる）、SilentAir（Enea 2026-11-11。IOC CSV の未一致名 LIMINAL PANDA の出典確認を通じて検知した新規命名アクター。LIMINAL PANDA 側は既存 profiles/cl-sta-0969 の未検証呼称であるため台帳へ入れず alias 追加提案とした）、GT13（GreyNoise 2026-11-23。IOC 73観測。17カ国22組織のCheck Point管理サーバー侵害で内部CAまで窃取）、Operation ShadowCloud（Kaspersky 2026-11-17 Part 1 を検証済み一次資料とし、Apiiro 原文は JavaScript 描画のため本走査で未取得であることを observation 内に明示して二次情報として区別）、XaocMail ClickFix キャンペーン（SOCRadar 2026-11-13。IOC 58観測。**XaocMail はフィッシングプラットフォーム名であり、IOC CSV の actor 列が原典より強い帰属になっている**）、TrojanPony（AIR Research 2026-11-26。IOC 19観測。**キャンペーン名であり、IOC CSV の actor 列が原典より強い帰属になっている**。トロイ本体は MopsStealer）。運用者が未命名のキャンペーン単位クラスタ（XaocMail、TrojanPony、Operation ShadowCloud）は、アクター指定子の不在を理由に不登録としない（arrayref 先例、2026-08-23 の判断）。 あわせて名称衝突12件を excluded_name_collisions へ記録した（SILICON=Apple Silicon と CHROMIUM の LawfulRAT 記事分、PHP、Barracuda XDR、BeyondTrust Remote Support、Bell、Everyday Rewards、NRG Energy、Australia Post、KuboShell=malware、SmithBianl と Noiem=犯罪フォーラムの個人ハンドルで knaithe/KnYuan 先例に従う）。 原文未取得で次走査へ繰り越した候補: Apiiro GitDoor（JS描画）、SentinelLabs 公開一覧（HTTP 429 が WebFetch・curl とも継続）、恐喝ブランド4件（WhiteArmor=Foxconn 2026-11-29主張、The Cabal=DoorDash・Nestlé、Emperador=Nestlé、Redwire=Liberty Mutual委託先）、Enea が別アクターとして言及する Red Menschen、Talos UAT-10147 の2026-12-03続報（既存 unknown-cluster--uat-10147 への観測追加候補）、Silver Fox の WatchGuard 2026-11-27 報告（既存 unknown-cluster--silverfox への観測追加候補）、BADBOX 3.0 / XCPE / PXYEDGE / TXCZ（HUMAN 2026-11-23。既存 unknown-cluster--moyu-group・unknown-cluster--videostrong が BADBOX・XCPE・PXYEDGE に言及済み）、The Com（Unit 42 2026-11-26。単一アクターではなく犯罪コミュニティ指定子であり扱いの設計が必要）。"
 }
