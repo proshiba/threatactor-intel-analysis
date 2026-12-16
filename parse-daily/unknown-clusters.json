@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-16T01:30:00Z",
+  "generated_at": "2026-12-16T01:45:00Z",
   "purpose": "既存プロファイルへ帰属できないが、将来いずれかのアクターへつながる可能性があるクラスタの継続観察台帳。profiles/ 配下ではないためUIには出ない。証拠が揃った時点でプロファイルへ昇格させるか、既存プロファイルへ統合する。",
   "promotion_policy": {
     "ui_visibility": "ui/build_data.py と ui/build_portal_index.py は profiles/<slug>/actor-profile.json のみを読む。この台帳はUIに反映されない。",
@@ -13853,7 +13853,7 @@
     },
     {
       "cluster_id": "unknown-cluster--operation-shadowcloud",
-      "primary_name": "Operation ShadowCloud（Kasperskyが命名したキャンペーン。主体は未命名）",
+      "primary_name": "Operation ShadowCloud（Kasperskyが命名したキャンペーン。主体は中国語話者グループと重複するが未確定）",
       "aliases": [],
       "entity_type": "campaign",
       "status": "tracking",
@@ -13865,7 +13865,7 @@
       "attribution": {
         "state": "unattributed",
         "actor_type": "unknown",
-        "notes": "Part 1 は主体を一切命名せず「the threat actor」とのみ記す。Kasperskyは帰属をPart 2で扱うとし、記事自身の要約が「the evidence that points to links with Chinese-speaking threat groups」を検討すると述べる。Part 1 の時点では帰属は未確定であり、APT41・Mustang Panda等の既知グループは言及されていない。キャンペーン名であって主体名ではないため entity_type は campaign とした。"
+        "notes": "Part 1 は主体を一切命名せず「the threat actor」とのみ記す。Part 2（2026-11-17公開）は「we lack sufficient information to definitively attribute this activity to a specific threat group」と明記したうえで、「we observed overlaps with activity from Chinese-speaking groups such as FamousSparrow and CopperTurtle」と述べる。さらに「While this does not prove a direct link」「it suggests that a Chinese-speaking group may be developing and/or utilizing the GitDoor and GraphDoor backdoors」と続け、明示的な確度表記は与えていない。すなわち帰属は未確定であり、FamousSparrow / CopperTurtle への統合根拠にはならない。キャンペーン名であって主体名ではないため entity_type は campaign とした。"
       },
       "observations": [
         {
@@ -13889,6 +13889,27 @@
           "cves": [],
           "verified_by_analyst": "原文（Part 1）をWebFetchで直接取得して確認した（アクセス日2026-12-16）。公開日2026-11-17、Operation ShadowCloud がキャンペーン名であること、主体が一切命名されていないこと、APT41 / Mustang Panda 等への言及が無いこと、標的地域・業種、インフラ準備時期の根拠がGitHubリポジトリ作成日であること、GitDoor / GraphDoor / MeshAgent の役割をいずれも原文で確認している。Part 2（帰属編）は本走査では未取得。",
           "summary": "アジア・アフリカの政府機関を標的とする侵入キャンペーン。GitHubをC2に用いるGitDoorと、SharePoint / GitHub / Ably にC2を隠すGraphDoorを用い、MeshAgentで配置を行う。Part 1 の時点で主体は未命名。"
+        },
+        {
+          "observed_on": "2026-12-16",
+          "publisher": "Kaspersky (Securelist)",
+          "url": "https://securelist.com/operation-shadowcloud-graphdoor/122005/",
+          "title": "Operation ShadowCloud: cloud service-based backdoors targeting government networks in Asia and Africa. Part 2",
+          "published_at": "2026-11-17",
+          "source_type": "primary-report",
+          "reliability": "vendor-direct-observation",
+          "activity_period": "Part 2 は独自の観測期間を示していない。Part 1 の範囲（2026年初頭に特定、遅くとも2024年末からインフラ準備）を超える期間の記述はない。",
+          "targets": "Part 1 と同じく、アジアおよびアフリカの政府ネットワーク。",
+          "malware": [
+            "GraphDoor（C2通信をMicrosoft SharePoint、GitHub、Ably等のクラウドサービスに隠蔽するバックドア）"
+          ],
+          "tools": [
+            "wtsapi32.dll のサイドロード（FamousSparrow関連とされるRC4鍵を使用）"
+          ],
+          "iocs_published": true,
+          "cves": [],
+          "verified_by_analyst": "原文をWebFetchで直接取得して確認した（アクセス日2026-12-16）。公開日2026-11-17、帰属が未確定であること（「lack sufficient information to definitively attribute」）、重複先として FamousSparrow と CopperTurtle のみが挙げられていること、Bronze Sandcastle / APT41 / Earth Estries への言及が無いこと、明示的な確度表記が無いこと、唯一のツールレベルの接点が wtsapi32.dll で用いられたRC4鍵（過去にFamousSparrow APTが使用と同定された鍵）であること、GraphDoor自体はコード共有でFamousSparrow / CopperTurtle へ結び付けられていないことをいずれも原文で確認している。",
+          "summary": "帰属編。Kasperskyは特定グループへの確定的な帰属には情報が不足すると明記しつつ、FamousSparrow および CopperTurtle の活動との重複（ステージングディレクトリ、展開タイミング、wtsapi32.dll のRC4鍵）を報告した。"
         }
       ],
       "related_profiles": [
@@ -13896,15 +13917,21 @@
           "slug": null,
           "relation": "context-only-not-attributed",
           "note": "原文中のSophosへのリンクURLスラッグに「bronze-sandcastle」の語が含まれるが、本文はこの名称へ活動を帰属させていない。本台帳には unknown-cluster--bronze-sandcastle（tracking、2025-08〜2026-08）が存在するが、URLスラッグの文字列一致は帰属根拠ではないため統合しない。Part 2 の帰属記述を確認するまで関係を確定しない。"
+        },
+        {
+          "slug": "famoussparrow",
+          "relation": "overlap-reported-attribution-unconfirmed",
+          "note": "Part 2 は「we observed overlaps with activity from Chinese-speaking groups such as FamousSparrow and CopperTurtle」と述べるが、同時に「we lack sufficient information to definitively attribute this activity to a specific threat group」「While this does not prove a direct link」と明記する。接点は wtsapi32.dll に用いられたRC4鍵（過去にFamousSparrow APTの使用として同定）、ステージングディレクトリ、展開タイミングであり、GraphDoor自体のコード共有は示されていない。famoussparrow は直近活動のあるプロファイル（activity.last_observed 2026-06-17）であるため、本キャンペーンを安易に同プロファイルの活動として取り込まないこと。本台帳の unknown-cluster--famous-sparrow は status: merged で famoussparrow へ統合済みである。"
         }
       ],
       "unresolved_questions": [
-        "Part 2（帰属編、GraphDoor解説）を未取得。Kasperskyが「Chinese-speaking threat groups」との結び付きをどこまで述べるかで、既存プロファイルへの統合可否が変わる。次回走査で必ず取得すること。",
+        "Part 2（2026-11-17）を取得済み。Kasperskyは確定的な帰属には情報不足と明記し、FamousSparrow および CopperTurtle との重複のみを述べる。重複は帰属ではないため、famoussparrow プロファイルへ統合しない。",
+        "CopperTurtle に対応する既存プロファイルは存在しない（787プロファイル・本台帳・excluded_name_collisions のいずれにも無い）。Kaspersky以外の一次資料でCopperTurtleの実体を確認できれば、別クラスタとして登録を検討する。",
         "原文中のSophosリンクに bronze-sandcastle の語があるが本文は帰属していない。URLスラッグ一致で unknown-cluster--bronze-sandcastle と統合しない。",
         "Kaspersky単独の初報（かつ2部構成の前半のみ）であり、昇格閾値は未達。",
         "GitHubリポジトリ作成日をインフラ準備の下限として記録したが、これを攻撃観測日として集計へ流用しないこと。"
       ],
-      "analyst_notes": "キャンペーン名であって主体名ではない。IOC CSVのactor列に「Operation ShadowCloud」が入っている点は、キャンペーン名がactor列へ混入する既知のパターン（XaocMail ClickFix campaign、BADBOX 3.0 等と同様）である。将来Part 2で主体が命名された場合、本エントリはその主体のクラスタへ関連付けるか merged とする。"
+      "analyst_notes": "キャンペーン名であって主体名ではない。IOC CSVのactor列に「Operation ShadowCloud」が入っている点は、キャンペーン名がactor列へ混入する既知のパターン（XaocMail ClickFix campaign、BADBOX 3.0 等と同様）である。【2026-12-16 追記】Part 2 を取得し、帰属が未確定であることと重複先（FamousSparrow / CopperTurtle）を確認した。RC4鍵の一致はツールレベルの接点であり、鍵の再利用だけを根拠にクラスタを統合しない。"
     },
     {
       "cluster_id": "unknown-cluster--silentair",
@@ -13967,6 +13994,59 @@
         "シンガポール政府報告書がSCTPEをLIMINAL PANDAへ moderate confidence で結び付けているとEneaが述べる。政府資料の原典を未取得であり、取得できればLIMINAL PANDA側の昇格判断材料になる。"
       ],
       "analyst_notes": "モバイル網シグナリング（SS7/Diameter/GTP）を対象とする観測は、既存プロファイルのIOC・TTP体系と粒度が異なる。GTPDoor / SCTPE / SIGweaver のマルウェア名は複数クラスタで共有され得るため、マルウェア名の共有を主体同一性の根拠にしないこと。"
+    },
+    {
+      "cluster_id": "unknown-cluster--auditteam",
+      "primary_name": "AuditTeam（Kasperskyが報告した恐喝グループ。OpsAgentフレームワークを使用）",
+      "aliases": [],
+      "entity_type": "intrusion-set",
+      "status": "tracking",
+      "first_seen": "2026-01-05",
+      "last_seen": "2026-10",
+      "time_basis": "Kasperskyはキャンペーン開始をGitHubのコミット履歴から2026-01-05とし、リークサイトへの最初の被害者掲載を2026-02-21、研究者による初回発見を2026-03-10、少なくとも2026年10月まで活動中と記す。C2用GitHubリポジトリは2026年11月に削除されたが、キャンペーンは継続し得ると述べる。コミット履歴日は攻撃実行日ではなくインフラ準備・開発の時点だが、原文がこれをキャンペーン開始として提示しているためその旨を明記して first_seen に採用した。公開日2026-11-18は観測日へ転用していない。",
+      "tracking_detected_on": "2026-12-16",
+      "detected_via": "2026-12-16の一次情報源巡回（Kaspersky Securelist。トップページが503のためAPTカテゴリ一覧 https://securelist.com/category/apt-reports/ を経由して取得）で検知した。tech-memoのdaily-newsには収録されておらず、daily_check.pyの未一致名2系統のいずれにも現れていない。既存787プロファイル・本台帳・excluded_name_collisions のいずれにも AuditTeam / OpsAgent は存在しない。",
+      "attribution": {
+        "state": "unattributed",
+        "actor_type": "ransomware-extortion-operator",
+        "notes": "Kasperskyは AuditTeam を「an active threat group」と記し、身代金メモの書式、Torリークサイト、修復レポート提供モデルを根拠にキャンペーンを同グループへ帰属させている。既存の命名済みグループへの結び付けは一切述べていない。被害地に中国・ロシアが含まれ、AV/EDR killerが北京江民（Beijing Jiangmin）アンチウイルスの署名済みドライバを用いる点は、出自の推定根拠として用いない。"
+      },
+      "observations": [
+        {
+          "observed_on": "2026-12-16",
+          "publisher": "Kaspersky (Securelist)",
+          "url": "https://securelist.com/auditteam-opsagent-forced-audit/122031/",
+          "title": "The forced audit: how AuditTeam's OpsAgent framework masks ransomware as consulting",
+          "published_at": "2026-11-18",
+          "source_type": "primary-report",
+          "reliability": "vendor-direct-observation",
+          "activity_period": "キャンペーン開始は2026-01-05（GitHubコミット履歴に基づく）。リークサイト初掲載 2026-02-21、研究者による初回発見 2026-03-10、少なくとも2026年10月まで活動。C2用GitHubリポジトリは2026年11月に削除。",
+          "targets": "観測された被害: 中国、フィリピン、セネガル、イタリア、フィンランド、香港、ロシア。リークサイトでの主張: トルコ、タイ、ウクライナ、アルゼンチン、韓国、日本、スペイン。業種は分散。",
+          "malware": [
+            "OpsAgent implant（当初C++ 5.2.8、のちRustで書き直したOpsAgent-rs）",
+            "ローダー（C / .NET / Rust の各版）",
+            "AV/EDR killer（北京江民アンチウイルスの署名済みドライバを導入してセキュリティ製品を停止）",
+            "Cryptorモジュール（暗号化、DB・バックアッププロセス停止、シャドウコピー削除。脆弱性レポートと引き換えに『Audit & Consulting fee』を要求する身代金メモを配置）"
+          ],
+          "tools": [
+            "GitHubリポジトリをC2として使用",
+            "Torリークサイト"
+          ],
+          "iocs_published": true,
+          "cves": [],
+          "verified_by_analyst": "原文をWebFetchで直接取得して確認した（アクセス日2026-12-16）。公開日2026-11-18、AuditTeamが実行主体、OpsAgentがフレームワーク名であること、既存グループへの言及が無いこと、帰属根拠（身代金メモ書式・Torリークサイト・修復レポートモデル）、活動期間の各日付とその根拠、被害国の内訳、実装の変遷をいずれも原文で確認している。",
+          "summary": "ペネトレーションテスト用ユーティリティを装うOpsAgentフレームワークを用い、ランサムウェアをコンサルティング（監査費用）に見せかけて恐喝する活動。日本もリークサイトでの被害主張に含まれる。"
+        }
+      ],
+      "related_profiles": [],
+      "unresolved_questions": [
+        "Kaspersky単独の初報であり、昇格閾値は未達。",
+        "日本がリークサイトでの被害主張に含まれるが、被害組織名・業種・時期は原文に記載がない。日本関連の被害事例として扱うには追加資料が必要。",
+        "リークサイトの主張は攻撃者の自称であり、観測された被害（中国、フィリピン、セネガル、イタリア、フィンランド、香港、ロシア）とは別に管理する。",
+        "署名済みドライバ（北京江民アンチウイルス）の失効状況は未確認。",
+        "キャンペーン開始日2026-01-05はGitHubコミット履歴に由来し、インフラ準備・開発の時点であって最初の攻撃実行日ではない可能性がある。プロファイル昇格時は first_observed への採用可否を再検討すること。"
+      ],
+      "analyst_notes": "ランサムウェア実行を『監査・コンサルティング』として提示する運用モデルは、既存のRaaSやアフィリエイト型と系統が異なる。OpsAgent は実行主体名ではなくフレームワーク名であり、他クラスタによる利用が確認された場合は共有ツールとして扱うこと。"
     }
   ],
   "excluded_name_collisions": [
