@@ -3830,5 +3830,353 @@
   "unc5221|https://research.checkpoint.com/2026/php2shell-exploitation-on-check-point-gateway/": {
     "review_status": "rejected",
     "review_notes": "不採用。Check PointはPHP2Shell攻撃（Check Point Security Gateway Mobile Accessポータルへの攻撃、10-30イスラエル、11-02以降標的拡大、destroy_v6ワイパー展開）の主体を確定しておらず、「TSGA・TSProxyにはUNC5221関連のPhiliKitとの類似性が示されたが、攻撃主体は確定していない」。ツール類似だけでunc5221へ帰属しない。"
+  },
+  "gunra|https://www.cisa.gov/news-events/cybersecurity-advisories/aa26-222a": {
+    "confidence": "high",
+    "review_status": "approved",
+    "review_notes": "全履歴バックログ監査(2026-12-19): 採用。CISA共同勧告AA26-222A(FBI/CISA/DC3/NSA/USSS/韓国KNPA、Original Publication 2026-08-10)を直接取得して確認した。原文は一貫して「Gunra actors」を実行主体として記述し、「Gunra is a ransomware-as-a-service (RaaS) used by affiliates to target government, critical infrastructure...」とRaaSの構造を明示する。活動の下限は「The FBI originally observed Gunra ransomware in April 2025.」であり、first_observedは2025-04(precision month)とする。終期の明示は無いためlast_observedはunknown。IOC表の日付は基盤の範囲であって活動の終了日ではないため転用しない。公開日2026-08-10はreported_atへ分離する。IOC(IP/ドメイン表、メール、qTox ID、SHA256表)とSTIXが公開されている。",
+    "activity_period": {
+      "first_observed": {
+        "value": "2025-04-01T00:00:00Z",
+        "precision": "month",
+        "status": "known",
+        "basis": "CISA AA26-222A: The FBI originally observed Gunra ransomware in April 2025."
+      },
+      "last_observed": {
+        "value": null,
+        "precision": "unknown",
+        "status": "unknown",
+        "basis": "not-stated"
+      }
+    }
+  },
+  "ta488|https://www.proofpoint.com/us/blog/threat-insight/cleaning-out-inboxes-ta488-comes-outlook-another-half-click-exploit": {
+    "confidence": "high",
+    "review_status": "approved",
+    "review_notes": "全履歴バックログ監査(2026-12-19): 採用。Proofpoint原文を直接取得して確認した。Key Findingsが「Russia-aligned threat actor TA488 (Void Blizzard, Laundry Bear)」とし、Conclusionで「Proofpoint attributes this activity to TA488 based on...」と明示的に帰属している。別名Void Blizzard / Laundry BearはProofpoint自身が括弧書きで併記したものである。活動の開始は原文が「On 22 July 2026... the actor began a campaign」と日単位で明示するためfirst_observed=2026-07-22(day)。終期の明示は無くlast_observedはunknown。2026年3月に作成されたインフラへの言及はインフラ作成日であって観測期間ではないため転用しない。**tech-memo要約の2点を是正する**: (1)「ゼロデイとして悪用した」は言い過ぎで、原文は「it is feasible that TA488 used this vulnerability as a zero-day.」と推定にとどめる。(2)「ロシア国家支援型」はProofpointの記述ではなく「Russia-aligned」である(国家支援の断定はCISA AA26-204A側の記述)。malwareはOWAReaper、IOC(ドメイン/SHA256)とETルールが公開されている。",
+    "activity_period": {
+      "first_observed": {
+        "value": "2026-07-22T00:00:00Z",
+        "precision": "day",
+        "status": "known",
+        "basis": "Proofpoint: On 22 July 2026 the actor began a campaign"
+      },
+      "last_observed": {
+        "value": null,
+        "precision": "unknown",
+        "status": "unknown",
+        "basis": "not-stated"
+      }
+    }
+  },
+  "storm-3138|https://www.microsoft.com/en-us/security/blog/2026/07/13/defending-saas-based-applications-against-shinyhunters-oauth-abuse/": {
+    "confidence": "medium",
+    "review_status": "approved",
+    "review_notes": "全履歴バックログ監査(2026-12-19): 採用(範囲をKlue侵害に限定)。Microsoft原文(2026-07-13)を直接取得して確認した。原文は「in June 2026, the market intelligence platform Klue experienced an incident where a threat actor, Storm-3138, gained access to its system.」とStorm-3138をKlue侵害の実行主体として明記する。first_observedは2026-06(month)。IOC表のSalesforce API利用日はJune 11だが個別IOCの観測日であり活動期間へ昇格しない。last_observedはunknown。**重要**: 原文は「overlapping tradecraft commonly associated with ShinyHunters」と述べるにとどまり、Storm-3138をShinyHuntersと同一とはしていない。したがってStorm-3138をShinyHunters全体の指定子として扱わず、UNC6240への統合・alias昇格も行わない。IOC(IP)は一部公開、うち2件は研究者の調査由来として原文が削除したと記載する。",
+    "activity_period": {
+      "first_observed": {
+        "value": "2026-06-01T00:00:00Z",
+        "precision": "month",
+        "status": "known",
+        "basis": "Microsoft: in June 2026 Klue experienced an incident"
+      },
+      "last_observed": {
+        "value": null,
+        "precision": "unknown",
+        "status": "unknown",
+        "basis": "not-stated"
+      }
+    }
+  },
+  "teampcp|https://www.sophos.com/en-us/blog/vect-and-teampcp-partner-for-ransomware-campaigns": {
+    "confidence": "medium",
+    "review_status": "approved",
+    "review_notes": "全履歴バックログ監査(2026-12-19): 採用。Sophos原文を直接取得して確認した。原文は「The two groups announced a formal operational partnership in late March 2026 to combine TeamPCP's credential harvesting and data theft capabilities with Vect's ransomware deployment infrastructure」と提携を記述し、さらに「At least one verified Vect ransomware deployment using TeamPCP-sourced credentials has been confirmed」として提携が実際の展開に結び付いたことを述べる。TeamPCPは認証情報窃取側の実行主体である。活動期間は原文が「From March through May 2026, TeamPCP made headlines for a series of supply chain attacks.」と明示するためfirst_observed=2026-03(month)、last_observed=2026-05(month)。**未解決**: 原文に公開日の記載を確認できなかったため、reported_atはunknownとし、tech-memo日次ファイル日付2026-07-04を公開日に代用しない。IOC一覧は無く、Sophosの検出名(Troj/PyAgent-CA等)のみ公開。",
+    "activity_period": {
+      "first_observed": {
+        "value": "2026-03-01T00:00:00Z",
+        "precision": "month",
+        "status": "known",
+        "basis": "Sophos: From March through May 2026"
+      },
+      "last_observed": {
+        "value": "2026-05-01T00:00:00Z",
+        "precision": "month",
+        "status": "known",
+        "basis": "Sophos: From March through May 2026"
+      }
+    },
+    "reported_at": {
+      "value": null,
+      "precision": "unknown",
+      "status": "unknown",
+      "basis": "not-stated"
+    }
+  },
+  "unc5792|https://www.ic3.gov/PSA/2026/PSA260626": {
+    "confidence": "high",
+    "review_status": "approved",
+    "review_notes": "全履歴バックログ監査(2026-12-19): 採用。FBI PSA(Alert Number I-062626-PSA、2026-06-26)を直接取得して確認した。原文は実行主体を「RIS cyber threat actors continue to masquerade as automated CMA support accounts」と記し、「To date, this activity has been publicly tracked as UNC5792 and UNC4221.」として本活動の追跡名にUNC5792を挙げる。**留意**: 「publicly tracked as」は第三者の追跡名を紹介する表現であり、FBI自身がUNC5792へ独自に帰属させたとまでは読めない。この区別をconfidenceとnotesに残す。活動期間は「ongoing」とのみ記載され、観測期間の明示が無いためfirst/last_observedはunknown。前回PSA(2026-03-20)への言及は前回公表日であって観測日ではない。malwareは使用されておらず、CMAアカウントへのフィッシング(検証コード、PIN、Backup Recovery Keyの窃取)。IOCの掲載は無い。",
+    "activity_period": {
+      "first_observed": {
+        "value": null,
+        "precision": "unknown",
+        "status": "unknown",
+        "basis": "not-stated"
+      },
+      "last_observed": {
+        "value": null,
+        "precision": "unknown",
+        "status": "unknown",
+        "basis": "not-stated"
+      }
+    }
+  },
+  "famous-chollima|https://www.trendmicro.com/en_us/research/26/e/analyzing-void-dokkaebi-invisibleferret-malware.html": {
+    "confidence": "high",
+    "review_status": "approved",
+    "review_notes": "全履歴バックログ監査(2026-12-19): 採用。Trend Micro原文(2026-05-22)を直接取得して確認した。原文は「Void Dokkaebi, also tracked as Famous Chollima, is a North Korea-aligned intrusion set」とFamous Chollimaをexactな別名として扱い、さらに「TrendAI Research attributes this campaign to Void Dokkaebi with high confidence.」と高確度で帰属している。関連の言及ではなく同一侵入セットの別名である。活動期間の明示が原文に無いためfirst/last_observedはunknown。公開日2026-05-22はreported_atへ分離する。標的はソフトウェア開発者、暗号資産利用者、CI/CDパイプライン、本番環境アクセス権保持者。malwareはInvisibleFerret(Cythonコンパイル版)とBeaverTail。IOCは別ファイルで公開(本走査では未取得)。",
+    "activity_period": {
+      "first_observed": {
+        "value": null,
+        "precision": "unknown",
+        "status": "unknown",
+        "basis": "not-stated"
+      },
+      "last_observed": {
+        "value": null,
+        "precision": "unknown",
+        "status": "unknown",
+        "basis": "not-stated"
+      }
+    }
+  },
+  "teampcp|https://www.stepsecurity.io/blog/5-supply-chain-attacks-in-48-hours-why-securing-one-layer-is-not-enough": {
+    "confidence": "low",
+    "review_status": "approved",
+    "review_notes": "全履歴バックログ監査(2026-12-19): 採用(範囲をMicrosoft durabletaskの事案に限定)。StepSecurity原文(2026-05-20)を直接取得して確認した。原文は「The adversaries behind these attacks, particularly TeamPCP and the actors operating the Shai-Hulud worm」と記し、durabletask(PyPI)については「Linked to TeamPCP threat group.」と個別に帰属する。**重要**: 同記事が扱うGitHub社内リポジトリ侵害およびNx Console拡張については、TeamPCPへの帰属は記載されていない。明示的帰属はdurabletaskのみであるため、本レコードの範囲を当該事案に限定し、GitHub侵害を本Activityへ含めない。活動期間は原文が「Between May 18 and May 19, 2026」と明示するためfirst_observed=2026-05-18、last_observed=2026-05-19(day)。本文中に攻撃者ドメイン t.m-kosche.com の記載があるが完全なIOC一覧は別記事であり未取得。confidenceは範囲限定のためlowとする。",
+    "activity_period": {
+      "first_observed": {
+        "value": "2026-05-18T00:00:00Z",
+        "precision": "day",
+        "status": "known",
+        "basis": "StepSecurity: Between May 18 and May 19, 2026"
+      },
+      "last_observed": {
+        "value": "2026-05-19T00:00:00Z",
+        "precision": "day",
+        "status": "known",
+        "basis": "StepSecurity: Between May 18 and May 19, 2026"
+      }
+    }
+  },
+  "teampcp|https://www.wiz.io/blog/teampcp-attack-kics-github-action": {
+    "confidence": "high",
+    "review_status": "approved",
+    "review_notes": "全履歴バックログ監査(2026-12-19): 採用。Wiz原文(2026-03-23、更新03-24)を直接取得して確認した。原文は「Checkmarx KICS scanner is the latest victim of a credential-stealing supply chain attack by TeamPCP.」とTeamPCPを実行主体として明記し、同一アクターと判断した根拠として命名規則とRSA公開鍵の一致を挙げる。Wiz自身のpayload解析に基づく一次資料である。活動期間は原文が「Between 12:58 and 16:50 UTC on March 23rd」と侵害タグの有効時間帯を明示するため、first_observed / last_observedとも2026-03-23(day)とする。標的は侵害タグをpinしていたKICS GitHub Action利用者。malwareはsetup.shの認証情報窃取、sysmon.pyバックドア、OpenVSX拡張のpayload。IOC(タグ一覧、SHA-256、ドメイン checkmarx[.]zone、リポジトリ docs-tpcp)が公開されている。",
+    "activity_period": {
+      "first_observed": {
+        "value": "2026-03-23T00:00:00Z",
+        "precision": "day",
+        "status": "known",
+        "basis": "Wiz: Between 12:58 and 16:50 UTC on March 23rd"
+      },
+      "last_observed": {
+        "value": "2026-03-23T00:00:00Z",
+        "precision": "day",
+        "status": "known",
+        "basis": "Wiz: Between 12:58 and 16:50 UTC on March 23rd"
+      }
+    }
+  },
+  "storm-2561|https://www.microsoft.com/en-us/security/blog/2026/03/12/storm-2561-uses-seo-poisoning-to-distribute-fake-vpn-clients-for-credential-theft/": {
+    "confidence": "high",
+    "review_status": "approved",
+    "review_notes": "全履歴バックログ監査(2026-12-19): 採用。Microsoft原文(2026-03-12)を直接取得して確認した。原文は「Microsoft Threat Intelligence attributes this activity to the cybercriminal threat actor Storm-2561.」と当該組織自身が明示的に帰属している。活動期間は「In mid-January 2026, Microsoft Defender Experts identified a credential theft campaign」によりfirst_observed=2026-01(month、mid-Januaryを月精度へ正規化)。終期の明示が無いためlast_observedはunknown。**留意**: 原文中の「Active since May 2025」はアクター全体の活動開始であって本キャンペーンの観測期間ではないため転用しない。標的はVPN製品を検索するユーザー。malwareはHyrax infostealer、Trojan:Win32/Malgent。IOC(ハッシュ、ドメイン、IP)が公開されている。別名の記載は原文に無い。",
+    "activity_period": {
+      "first_observed": {
+        "value": "2026-01-01T00:00:00Z",
+        "precision": "month",
+        "status": "known",
+        "basis": "Microsoft: In mid-January 2026 identified a credential theft campaign"
+      },
+      "last_observed": {
+        "value": null,
+        "precision": "unknown",
+        "status": "unknown",
+        "basis": "not-stated"
+      }
+    }
+  },
+  "apt38|https://thehackernews.com/2025/10/researchers-expose-ghostcall-and.html": {
+    "confidence": "high",
+    "review_status": "approved",
+    "review_notes": "全履歴バックログ監査(2026-12-19): 採用。本レコードの一次ソースURLはthehackernews.com(二次報道)であるため、原典のKaspersky Securelist(https://securelist.com/bluenoroff-apt-campaigns-ghostcall-and-ghosthire/117842/、公開2025-10-28)まで遡って確認した。原文は「we conducted research into two malicious campaigns by BlueNoroff under the SnatchCrypto operation」とBlueNoroffを実行主体とし、「BlueNoroff (aka. Sapphire Sleet, APT38, Alluring Pisces, Stardust Chollima, and TA444)」としてAPT38をexactな別名として明記する。活動期間は「GhostCall has been active at least since mid-2023」によりfirst_observed=2023-07(month、mid-2023を7月へ正規化、at least下限)。終期の明示が無くlast_observedはunknown。Kasperskyの「We have been tracking these two campaigns since April 2025」は追跡開始日であり観測期間ではないため転用しない。**留意**: 二次報道側の「Lazarus系サブクラスタ」という位置付けはTHNの補足であり、Kaspersky原文の記述ではない。標的はGhostCallがtech企業幹部とVC、GhostHireがWeb3開発者。malwareはZoomClutch、DownTroy、CosmicDoor等。IOC公開あり。",
+    "activity_period": {
+      "first_observed": {
+        "value": "2023-07-01T00:00:00Z",
+        "precision": "month",
+        "status": "known",
+        "basis": "Kaspersky: GhostCall has been active at least since mid-2023"
+      },
+      "last_observed": {
+        "value": null,
+        "precision": "unknown",
+        "status": "unknown",
+        "basis": "not-stated"
+      }
+    }
+  },
+  "famous-chollima|https://thehackernews.com/2025/10/north-korean-hackers-combine-beavertail.html": {
+    "confidence": "high",
+    "review_status": "approved",
+    "review_notes": "全履歴バックログ監査(2026-12-19): 採用。本レコードの一次ソースURLはthehackernews.com(二次報道)であるため、原典のCisco Talos(https://blog.talosintelligence.com/beavertail-and-ottercookie/、公開2025-10-16)まで遡って確認した。原文は「Cisco Talos has uncovered a new attack linked to Famous Chollima, a threat group aligned with North Korea (DPRK).」および「attributed to the threat actor group Famous Chollima, a subgroup of Lazarus」とFamous Chollimaを実行主体として記述する。活動期間は「The campaign Talos observed in August 2025 uses the most recent version of OtterCookie」によりfirst_observed=2025-08(month)。終期の明示が無くlast_observedはunknown。**留意**: 二次報道が列挙する長い別名リスト(CL-STA-0240等)はTalos原文に見当たらないため、aliasとして採用しない。感染が確認されたのはスリランカの組織だが原文は標的ではないとしており、標的国として記録しない。malwareはBeaverTail、OtterCookie v5、InvisibleFerret。IOCはGitHubで公開。",
+    "activity_period": {
+      "first_observed": {
+        "value": "2025-08-01T00:00:00Z",
+        "precision": "month",
+        "status": "known",
+        "basis": "Cisco Talos: The campaign Talos observed in August 2025"
+      },
+      "last_observed": {
+        "value": null,
+        "precision": "unknown",
+        "status": "unknown",
+        "basis": "not-stated"
+      }
+    }
+  },
+  "unc5518|https://thehackernews.com/2025/08/cybercriminals-deploy-cornflakev3.html": {
+    "confidence": "medium",
+    "review_status": "approved",
+    "review_notes": "全履歴バックログ監査(2026-12-19): 採用(範囲を初期アクセス段階に限定)。本レコードの一次ソースURLはthehackernews.com(二次報道)であるため、原典のGoogle Cloud / Mandiant(https://cloud.google.com/blog/topics/threat-intelligence/analyzing-cornflake-v3-backdoor、公開2025-08-20)まで遡って確認した。原文は「Mandiant identified UNC5518 deploying a downloader that delivers CORNFLAKE.V3 malware.」とUNC5518自身による配布を記述し、「UNC5518 utilizes downloader scripts that function as an access-as-a-service.」とaccess-as-a-serviceの性格を併記する。すなわちUNC5518は単なる販売者ではなく、偽CAPTCHAの設置と初期侵害を自ら実施する実行主体である。**重要**: CORNFLAKE.V3のペイロード段階については原文が「Mandiant attributes the CORNFLAKE.V3 samples to UNC5774, a distinct financially motivated actor」と別アクターへ帰属させているため、本レコードの範囲を初期アクセス段階に限定し、ペイロード段階をUNC5518へ拡張しない。活動期間は当該侵害について明示が無いためunknown。「Since June 2024, Mandiant Threat Defense has been tracking UNC5518」は追跡開始日であり観測期間ではないため転用しない。IOC(UNC5518用のIPとドメイン)は公開。",
+    "activity_period": {
+      "first_observed": {
+        "value": null,
+        "precision": "unknown",
+        "status": "unknown",
+        "basis": "not-stated"
+      },
+      "last_observed": {
+        "value": null,
+        "precision": "unknown",
+        "status": "unknown",
+        "basis": "not-stated"
+      }
+    }
+  },
+  "cl-sta-1020|https://thehackernews.com/2025/07/state-backed-hazybeacon-malware-uses.html": {
+    "confidence": "medium",
+    "review_status": "approved",
+    "review_notes": "全履歴バックログ監査(2026-12-19): 採用。本レコードの一次ソースURLはthehackernews.com(二次報道)であるため、原典のUnit 42(https://unit42.paloaltonetworks.com/windows-backdoor-for-novel-c2-communication/、公開2025-07-14)まで遡って確認した。原文は「The threat actors behind this cluster of activity have been collecting sensitive information from government agencies」とCL-STA-1020のクラスタを活動主体として記述する。活動期間は「Since late 2024, Unit 42 researchers have been tracking a cluster of suspicious activity as CL-STA-1020」とあるが、これは追跡開始であって攻撃の観測期間ではないため、first/last_observedはunknownとする。**重要**: 二次報道の見出しにある「国家支援(state-backed)」はUnit 42原文に見当たらず、指定子の「STA」からの解釈である。国家支援を確定値として記録せず、帰属はunattributedのままとする(RULES.md 非交渉ガードレール: 指定子や命名規則から国家支援を推定しない)。標的は東南アジアの政府機関。malwareはHazyBeacon(AWS Lambda URLをC2に利用)。IOC(SHA256)公開。",
+    "activity_period": {
+      "first_observed": {
+        "value": null,
+        "precision": "unknown",
+        "status": "unknown",
+        "basis": "not-stated"
+      },
+      "last_observed": {
+        "value": null,
+        "precision": "unknown",
+        "status": "unknown",
+        "basis": "not-stated"
+      }
+    }
+  },
+  "unc3886|https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2023-20867": {
+    "confidence": "low",
+    "review_status": "rejected",
+    "review_notes": "全履歴バックログ監査(2026-12-19): 不採用(historical-reference)。CISAのKEV更新(2026-12-15)を扱う記事で、新規に報じられたのはCVE-2023-20867がランサムウェア攻撃で悪用されている事実である。UNC3886への言及は「中国系サイバースパイグループUNC3886は少なくとも2021年後半から、vCenter Serverの脆弱性(CVE-2023-34048)と組み合わせたゼロデイ攻撃で...」という過去事例の説明であり、今回のランサムウェア悪用の実行主体ではない。AGENT.mdの「過去事例への言及でないか原文を確認する」に該当する。activity_claimはstrong-subjectだが、これは過去言及文に実行主体表現が含まれることによる誤検知である。"
+  },
+  "inception|https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/": {
+    "confidence": "low",
+    "review_status": "rejected",
+    "review_notes": "全履歴バックログ監査(2026-12-19): 不採用(name-collision および実行主体の不在)。2点ある。(1) 照合先 profiles/inception は MITRE ATT&CK G0100 の Inception(別名Cloud Atlas)であり、2014年以降ロシアを主標的とするサイバースパイクラスタである。本記事の文脈で現れる「Inception」は2026年11月に出現した自称データ恐喝ブランドであり、同名別エンティティである(unknown-cluster--inception-extortion として台帳へ登録済み)。(2) より根本的に、Microsoft原文(2026-12-14)を直接取得して確認したところ、**実行主体を一切命名していない**。原文は活動を名前のない「threat actors」に帰し、ARTEXについて「has been used by multiple unrelated actors across campaigns」であるため、その使用は「does not by itself link the operation to any one campaign or threat actor」と明記し、さらに特定フレームワークへの帰属について「lower confidence」と述べる。Inception、ShinyHunters、Storm-0940、Storm-3358、VAPOR PANDAのいずれも原文に現れない。日次チェックが拾った `Inception` はtech-memo側の関連リンク欄の記載であってMicrosoft原文の主張ではない。"
+  },
+  "akira|https://www.europol.europa.eu/media-press/newsroom/news/ransomware-group-akira-targeted-in-global-operation": {
+    "confidence": "low",
+    "review_status": "rejected",
+    "review_notes": "全履歴バックログ監査(2026-12-19): 不採用(法執行記事)。Europol / Eurojust調整による国際摘発作戦「Operation Dystopia」(実施日2026-12-09)の発表であり、攻撃Activityではない。AGENT.mdの法執行ルーティング規則に従い、押収・停止・逮捕の日付をfirst_observed / last_observedおよびlatest_activityの判定へ用いない。**別レビュー候補として報告する**: ルーマニア当局が逮捕した25歳のウクライナ人(攻撃インフラの構築・維持を担当、2025年8月に加入、月額約1万5,000ドル相当の暗号資産を受領とされる)は、schema 1.4の associated_entities の threat-actor-individual と legal_actions へ分離して記録すべき対象である。逮捕は status: completed、行為日は逮捕日のみを使う。なお原文(europol.europa.eu)はJavaScript必須で本文を取得できず、記述はtech-memo要約に依拠している。この未確認点を明記する。"
+  },
+  "karakurt|https://www.europol.europa.eu/media-press/newsroom/news/ransomware-group-akira-targeted-in-global-operation": {
+    "confidence": "low",
+    "review_status": "rejected",
+    "review_notes": "全履歴バックログ監査(2026-12-19): 不採用(実行主体でない)。記事はAkiraへの摘発作戦を扱うものであり、Karakurtへの言及は「ロシア語圏のWizard Spiderに関連するConti、Karakurt、Schoolboysとメンバーを共有し、Royalなどの別ブランドでも活動していたとEuropolは説明している。」という、メンバー共有関係にある恐喝ブランドの列挙に並ぶだけである。Karakurtが本件の実行主体として記述されているわけではない。加えて記事自体が法執行記事であり攻撃Activityではない(R[3]と同様)。AGENT.mdの「類似・重複・後継・一般的な関連は含めない」に該当する。activity_claimはstrong-subjectだが、これはtech-memo要約が当該の列挙を一文へ圧縮した結果の誤検知である。"
+  },
+  "apt29|https://www.cyfirma.com/research/adversary-unmasked-apt29/": {
+    "confidence": "low",
+    "review_status": "rejected",
+    "review_notes": "全履歴バックログ監査(2026-12-19): 不採用(新規活動の報告ではない)。CYFIRMA原文(Published On 2026-12-02)を直接取得して確認した。本資料は「Adversary-Specific Report: APT29 Profile」と自称する、DeCYFIR収集データに基づく28件のキャンペーン記録の集計・分析レポートであり、新規に観測された攻撃活動の報告ではない。原文が示す記録範囲は2008年(年精度)から2026-11-28であって個々の活動の観測期間ではなく、日本関連10件の個別期間は記載が無い。さらに原文自身が日本関連10件について「each campaign rests on one source」と単一ソースであることを認め「low confidence」としている。IOCについても「the data holds no indicators for APT29」と明記され公開が無い。OSINT_RULES.mdの「集約データセットのcampaign、malware、標的、動機、帰属は調査候補として別層に保存し、原典を確認するまで正規プロファイルへ昇格しない」に該当する。**別途の調査候補として報告する**: 原文は「Microsoft disclosed that campaign as CaptiveCrunch on 31 July 2026 and attributes it to Storm-2945, which it describes as a sub-cluster of APT29.」と記しており、CaptiveCrunch / Storm-2945(GTIGのUNC7005)についてはMicrosoftの原典を確認したうえで別レコードとして扱うべきである。"
+  },
+  "unc5221|https://github.com/vmware/vcf-security-and-compliance-guidelines/blob/main/security-advisories/vmsa-2026-0009/README.md": {
+    "confidence": "low",
+    "review_status": "rejected",
+    "review_notes": "全履歴バックログ監査(2026-12-19): 不採用(本レコードの一次ソースが帰属を支持しない)。本レコードのactivity_referenceはVMwareのGitHub上の補足Q&A(vmsa-2026-0009/README.md)であり、これを直接取得して確認したところ、**UNC5221もARMORY CASTLEも記載が無く、実環境での悪用にも悪用時期にも言及していない**。同ページ自身が「the VMSA will always be the source of truth」と断っている。したがって本レコードの引用元は実行主体の帰属根拠にならない。**ただし活動自体は実在し、別途curated Activityとして追加すべきである**: 命名元であるGoogle Threat Intelligence Group / Mandiantの一次資料2本を直接確認した。(1) https://cloud.google.com/blog/topics/threat-intelligence/armory-castle-exploits-beyondtrust (2026-10-15) は「ARMORY CASTLE, a suspected PRC-nexus espionage threat actor (formerly tracked as UNC5221)」と記し、CVE-2026-102764(BeyondTrust Remote Support)のゼロデイ悪用を「in late August 2026」とする。SAWFLY webshellとBARECLAW tunnelerを展開。(2) https://cloud.google.com/blog/topics/threat-intelligence/armory-castle-exploits-vsphere (2026-11-19) はCVE-2026-123890(vCenter)の悪用を「in early September 2026」とし、BONESAW、SAWSNAKE、BEARBONES、LAZYBONES、SLIMSAVAGE、CAGEMATCHを記述、YARAとIOCを公開する。あわせて **profiles/unc5221 の actor.aliases へ ARMORY CASTLE を scope: exact / vendor: Google Threat Intelligence Group として追加する提案**を行う(現在aliasesは空配列)。追加自体はRULES.md 5.とGENERATION_RULES.md 7.の確認を経て別途実施する。"
+  },
+  "famous-chollima|https://socket.dev/blog/polinrider-north-korea-linked-supply-chain-campaign-expands": {
+    "confidence": "low",
+    "review_status": "rejected",
+    "review_notes": "全履歴バックログ監査(2026-12-19): 不採用(実行主体でない)。Socket原文(2026-07-01)を直接取得して確認した。原文は「PolinRider is a supply chain campaign linked to North Korean threat actors associated with the broader Contagious Interview / Famous Chollima activity cluster.」と記し、Famous Chollimaを「関連する活動クラスター」として挙げるにとどまり、本キャンペーンの実行主体として明記していない。AGENT.mdの「類似・重複・後継・一般的な関連は含めない」に該当する。なお「PolinRider」はSocketが付与したキャンペーン名で、名称の由来説明は原文に無い。活動期間の明示も無く「The campaign remains active」とのみ記載される(June 23 10:00 UTCのリポジトリ一斉変更は個別イベントの日付であり観測期間ではない)。IOCは公開あり。"
+  },
+  "storm-2657|https://blog.bushidotoken.net/2026/06/ransomware-tool-matrix-project-updates.html": {
+    "confidence": "low",
+    "review_status": "rejected",
+    "review_notes": "全履歴バックログ監査(2026-12-19): 不採用(根拠文が一次ソースに存在しない)。本レコードのactivity_reference(blog.bushidotoken.net、2026-06-15)を直接取得し、先頭部および offset 39910 以降まで全文を確認したが、**「Storm-2657」の語、Microsoft Graph偵察、給与・人事担当者を狙う活動、医療・食品サービス・製造業への言及のいずれもページ全体に存在しない**。記事の内容はRansomware Tool Matrixプロジェクトの更新告知で、扱われているのはTheGentlemen、DragonForce、WarLockの3グループである(ラベル一覧にStorm-0875はあるがStorm-2657は無い)。すなわち自動抽出された根拠文は当該URLの原文と一致しない。加えて個人ブログによる他社情報の集約であり一次観測の資料でもない。**要調査**: 根拠文の出典が別記事である可能性が高く、tech-memo側で一次ソースURLの対応付けが誤っている疑いがある。"
+  },
+  "storm-2755|https://blog.bushidotoken.net/2026/06/ransomware-tool-matrix-project-updates.html": {
+    "confidence": "low",
+    "review_status": "rejected",
+    "review_notes": "全履歴バックログ監査(2026-12-19): 不採用(根拠文が一次ソースに存在しない)。対象17と同一記事(blog.bushidotoken.net、2026-06-15)。全文を確認したが**「Storm-2755」の語はページ内に存在しない**。自動抽出された根拠文は当該URLの原文と一致しない。加えて個人ブログによる集約記事であり一次観測の資料でもない。対象17と同じくtech-memo側の一次ソースURL対応付けの誤りが疑われるため、要調査として報告する。"
+  },
+  "teampcp|https://socket.dev/blog/mini-shai-hulud-campaign-hits-red-hat-cloud-services-npm-packages": {
+    "confidence": "low",
+    "review_status": "rejected",
+    "review_notes": "全履歴バックログ監査(2026-12-19): 不採用(原文が帰属を不明としている)。Socket原文(2026-06-01)を直接取得して確認した。原文は「Since TeamPCP recently released Shai-Hulud as open source attack tooling while promoting a BreachForums contest for package compromises, attribution remains unclear」と記し、**帰属が不明であることを明示している**。TeamPCPはShai-Huludというツールの公開元として言及されるのみで、本キャンペーンの実行主体ではない。AGENT.mdの「vendor/developer/provenanceとして現れるだけの文はoperator根拠ではない」「製品・exploitの開発元と実際の攻撃実行主体を必ず分離する」に該当する。活動期間の明示も無い。IOCは公開あり(Export IOCs 27件)。"
+  },
+  "teampcp|https://github.blog/security/investigating-unauthorized-access-to-githubs-internal-repositories/": {
+    "confidence": "low",
+    "review_status": "rejected",
+    "review_notes": "全履歴バックログ監査(2026-12-19): 不採用(原文が実行主体を命名していない)。GitHub原文(Original post 2026-05-20、更新2026-05-26)を直接取得して確認した。原文は攻撃者を名指しせず、「a compromise of an employee device involving a poisoned VS Code extension published by a third party」と記すのみで、**TeamPCPへの言及も、TanStackやMistral AIのnpmパッケージへの言及も存在しない**。自動抽出された根拠文は原文と一致しない。攻撃者の主張(約3,800件のリポジトリ)は「claims」として紹介され、GitHubは「directionally consistent」と評価するにとどまる。「On Monday May 18, we detected and contained」は検知日であり攻撃の観測期間ではない。IOCの掲載は無い。なお指定URLは github.blog へ301移転していた。"
+  },
+  "storm-2561|https://www.microsoft.com/en-us/security/blog/2026/05/19/exposing-fox-tempest-a-malware-signing-service-operation/": {
+    "confidence": "low",
+    "review_status": "rejected",
+    "review_notes": "全履歴バックログ監査(2026-12-19): 不採用(実行主体でない)。Microsoft原文(2026-05-19)を直接取得して確認した。本記事の主体はFox Tempestであり、原文は「Fox Tempest is a financially motivated threat actor that operates a malware-signing-as-a-service (MSaaS)」と記す。Storm-2561への言及は「Storm-2561, and Storm-0249, who have all leveraged Fox Tempest-signed malware in active intrusions」であり、**署名サービスの利用者として列挙されているだけ**である。AGENT.mdの「あるツール/サービスの利用者として挙げられているだけ」に該当し、本記事をStorm-2561のActivityの根拠にできない。なおStorm-2561単独の活動はMicrosoftの別記事(2026-03-12)が扱っており、そちらは対象46として別途採用した。"
+  },
+  "teampcp|https://grafana.com/blog/grafana-labs-security-update-latest-on-tanstack-npm-supply-chain-ransomware-incident/": {
+    "confidence": "low",
+    "review_status": "rejected",
+    "review_notes": "全履歴バックログ監査(2026-12-19): 不採用(原文が実行主体を命名していない)。Grafana原文(2026-05-19、更新2026-06-01および2026-06-23)と、同サイトの事後レビュー(2026-06-23)の両方を直接取得して確認したが、**どちらにもTeamPCPは登場しない**。原文の記述は「a targeted attack by a cybercrime group」「a bad actor」「Data extortion threat actor」にとどまり、事後レビューの「Shai Hulud threat actors」は感染の起点となったMini Shai-Huludキャンペーンを指すもので、身代金要求の主体は名称が与えられていない。Grafana自身はTeamPCPへの帰属を公表していない。自動抽出された根拠文は原文と一致しない。なお事後レビューのタイムライン(UTC)は 5月11日19:21に最初の悪意あるコードがself-hosted runnerで実行、5月14日13:28にリポジトリのデータ流出開始、5月15日20:57に恐喝要求が公開、5月27日に内部調査完了と記す。"
+  },
+  "teampcp|https://openai.com/index/our-response-to-the-tanstack-npm-supply-chain-attack/": {
+    "confidence": "low",
+    "review_status": "rejected",
+    "review_notes": "全履歴バックログ監査(2026-12-19): 不採用(原文が実行主体を命名していない)。OpenAI原文(2026-05-13)を直接取得して確認した。原文は攻撃者の名称を一切記載せず、キャンペーン名として「a broader software supply chain attack known as Mini Shai-Hulud」と述べるのみである。**TeamPCP、恐喝集団、国籍のいずれへの言及も存在しない**。自動抽出された根拠文「攻撃者はTeamPCP恐喝集団で、国籍は不明、動機は認証情報窃取と恐喝」は原文と一致しない。明示されている日付は「On May 11, 2026 UTC, TanStack ... was compromised」という侵害日のみで、攻撃活動の観測期間は示されていない。IOCの公開も確認できなかった。"
+  },
+  "teampcp|https://socket.dev/blog/namastex-npm-packages-compromised-canisterworm": {
+    "confidence": "low",
+    "review_status": "rejected",
+    "review_notes": "全履歴バックログ監査(2026-12-19): 不採用(マルウェアの系統を示す形容であり実行主体の言明ではない)。Socket原文(2026-04-22)を直接取得して確認した。TeamPCPは「appear to replicate TeamPCP-style Canister Worm tradecraft」という形容と、ペイロード内の文字列「TeamPCP/LiteLLM method」という手法ラベルとしてのみ現れる。原文中の「This campaign was attributed to a set of TeamPCP supply chain attacks.」は同社の前回記事が扱ったCanisterWormキャンペーンを指しており本件ではない。さらに原文は「the upstream cause remains unresolved」と明記している。記事は類似性を述べるにとどまり、本件の実行主体としてTeamPCPを名指ししていない。AGENT.mdの「〜型」「〜系」という形容を実行主体の言明としない原則に該当する。IOC(ファイルハッシュ、エンドポイント、文字列)は公開あり。"
+  },
+  "head-mare|https://hunt.io/blog/russian-malicious-infrastructure-c2-servers-mapped": {
+    "confidence": "low",
+    "review_status": "rejected",
+    "review_notes": "全履歴バックログ監査(2026-12-19): 不採用(実行主体でない/主題でない)。Hunt.io原文(本文表示 2026-04-15)を直接取得して確認した。本レポートの主題はロシア国内ホスティングのC2インフラ全般(1,250超のC2、165プロバイダ)であり、Head MareはMalicious Campaigns Observed節における複数事例(Latrodectus、Lumma/Ninja Browser、Remcos、UAC-0252、Diesel Vortex、GrayCharlie、BoryptGrab等)の一つとして列挙されているにすぎない。加えてHead Mareの帰属自体がKasperskyの分析からの引用(「operations attributed to the Head Mare threat group」)であり、Hunt.ioの一次観測ではない。原文が示す「the last three months (1 Jan 2026 - 1 Apr 2026) analysis window」はインフラのテレメトリ分析窓であってHead Mareのキャンペーン期間ではないため転用しない。**別途の調査候補**: 帰属の原典はKasperskyの https://securelist.ru/head-mare-phantomheart-and-phantomproxylite/114753/ であり、Head MareのActivityはこちらを一次資料として別途確認すべきである(securelist.ru は本リポジトリのexternal_sources巡回対象)。なおページ先頭のメタデータは Dec 18, 2026 を示し本文の公開日と食い違う。"
+  },
+  "cyberav3ngers|https://threatbeat.com/pro-iran-hackers-claim-microsoft-outage-vow-to-ramp-up-attacks-on-u-s-companies/": {
+    "confidence": "low",
+    "review_status": "rejected",
+    "review_notes": "全履歴バックログ監査(2026-12-19): 不採用(自称のみで帰属が未確認、かつ一致語が特定の指定子でない)。Threat Beat原文(2026-03-16)を直接取得して確認した。2点ある。(1) 一致語「APT Iran」はCyberAv3ngersを指す固有の指定子ではない。原文はNebraska州の件の主張者を「APT IRAN」と呼び、これを「An Iranian group closely linked to CyberAv3ngers」と記すにとどまる。「closely linked」は同一性の言明ではない。(2) 帰属が確認されていない。原文は当該主張を「chilling yet unverified claim of responsibility」と明記し、「APT IRAN posted no other proof, just a video capturing the explosion」と述べる。さらにMicrosoft障害の関与主張は313 Team / Cyber Islamic Resistance側によるもので、APT IRANとは別の主体である。AGENT.mdの「攻撃者の自称のみで、報告元が帰属を確認・公表していない」に該当する。活動期間も相対表現のみで明示が無い。**要対処**: 「APT Iran」が profiles/cyberav3ngers に scope: exact のaliasとして存在するなら、一般的総称であり衝突しやすいため alias 監査の対象として報告する。"
+  },
+  "cl-sta-0969|https://thehackernews.com/2025/09/researchers-warn-of-mystrodx-backdoor.html": {
+    "confidence": "low",
+    "review_status": "rejected",
+    "review_notes": "全履歴バックログ監査(2026-12-19): 不採用(overlapのみ、かつ結び付けの一次根拠が無い)。本レコードの一次ソースURLはthehackernews.com(二次報道)であるため、2本の原典まで遡って確認した。(1) XLab原文(https://blog.xlab.qianxin.com/mystrodx_covert_dual-mode_backdoor_en/、2025-08-27)にはCL-STA-0969、Liminal Panda、ChronosRATのいずれの記述も無く、「Due to limited visibility, we currently do not know the specific infiltration vectors, attack targets, or the true intentions of MystRodX.」と帰属不能を明記している。(2) CL-STA-0969の元報告であるUnit 42(https://unit42.paloaltonetworks.com/infiltration-of-global-telecom-networks/、2025-07-29)は「this cluster heavily overlaps with activity attributed to Liminal Panda」とoverlapにとどめ、identityとしていない。またMystRodXとUnit 42のツールChronosRATを同一とする記述は**両一次資料のいずれにも存在せず**、二次報道の「also called ChronosRAT」のみが根拠である。したがってMystRodXをCL-STA-0969の活動とする一次根拠が無い。なおUnit 42が明示するCL-STA-0969の観測期間は「between February and November 2024」である。"
+  },
+  "unc4108|https://thehackernews.com/2025/08/cybercriminals-deploy-cornflakev3.html": {
+    "confidence": "low",
+    "review_status": "rejected",
+    "review_notes": "全履歴バックログ監査(2026-12-19): 不採用(実行主体でない)。本レコードの一次ソースURLはthehackernews.com(二次報道)であるため、原典のGoogle Cloud / Mandiant(https://cloud.google.com/blog/topics/threat-intelligence/analyzing-cornflake-v3-backdoor、2025-08-20)まで遡って確認した。原文においてUNC4108は「Several distinct threat actors have been observed leveraging the access provided by UNC5518, including:」という、UNC5518が提供したアクセスの**利用者の列挙の一つ**として現れるにすぎない。報告された当該侵害については原文が「Mandiant attributes the CORNFLAKE.V3 samples to UNC5774, a distinct financially motivated actor」と別アクターへ明示的に帰属させている。二次報道の「UNC5774/UNC4108が多段感染を実施」は一次資料と一致しない。当該侵害の期間の明示も無い。"
   }
 }

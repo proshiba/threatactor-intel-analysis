@@ -287,3 +287,74 @@
 - 過去1年・3年の集計に`reported_at`だけのレコードが入っていない
 - 新規情報が日本語で記述され、アクター名・malware名・製品名は原表記を維持
 - 未照合、低信頼、競合、取得不能な一次ソースが作業結果に明記されている
+
+## 既知の不具合（2026-12-19 のバックログ監査で特定）
+
+全履歴queueの一括監査で、反映パイプラインを止めている2件の不具合を特定した。どちらも
+本監査では修正せず記録に留める。修正は`record_id`の移行を伴うため、同じ誤りを防ぐ
+回帰テストとあわせて別PRで行う。
+
+### 1. `activity_reference`にtracking queryが残る
+
+`build_review_queue.py`が生成する`activity_reference`は、tech-memoの一次ソースURLを
+そのまま保持しており、`utm_*`や`hl=en`等の既知tracking queryを除去していない。
+OSINT_RULES.mdは「Source URLのidentity比較ではHTTP(S)のfragment、末尾`/`、`utm_*`等の
+既知tracking queryだけを除去する」と定めており、これに反する。全履歴queueで10レコードが
+該当する。
+
+影響は2つある。
+
+- `review-decisions.json`のキーは`<slug>|<activity_reference>`であるため、tracking query
+  の有無でキーが一致せず、過去の判断が`unused-review-decision`として孤立する。
+  例: `ghostwriter|https://censys.com/blog/unc1151-phishing-email-campaign/`（決定側）と
+  `ghostwriter|https://censys.com/blog/unc1151-phishing-email-campaign/?utm_campaign=Research&utm_source=twitter&utm_medium=social`（queue側）。
+- `record_id`は`stable_digest(slug, activity_reference)`で生成されるため、正規化を直すと
+  当該レコードの`record_id`が変わる。移行なしに修正すると、適用済み観測と新IDが二重に
+  なる。
+
+正規化を修正する際は、旧→新`record_id`の対応表を作り、`daily-observations.json`、
+`iocs.json`、`artifacts.csv`、`ioc-sources.json`の構造化参照へ伝播させたうえで、
+tracking queryだけを除去し、記事版・文書ID等の意味のあるqueryは保持することを検証する
+回帰テストを同じPRへ含めること。
+
+### 2. 旧`record_id`生成式の残存
+
+`profiles/*/daily-observations.json`に、現在の`record_id()`では再現できない`record_id`を
+持つレコードが16件ある（zirconium 4、apt38 4、vice-society 2、judgement-panda /
+ghostwriter / uac-0010 / dprk-it-workers / sangria-tempest / silent-librarian 各1）。
+
+`activity_reference`はqueue側と完全に一致するにもかかわらずIDが異なるため、slugの変更
+ではなく生成式そのものの変更が原因である。検証例（zirconium、
+`.../us-nuclear-weapons-agency-hacked-in-microsoft-sharepoint-attacks/`）:
+
+- 保存済み: `daily-record--f8164c2182ec1f2d8e79e31a`
+- 現行式:   `daily-record--24f8da9adbbabc6a736a9809`（`record_id('zirconium', url)`）
+
+`apply_review_queue.py`を実行すると、同一記事が新IDで再登録され観測が二重になる。
+AGENT.md「保存と冪等性」の`record_id`は入力の安定値から生成するという前提が崩れている
+ため、applyの前に移行が必要である。
+
+### 3. apply前提の検証エラー27件
+
+上記の結果として、全履歴queueは`validate_daily.py`で`unused-review-decision`のerrorを
+27件返し、`apply_review_queue.py`は「review queue contains unresolved validation issues」
+としてdry-runの段階で実行を拒否する。内訳は、記事が別slugでレコードを生成するように
+なったもの11件と、記事自体がレコードを生成しなくなったもの16件である。多くは2026-09の
+alias監査（mapping workbookのみを根拠とするaliasの除去）の帰結であり、判断そのものの
+誤りではない。
+
+孤立した判断を削除する場合も、AGENT.md「保存と冪等性」に従い理由を残してから行うこと。
+`hellsing-apt`の9件は、URL文字列中の地域名（`asia`等）との衝突が解消された結果であり、
+`excluded_name_collisions`の記録と整合する。
+
+### 4. 二次報道への依存
+
+全履歴queueの`strong-subject` / `attributed-subject`のうち、一次ソースURLがニュース
+サイト（bleepingcomputer.com、thehackernews.com、x.com等）であるレコードが相当数ある。
+2026-12-19の監査対象73件では42件（58%）が該当し、うち34件（46%）はホストが自動取得を
+拒否するため原文を確認できなかった（bleepingcomputer.com が403、x.com が402、
+sentinelone.com が429）。
+
+OSINT_RULES.mdは二次報道を発見用途に限り、可能な限り原典へ遡ることを求めている。原文を
+確認できないレコードはスニペットで承認せず、`pending`のまま残すこと。tech-memo側で一次
+ソースURLを原典（ベンダーレポート、政府勧告、CERT公表）へ差し替えられるかを別途検討する。
