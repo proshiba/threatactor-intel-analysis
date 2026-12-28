@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-19T01:30:00Z",
+  "generated_at": "2026-12-28T01:30:00Z",
   "purpose": "既存プロファイルへ帰属できないが、将来いずれかのアクターへつながる可能性があるクラスタの継続観察台帳。profiles/ 配下ではないためUIには出ない。証拠が揃った時点でプロファイルへ昇格させるか、既存プロファイルへ統合する。",
   "promotion_policy": {
     "ui_visibility": "ui/build_data.py と ui/build_portal_index.py は profiles/<slug>/actor-profile.json のみを読む。この台帳はUIに反映されない。",
@@ -3819,7 +3819,7 @@
       "attribution": {
         "state": "attributed-by-vendor",
         "actor_type": "financially-motivated-intrusion-set",
-        "notes": "Cato Networksが中〜高確度でSilverFoxと評価。所在国・動機の記載なし。ValleyRAT系の中国語圏サイバー犯罪クラスタとして各ベンダーが追跡する名前。 2026-09-02の日次チェックで Kaspersky（2026-08-31、likely）と Microsoft（2026-09-01、moderate confidence / consistent with）の2観測を追加した。両社とも hedge した表現であり、いずれも Silver Fox への帰属を確定していない。"
+        "notes": "Cato Networksが中〜高確度でSilverFoxと評価。所在国・動機の記載なし。ValleyRAT系の中国語圏サイバー犯罪クラスタとして各ベンダーが追跡する名前。 2026-09-02の日次チェックで Kaspersky（2026-08-31、likely）と Microsoft（2026-09-01、moderate confidence / consistent with）の2観測を追加した。両社とも hedge した表現であり、いずれも Silver Fox への帰属を確定していない。 2026-12-28の一次情報源巡回で Kaspersky（securelist.ru、2026-12-15、ベラルーシ1組織・活動特定は2026年10月）の観測を追加した。帰属は medium confidence の hedge 付きであり、原文自身が ValleyRAT を複数グループが使用する点を留保している。"
       },
       "observations": [
         {
@@ -4023,15 +4023,41 @@
           "summary": "署名済みEXEと未署名DLLのサイドローディングによる侵入チェーンの解析。本検体にマルウェアファミリ名は付与されていない。IOCとしてZIP / IMG / EXE / DLL の SHA-256、IPとポート 134.122.155.135:443、ファイル名、設置パス、Runキーと値名、署名者、証明書サムプリント、PDBパス、設定マーカーが公開されている。",
           "attribution_in_source": "重要: 原文は SilverFox への帰属を確定していない。タイトルは「SilverFox in the Desktop」で #silverfox タグが付くが、本文は確度表現を示さず、「Attribution should not rest on one string, one PDB path, or one generic persistence mechanism.」と明示的に注意を促す。既存キャンペーンとの重複についても「useful at the tradecraft and ecosystem level. They are not an exact campaign match.」と述べ、同一キャンペーンであることを否定している。ValleyRAT は原文が引用する CloudSEK のインド標的キャンペーン（署名済み Xunlei の Thunder.exe と悪性 libexpat.dll を用いるもの）の文脈にのみ現れる。Void Arachne その他の命名クラスタは原文に登場しない。",
           "verified_by_analyst": "原文を直接取得して確認した（アクセス日 2026-10-10）。公開日2026-09-27、帰属を確定していない旨と注意喚起の文、「not an exact campaign match」の表現、標的（マレーシア、WhatsAppルアー）、検体名と署名者、IOCの公開をいずれも原文で確認している。原文中の帰属に関する一文は文法的に破損しており（「based on the the chain demonstrates」）、帰属根拠の記述が不完全である点も確認した。"
+        },
+        {
+          "observed_on": "2026-12-28",
+          "publisher": "Kaspersky (Securelist ロシア語版)",
+          "url": "https://securelist.ru/tr/valleyrat-targets-belarus/118101/",
+          "title": "Silver Fox в Беларуси: от фишинга в мессенджере до ValleyRAT（Silver Fox のベラルーシでの活動: メッセンジャーのフィッシングから ValleyRAT まで）",
+          "published_at": "2026-12-15",
+          "source_type": "vendor-research",
+          "reliability": "vendor-direct-observation",
+          "activity_period": "原文が明示する時期は「В октябре 2026 года」（2026年10月）に監視の中で本活動を特定したという記述のみ。それ以外の期間の記載はない。公開日2026-12-15は reported_at 相当であり観測日・活動期間へ転用しない。",
+          "targets": "ベラルーシの1組織が攻撃を受けた。加えて、Telegramのフィッシングを伴わない類似の実行チェーンが中国の被害端末でも観測された。原文は業種を一切示していない。配信元IP 82.23.246.75 はベラルーシ以外のインシデントでも使われていたとされる。被害組織名の記載はない。",
+          "malware": [
+            "ValleyRAT（オンラインバックドアモジュール myABC.dll（原文は Winos 4.0 と説明）およびメインモジュール myDCB.dll を含む）",
+            "ローダ系コンポーネント: LoggerCollector.dll、gmodule-2.0.dll、シェルコードファイル BBC.bin（または PW.bin）"
+          ],
+          "tools": [
+            "DLLサイドローディングに悪用された正規の署名付きバイナリ: chgport.exe、vmtoolsd.exe（正規ソフトウェアの悪用であり、当該vendorによる攻撃ではない）",
+            "Telegram を用いたフィッシングによる初期配信"
+          ],
+          "summary": "Kasperskyが2026年10月の監視でベラルーシの1組織に対する攻撃を特定した。Telegram経由のフィッシングから始まり、正規の署名付きバイナリ（chgport.exe、vmtoolsd.exe）によるDLLサイドローディングを経てValleyRATを展開する。Telegramフィッシングを伴わない類似の実行チェーンは中国の被害端末でも確認された。",
+          "assessment": "attributed-with-hedge",
+          "iocs_published": "あり。ファイルハッシュ、ファイルパス、レジストリキー、コマンドライン、ネットワーク指標（C2のIPとURL）。追加のIOCは Kaspersky Threat Intelligence Portal 購読者向けとされる。本走査ではIOC値の個別取り込みは行っていない。",
+          "verified_by_analyst": "原文をWebFetchで取得して確認した（アクセス日 2026-12-28）。curl では securelist.ru / securelist.com とも egress proxy で接続がリセットされ（ws_closed_mid_exchange）取得できなかったため WebFetch 経由で読んでいる。公開日「15 Дек 2026」、ValleyRAT を「обычно ассоциируют с деятельностью Silver Fox」（通常 Silver Fox の活動と関連付けられる）とする記述、帰属文「позволяет нам со средней степенью уверенности приписать ее этим злоумышленникам」（中程度の確度で本活動を当該攻撃者へ帰属できる）、「Несмотря на то что ValleyRAT используют разные группы」（ValleyRAT は複数のグループが使用する）という留保、活動特定時期2026年10月、標的（ベラルーシ1組織・中国の類似事例）、マルウェア名、IOCの公開をいずれも確認した。**帰属は средняя степень уверенности = medium confidence であり確定ではない。** AGENT.md の「low confidence / suspected / possible は自動承認しない」と同様に、medium confidence の hedge 付き帰属も確定値として扱わない。また原文自身が ValleyRAT を複数グループが使う点を留保しているため、マルウェアファミリの一致を Silver Fox への帰属根拠に昇格しない。"
         }
       ],
       "related_profiles": [],
       "unresolved_questions": [
         "tech-memoのmalware campaign欄に日次で載る日本語マルスパム(ValleyRAT)との関係は原典で確認できていない。安易に同一運用者と見なさないこと。",
         "PATCHCORDキャンペーン(unknown-cluster--patchcord)とのC2フィンガープリント類似は、原文が帰属根拠として不十分と明言している。同一運用者と見なさないこと。",
-        "独立した一次資料が4本（Cato 2026-07-31、Acronis 2026-08-13 は帰属否定、Kaspersky 2026-08-31、Microsoft 2026-09-01）となり件数上は昇格閾値に到達した。ただし帰属を支持する3本はいずれも likely / moderate confidence / medium-to-high の hedge 付き評価であり、Acronis は明示的に帰属を否定している。プロファイル昇格は、確定的な帰属を行う一次資料、または政府・CERT・法執行機関の言及が得られるまで保留する。"
+        "独立した一次資料が4本（Cato 2026-07-31、Acronis 2026-08-13 は帰属否定、Kaspersky 2026-08-31、Microsoft 2026-09-01）となり件数上は昇格閾値に到達した。ただし帰属を支持する3本はいずれも likely / moderate confidence / medium-to-high の hedge 付き評価であり、Acronis は明示的に帰属を否定している。プロファイル昇格は、確定的な帰属を行う一次資料、または政府・CERT・法執行機関の言及が得られるまで保留する。",
+        "Kaspersky のベラルーシ事例（2026-12-15公開）は medium confidence の帰属であり、既存の Kaspersky（likely）・Microsoft（moderate confidence / consistent with）と同様に hedge 付きである。帰属を支持する一次資料は増えたが、いずれも確度表現を伴うため、プロファイル昇格は確定的な帰属を行う一次資料または政府・CERT・法執行機関の言及が得られるまで引き続き保留する。",
+        "observations に Pelagos Intel「SilverFox in the Desktop」（同一URL・同一公開日2026-09-27）のエントリが observed_on 違いで6件重複している。AGENT.md「同じクラスタに対して重複エントリを作らない」に反する状態であり、整理が必要である。本走査では理由の記録に留め、削除・統合は行っていない（過去レコードの修正は理由を残してから行う規則のため、別途判断する）。"
       ],
-      "analyst_notes": "ValleyRATエコシステムの主要クラスタ。日本標的のため優先度高め。"
+      "analyst_notes": "ValleyRATエコシステムの主要クラスタ。日本標的のため優先度高め。",
+      "time_basis": "last_seen の既存値 2026-10-10 は Pelagos Intel 観測の observed_on（台帳への記録日）に由来する値であり、原典が述べた活動日ではない。原典が活動の時期として明示している最新の値は、2026-12-28 に追加した Kaspersky 観測の「2026年10月（活動を特定した月）」である。いずれも同じ 2026年10月の範囲に収まるため last_seen の値自体は据え置くが、本フィールドの由来が観測記録日であり活動日ではない点を明示して記録する。日単位の活動日を主張する一次資料は本走査時点で存在しない。"
     },
     {
       "cluster_id": "unknown-cluster--stac4749",
@@ -13534,6 +13560,175 @@
         "昇格閾値（独立した一次資料2本以上、または政府・CERT・法執行機関の言及）は未充足である。Dragosの単独初報のみ。ただしICSマルウェアの10例目という位置付けと米国水道インフラへの影響規模から、CISA/EPA等の政府側資料が続く可能性があり、次回以降の巡回で確認する。"
       ],
       "analyst_notes": "2026-12-19の日次チェックで検知。本文抽出系統（unmatched_name_candidates）でのみ現れた名称であり、IOC CSVのactor列には現れなかった。日次チェックは同一記事から CyberAv3ngers を [candidate] として拾っているが、原文はその関連を明示的に否定しているため、本エントリは「新規クラスタの記録」と「既存プロファイルへの誤帰属の反証」の両方を目的とする。Dragosは鉱物名による脅威グループ命名規則（BAUXITE等）を用いており、STRUVITE もその系統の指定子である。製品名・マルウェア名ではなくグループ指定子であることを原文で確認済みであるため、excluded_name_collisions ではなく clusters へ登録した。"
+    },
+    {
+      "cluster_id": "unknown-cluster--plume-castle",
+      "primary_name": "PLUME CASTLE（GTIG/Mandiant の命名。旧 UNC6851）",
+      "aliases": [
+        {
+          "name": "UNC6851",
+          "scope": "exact",
+          "vendor": "Google Threat Intelligence Group",
+          "note": "原文が「PLUME CASTLE (formerly tracked as UNC6851)」と記す、命名元ベンダー自身による改称。同一指定子の旧称であるため scope は exact とする。"
+        }
+      ],
+      "entity_type": "intrusion-set",
+      "status": "tracking",
+      "first_seen": "unknown",
+      "last_seen": "unknown",
+      "time_basis": "原文の「Between July 2025 and July 2026」はGTIG/Mandiantが複数の侵入を**調査した**期間であり、攻撃の観測期間ではない。原文が攻撃実行の時期として明示するのは、SharePoint の認証回避脆弱性 CVE-2026-56164 をゼロデイとして悪用した2026年5月（Microsoftの2026年7月更新より前）のみである。個々の侵入は「months-long」と述べられるだけで開始日・終了日が示されないため、first_seen / last_seen は unknown のままとする。公開日2026-12-10は reported_at 相当であり観測日・活動期間へ転用しない。",
+      "tracking_detected_on": "2026-12-28",
+      "detected_via": "2026-12-28の日次チェックにおける一次情報源巡回（parse-daily/config.json の external_sources: Google Threat Intelligence）で検知した。tech-memo の daily-news には本記事が載っておらず、daily_check.py の観点1・2の交差にも未一致名称の2系統にも現れなかった。既存775プロファイル、本台帳、excluded_name_collisions のいずれにも PLUME CASTLE / UNC6851 / Storm-2562 は存在しない。",
+      "attribution": {
+        "state": "unattributed-cluster-designator",
+        "actor_type": "cyber-espionage-cluster",
+        "notes": "原文は「GTIG assesses with high confidence that the activity described in this report was conducted by PLUME CASTLE, a suspected PRC-nexus cyber espionage cluster」と記す。**「suspected PRC-nexus」はGTIGの評価表現であり、国家支援の立証ではない。** 原文は所属機関・国家機関の関与を特定しておらず、本台帳でも国家支援は推定しない。動機について原文は「the threat group's primary motivation is intelligence gathering, rather than financially motivated cyber crime」と述べるが、これは原文自身の評価として記録し、PRC-nexusという帰属表現から諜報動機を導出したものではない。"
+      },
+      "observations": [
+        {
+          "observed_on": "2026-12-28",
+          "publisher": "Google Threat Intelligence Group / Mandiant",
+          "url": "https://cloud.google.com/blog/topics/threat-intelligence/from-edge-appliances-to-fileless-windows-residency-plume-castle-deploys-flashhill-bootkit-and-coldstart-memory-only-framework",
+          "title": "From Edge Appliances to Fileless Windows Residency: PLUME CASTLE Deploys FLASHHILL Bootkit and COLDSTART Memory-Only Framework",
+          "published_at": "2026-12-10",
+          "source_type": "vendor-research",
+          "reliability": "vendor-direct-observation",
+          "activity_period": "原文が攻撃実行の時期として明示するのは CVE-2026-56164 のゼロデイ悪用（2026年5月）のみ。「Between July 2025 and July 2026」は調査期間、「months-long intrusions」は個別侵入の長さの定性表現であり、いずれも観測期間として転用しない。",
+          "targets": "原文の記載は「Identified intrusions targeted telecommunications, aerospace, and other organizations in North America and Europe.」。被害組織名は挙げられていない。",
+          "malware": [
+            "FLASHHILL（NetScaler機器向けC言語製ブートキット。FreeBSDカーネルのブートシーケンスに介入し、揮発性RAMルートファイルシステムをブートのたびに再感染させる）",
+            "SMOKEHILL（FLASHHILLに同梱・展開される、トロイの木馬化した64ビットFreeBSD版tarユーティリティ。ファームウェア更新時にFLASHHILLを退避・復元して永続化を維持する）",
+            "WINDHILL（C言語製のApache HTTP Serverバックドアモジュール。mod_auth_main.so として設置され、アクセスログを抑止する）",
+            "COLDSTART（9コアモジュールと30プラグインから成る、IIS環境向けの純メモリ内モジュラー型ポストエクスプロイトフレームワーク）",
+            "PEATWIRE / FLOATWIRE（ASP.NETの暗号鍵窃取コンポーネント。VIEWSTATEペイロードの偽造とCOLDSTARTのメモリ内再注入を可能にする）",
+            "PHASEWIRE（ウェブシェル系統。PEATWIRE / FLOATWIRE と併記される）",
+            "REGEORG.NEO（トンネリングスクリプト）"
+          ],
+          "tools": [],
+          "summary": "GTIGとMandiant Consultingが、Citrix NetScaler機器のFreeBSDブートローダ層で動作するブートキットFLASHHILLと、IIS環境で純メモリ内動作するポストエクスプロイトフレームワークCOLDSTARTを用いる侵入群をPLUME CASTLEとして公表した。NetScaler機器では、通常のパッチ適用・再起動・設定リセット・ファームウェア更新を越えて永続化する。Windowsサーバ側では主として揮発性プロセスメモリ上で動作しEDR検知を回避する。Microsoft SharePointの認証回避脆弱性CVE-2026-56164を2026年5月にゼロデイとして悪用し、パッチ適用済みサーバへファイルレスで再侵入した事例をMandiantが特定し、Microsoftへ報告してセキュリティ情報の発行に至った。NetScalerのContent Switching設定に隠しポリシーを2件追加し、特定ヘッダ（Sec-Fetch-VpnAuth / Sec-Fetch-Vpnmfa）を持つ要求だけを認証を迂回して内部StoreFrontサーバへ転送する認証バイパスも確認されている。",
+          "iocs_published": "あり。原文に Network Indicators の表（Suspected Obfuscation Network IP 多数）が掲載され、加えて登録ユーザ向けの GTI Collection でIOCが配布されている。本走査ではIOC値の個別取り込みは行っていない。",
+          "verified_by_analyst": "原文を直接取得して確認した（アクセス日 2026-12-28、HTTP 200）。公開日2026-12-10（JSON-LD datePublished および本文表示 December 10, 2026）、「PLUME CASTLE (formerly tracked as UNC6851)」という改称の明記、「GTIG assesses with high confidence ... a suspected PRC-nexus cyber espionage cluster」という帰属表現、「PLUME CASTLE activity overlaps with activity Microsoft tracks as Storm-2562.」というoverlap評価、標的業種・地域、CVE-2026-56164の2026年5月ゼロデイ悪用、マルウェア各ファミリの役割、IOC掲載の有無をいずれも原文で直接確認した。"
+        }
+      ],
+      "related_profiles": [],
+      "related_clusters": [
+        {
+          "cluster_id": null,
+          "subject": "Storm-2562 (Microsoft)",
+          "relation": "overlap-assessed",
+          "note": "原文は「PLUME CASTLE activity overlaps with activity Microsoft tracks as Storm-2562.」と述べるにとどまる。overlap は exact identity の宣言ではないため、Storm-2562 を PLUME CASTLE の exact alias として扱わない。Storm-2562 は本リポジトリに未登録であり、Microsoft側の一次資料を確認するまで別エントリも作成しない。"
+        }
+      ],
+      "unresolved_questions": [
+        "個々の侵入の開始・終了日が原文に示されていない。「months-long」「Between July 2025 and July 2026（調査期間）」から活動期間を逆算しない。",
+        "初期侵入に用いられた NetScaler の脆弱性は原文で「a suspected NetScaler vulnerability」とされ、CVE番号が特定されていない。既存の unknown-cluster--netscaler-cve-2026-88772 および unknown-cluster--whipshot-slapshot-netscaler との関係は、原文がいずれにも言及していないため未評価であり、同じ製品のゼロデイ悪用という共通点だけで統合しない。",
+        "Microsoft 追跡名 Storm-2562 が本リポジトリに未登録である。overlap の範囲とクラスタ境界は Microsoft 側の一次資料を確認するまで未解決とする。",
+        "昇格閾値（独立した一次資料2本以上、または政府・CERT・法執行機関の言及）は未充足。GTIG/Mandiantの単独初報のみであり、Storm-2562 への言及も GTIG 側の記述である。"
+      ],
+      "analyst_notes": "2026-12-28の一次情報源巡回で検知。tech-memo の daily-news に載らない新規公開であり、2026-09-15 の Acronis TRU（Red Heron）と同じく巡回でしか拾えない系統の検知である。UNC6851 は本リポジトリに未登録のため、旧称側のエントリも作らず本エントリの aliases に収めた。ARMORY CASTLE（旧UNC5221）のように既存プロファイルの改称である可能性を先に確認したが、UNC6851 は profiles/ にも本台帳にも存在しないため、既存アクターの未検証呼称ではなく新規クラスタとして登録する。"
+    },
+    {
+      "cluster_id": "unknown-cluster--storm-3429",
+      "primary_name": "Storm-3429（Microsoftの指定子。Ivanti ITSM連携の資格情報を悪用しMicrosoft Graphで偵察・メールボックスアクセス）",
+      "aliases": [],
+      "entity_type": "intrusion-set",
+      "status": "tracking",
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-21",
+      "time_basis": "原文が明示する日付のみを用いる。first_seen は原文が「the first activity date in Ivanti's advisory」として2026-12-17からのサインイン確認を推奨している点に基づく（精度day）。Microsoft自身が観測した最初のサービスプリンシパルのサインイン成功は2026-12-18 08:13 UTC、他アプリへの資格情報追加は2026-12-18〜21、広域サインイン波は2026-12-19 22:16 から約7時間半である。last_seen は原文が示す最終の活動日2026-12-21（精度day）とする。Ivanti勧告の公開2026-12-21 03:20 UTC、Microsoftの記事公開2026-12-22、tech-memo未収載はいずれも観測日・活動期間へ転用しない。",
+      "tracking_detected_on": "2026-12-28",
+      "detected_via": "2026-12-28の日次チェックにおける一次情報源巡回（parse-daily/config.json の external_sources: Microsoft Security Blog）で検知した。tech-memo の daily-news には本記事が載っておらず、daily_check.py の2系統の未一致名称にも現れなかった。既存775プロファイル、本台帳、excluded_name_collisions のいずれにも Storm-3429 は存在しない。",
+      "attribution": {
+        "state": "unattributed-cluster-designator",
+        "actor_type": "unknown",
+        "notes": "原文は「Microsoft tracks this activity as Storm-3429, a designation for the threat actor responsible for this emerging cluster of activity.」と記すのみで、**国家帰属も動機の記載も、他クラスタとのaliasまたはoverlapの記載も一切ない。** Microsoftの Storm-#### は未確定・新興クラスタに与える一時的指定子であり、本台帳でもそれ以上の属性を推定しない。「エージェント型攻撃フレームワーク（AOF）で自動化したと評価する」という記述は手口の評価であって帰属ではない。送信元IPプールの地理情報（香港）は被害地でもアクター所在地でもないため、所在国の推定に用いない。"
+      },
+      "observations": [
+        {
+          "observed_on": "2026-12-28",
+          "publisher": "Microsoft Threat Intelligence",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/",
+          "title": "Storm-3429 uses AOFs and targets Ivanti integration credentials for Microsoft Graph reconnaissance and mailbox access",
+          "published_at": "2026-12-22",
+          "source_type": "vendor-research",
+          "reliability": "vendor-direct-observation",
+          "activity_period": "2026-12-17（Ivanti勧告が示す最初の活動日。原文はこの日以降のサインイン確認を推奨）〜2026-12-21。Microsoft自身の観測では、2026-12-18 08:13 UTC にサービスプリンシパルのサインインが最初に成功し、2026-12-18〜21に他アプリケーションへの資格情報追加が行われ、2026-12-19 22:16 から約7時間半にわたる広域サインイン波が観測された。Defender Experts による調査は2026-12-18以降。",
+          "targets": "原文は標的の国・業種をいずれも明示していない。述べられているのは「Ivanti ITSM連携を利用していた組織」が影響を受けたという点のみで、組織の性格付けは行われていない。テナント内で悪用されたアプリケーション表示名（Ivanti Entra ID Connector、Ivanti Service Manager (ISM)、Ivanti ITSM Email 等）は利用者側が付けた名称であり、影響を受けた製品名ではないと原文が注記している。",
+          "malware": [],
+          "tools": [
+            "エージェント型攻撃フレームワーク（AOF）。原文は具体名を挙げず、活動の自動化に用いられたと評価するにとどまる。",
+            "スクリプト化されたHTTPクライアント。User-Agent は python-requests/2.31.0、Python-urllib/3.12、curl/7.88.1 等。原文はこれらが一般的な値でありアクター固有ではないと明記している。"
+          ],
+          "summary": "MicrosoftがStorm-3429として追跡する新興クラスタ。Ivanti ITSM連携用のアプリケーション資格情報を侵害し、サービスプリンシパルとしてサインインしたうえで、Microsoft Graph を用いた偵察とメールボックスへのアクセスを行う。侵害したアプリケーションから他のアプリケーションへ資格情報を追加して足場を広げる。原文はエージェント型攻撃フレームワークによる自動化を評価し、IP一致だけでは侵害を確認できないこと、アクターがクラウドホスティングのアドレスを巡回させることを注意喚起している。",
+          "iocs_published": "あり。IPアドレス24件の表（ファイルハッシュ・ドメインはなし）。多くは Ivanti の勧告にも掲載されている。あわせて Microsoft Defender XDR と Sentinel / Log Analytics 向けの挙動ベースのハンティングクエリが提供されている。本走査ではIOC値の個別取り込みは行っていない。",
+          "verified_by_analyst": "原文をWebFetchで取得して確認した（アクセス日 2026-12-28）。公開日2026-12-22、「Microsoft tracks this activity as Storm-3429, a designation for the threat actor responsible for this emerging cluster of activity.」という指定子の定義、国家帰属・動機・alias/overlapの記載が一切ないこと、2026-12-17 / 12-18 08:13 UTC / 12-18〜21 / 12-19 22:16 からの約7時間半という日時、標的の国・業種が明示されていないこと、IOCがIP24件のみであること、User-Agentがアクター固有でないとする注記をいずれも原文で確認した。"
+        }
+      ],
+      "related_profiles": [],
+      "unresolved_questions": [
+        "Ivanti側の勧告（2026-12-21 03:20 UTC公開）を本走査では未取得である。Microsoftが参照する「first activity date」2026-12-17の根拠はIvanti勧告側にあるため、原典を確認するまでこの日付はMicrosoft経由の二次的記述として扱う。",
+        "侵害の起点となったIvanti ITSM連携の資格情報がどのように取得されたかが原文に示されていない。初期侵入経路は unknown。",
+        "原文はaliasもoverlapも述べていない。ARTEX等のエージェント型攻撃フレームワークを悪用する既存クラスタ（unknown-cluster--storm-3358、unknown-cluster--cyberstrikeai-operator、profiles/storm-0940 等）と、AOF利用という共通点だけで結び付けない。",
+        "昇格閾値（独立した一次資料2本以上、または政府・CERT・法執行機関の言及）は未充足。Microsoftの単独初報のみ。"
+      ],
+      "analyst_notes": "2026-12-28の一次情報源巡回で検知。活動日が2026-12-17〜21と直近であり、tech-memo の daily-news にはまだ反映されていない。Microsoftが標的の国・業種を明示していないため、Ivanti製品の利用者層から標的国を推定しない。"
+    },
+    {
+      "cluster_id": "unknown-cluster--moon-likho",
+      "primary_name": "Moon Likho（Kasperskyの命名）",
+      "aliases": [],
+      "entity_type": "intrusion-set",
+      "status": "tracking",
+      "first_seen": "2017-H2",
+      "last_seen": "2022",
+      "time_basis": "Part 1 が扱う範囲の活動期間のみを記録する。原文は活動を「как минимум с 2017 года」（少なくとも2017年以降）とし、最初の活動は「во второй половине 2017 года」（2017年後半）に始まったと述べるため first_seen は2017年後半とする。マルウェア配布のパートナープログラムは「вплоть до конца 2022 года」（2022年末まで）運用されたとされ、Part 1 の対象は2017〜2022年であるため last_seen は2022（精度year）とする。Kasperskyの調査開始は2026年5月（製品導入時に感染端末を発見）であり、これは分析時点であって攻撃観測日ではない。2022年以降のロシア政府部門の端末への関心は Part 2 の対象であり、Part 2 未公開の時点で活動期間へ加算しない。公開日2026-12-09は reported_at 相当であり観測日へ転用しない。",
+      "tracking_detected_on": "2026-12-28",
+      "detected_via": "2026-12-28の日次チェックにおける一次情報源巡回（parse-daily/config.json の external_sources: Kaspersky Securelist ロシア語版）で検知した。securelist.com の一覧には現れず securelist.ru のみに掲載されており、config.json の注記（2026-08-10 の Head Mare / Awaken Likho と同じ系統）どおりの検知である。tech-memo の daily-news には本記事が載っていない。既存775プロファイル、本台帳、excluded_name_collisions のいずれにも Moon Likho は存在しない。",
+      "attribution": {
+        "state": "unattributed-cluster-designator",
+        "actor_type": "intrusion-set",
+        "notes": "原文は「Эту группировку мы назвали Moon Likho.」（このグループを我々は Moon Likho と名付けた）と記す、Kasperskyによる新規命名である。原文は本グループを「новую проукраинскую группировку」（新たな親ウクライナのグループ）と性格付けるが、**これは原典の志向性の記述であって国家支援の立証ではなく、本台帳では国家支援を推定しない。** また原文は2018年のボットネット主宰者の逮捕事案と年代・特徴の一部が重なるとしつつ「об уверенной атрибуции говорить нельзя」（確度の高い帰属は語れない）と明記しており、個人への帰属も確定していない。原文自身が Part 2 で分類を見直す可能性に言及しているため、クラスタ境界も暫定である。Kasperskyは本グループを他の Likho 系クラスタ（Armored Likho、Awaken Likho 等）と結び付けていない。命名の類似だけで既存の Likho 系と統合しない。"
+      },
+      "observations": [
+        {
+          "observed_on": "2026-12-28",
+          "publisher": "Kaspersky (Securelist ロシア語版)",
+          "url": "https://securelist.ru/tr/moon-likho-part-1-miners-and-moontitle/117968/",
+          "title": "Moon Likho следит за вами из торрентов. Часть 1（Moon Likho はトレントからあなたを見ている。Part 1）",
+          "published_at": "2026-12-09",
+          "source_type": "vendor-research",
+          "reliability": "vendor-direct-observation",
+          "activity_period": "2017年後半〜2022年末（Part 1 の対象範囲）。マルウェア配布のパートナープログラムは2022年末まで運用された。2022年以降のロシア政府部門の端末への関心は Part 2 の対象で本観測には含めない。Kasperskyの調査開始2026年5月は分析時点であり攻撃観測日ではない。",
+          "targets": "Part 1 は標的国を挙げていない。初期のキャンペーンはロシア語圏のプラットフォーム、特にトレントおよび海賊版コンテンツ配布サイトを中心とし、被害者は割れたゲーム・ソフトウェアをダウンロードした利用者であるとされる。序文では2022年以降にロシア政府部門の端末へ関心を示したと述べられるが、その活動は Part 2 の対象である。被害組織名の記載はない。",
+          "malware": [
+            "MoonTitle（Node.js製のスクリプトバックドア。C2サーバからモジュールを取得・更新する）",
+            "CortelMoney（XMRigベースの暗号資産マイニングモジュール）",
+            "MoonHauler（C#製の配備用実行ファイル。BATスクリプト版も存在する）",
+            "HappyLink / HappyLink2（Node.js製のローダおよび永続化エージェント）"
+          ],
+          "tools": [
+            "7-Zip、Node.js、NSSM（いずれも感染チェーンで悪用される正規ユーティリティ。正規ソフトウェアの利用をvendor自身による攻撃と解釈しない）"
+          ],
+          "summary": "Kasperskyが、2017年後半から活動を追えるとする未特定のグループを Moon Likho として新規に命名した。ロシア語圏のトレント・海賊版配布サイトで割れたゲームやソフトウェアを求める利用者を標的とし、マルウェア配布のパートナープログラムを2022年末まで運用した。Node.js製バックドアMoonTitleを中核に、XMRigベースのマイナーCortelMoney、配備用のMoonHauler、ローダ兼永続化エージェントのHappyLink / HappyLink2を用いる。Kasperskyの調査は2026年5月、製品導入時に感染端末を発見したことを契機に開始された。",
+          "iocs_published": "あり。IPアドレスとドメイン（ツール別に対応付け）、CortelMoney / MoonHauler / HappyLink / HappyLink2 / MoonTitle 各ローダおよび悪性ISOイメージのファイルハッシュ、MoonHauler のルアーファイル名、Kaspersky EDR / NDR 向け検知ルール名。追加のIOCとYARAルールは Kaspersky の脅威インテリジェンスレポート購読者向けとされる。本走査ではIOC値の個別取り込みは行っていない。",
+          "verified_by_analyst": "原文をWebFetchで取得して確認した（アクセス日 2026-12-28）。curl では securelist.com / securelist.ru とも egress proxy で接続がリセットされ（ws_closed_mid_exchange）取得できなかったため、WebFetch 経由で原文を読んでいる。公開日「09 Дек 2026」、命名文「Эту группировку мы назвали Moon Likho.」、「новую проукраинскую группировку」という性格付け、活動の起点「во второй половине 2017 года」、パートナープログラムの終期「вплоть до конца 2022 года」、2018年の逮捕事案について「об уверенной атрибуции говорить нельзя」と帰属を確定していないこと、標的がロシア語圏のトレント・海賊版サイト利用者であること、マルウェア名、IOCの公開をいずれも確認した。Part 2 未公開のため2022年以降の政府部門関連の記述は採用していない。"
+        }
+      ],
+      "related_profiles": [],
+      "related_clusters": [
+        {
+          "cluster_id": "unknown-cluster--armored-likho",
+          "relation": "name-similarity-only-not-linked",
+          "note": "Kaspersky は Moon Likho を Armored Likho / Awaken Likho 等の既存 Likho 系クラスタと結び付けていない。原文ページのサイドバーに並ぶ Likho 系の記事は関連記事リンクであって帰属の記述ではない。命名規則上の語尾一致だけで統合しないための記録であり、省略しない。profiles/awaken-likho についても同様に結び付けない。"
+        }
+      ],
+      "unresolved_questions": [
+        "Part 2 が未公開である。原文自身が Part 2 でグループの分類を見直す可能性に言及しており、クラスタ境界・entity_type は暫定である。2022年以降のロシア政府部門の端末を狙う活動は Part 2 の対象であり、公開後に活動期間と標的を再評価する。",
+        "2018年のボットネット主宰者の逮捕事案との関係について、原文は年代・特徴の一部の重なりを認めつつ確度の高い帰属はできないとしている。自然人への帰属は行わない。",
+        "「проукраинская」（親ウクライナ）という性格付けの根拠が本走査では特定できていない。志向性の記述を国家支援・政府関与へ昇格しない。",
+        "昇格閾値（独立した一次資料2本以上、または政府・CERT・法執行機関の言及）は未充足。Kaspersky の単独初報（しかもPart 1のみ）である。"
+      ],
+      "analyst_notes": "2026-12-28の一次情報源巡回で検知。securelist.ru のみに掲載された公開であり、config.json が securelist.com と .ru の両方を巡回対象としている理由（.com へ出ないロシア語圏アクターの記事）に合致する実例である。語尾が Likho 系であることから既存クラスタの別称を先に疑ったが、原文は既存 Likho 系との関連を一切述べておらず、Kaspersky 自身が新規命名であると明記しているため新規クラスタとして登録する。"
     }
   ],
   "excluded_name_collisions": [
