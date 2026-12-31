@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-19T01:30:00Z",
+  "generated_at": "2026-12-31T01:30:00Z",
   "purpose": "既存プロファイルへ帰属できないが、将来いずれかのアクターへつながる可能性があるクラスタの継続観察台帳。profiles/ 配下ではないためUIには出ない。証拠が揃った時点でプロファイルへ昇格させるか、既存プロファイルへ統合する。",
   "promotion_policy": {
     "ui_visibility": "ui/build_data.py と ui/build_portal_index.py は profiles/<slug>/actor-profile.json のみを読む。この台帳はUIに反映されない。",
@@ -4997,6 +4997,27 @@
             ]
           },
           "verified_by_analyst": "原文を確認済み（帰属記述、公開日、SPECTRE / Specter の技術詳細、「vn[.]xyz」がサフィックスであって単独の IOC 値ではないことを直接確認）。「vn[.]xyz」は具体的なドメイン値ではないため IOC として収録しない。"
+        },
+        {
+          "observed_on": "2026-12-31",
+          "publisher": "Cisco Talos",
+          "url": "https://blog.talosintelligence.com/countering-ai-with-ai-reconstructing-uat-10147s-observed-operational-attack-chain/",
+          "title": "Countering AI with AI: Reconstructing UAT-10147's observed operational attack chain",
+          "published_at": "2026-12-03",
+          "source_type": "primary-report",
+          "reliability": "vendor-direct-observation",
+          "activity_period": "原文はキャンペーン全体の期間を示していない。日付が特定されているのは、因数分解のサブプロセスが終了した2026-05-09のログ項目と、約10日間に及んだCADO-NFSの実行である。本観測によって本クラスタの last_seen は更新しない（2026-05-09は既存の last_seen 2026-08-21 より前であり、公開日2026-12-03は観測日へ転用しない）。",
+          "targets": "原文はマススキャンの対象を65万件超のインターネット公開システム（network targets 656,857件、high-interest targets 20,427件）とする。地理的にはAPJC地域、とくに中国・ベトナム・マレーシア・台湾・日本・パキスタン・インド・オーストラリアおよび東南アジア全域に集中。個別に言及された対象はベトナム政府のサーバー、ベトナムのWordPressサイト、日本のEC系WordPressサイト。",
+          "malware": [],
+          "tools": [
+            "独自スクリプト: cyberpanel_exploit.py、php_cgi_scan.py、arcgis_attack.py、arcgis_zipslip_deep.py、arcgis_phase3.py、arcgis_phase4.py、exploit_lscache.py、exploit_noauth.py、factor_rsa.py",
+            "公開ツール: Masscan、Nmap、Shodan、RapidDNS、GMP-ECM、Msieve、YAFU、CADO-NFS",
+            "ASPX / JSP webshell、SMB資格情報キャプチャ サーバー"
+          ],
+          "iocs_published": true,
+          "ioc_location": "IOCは Cisco Talos の GitHub リポジトリ 2026/12 配下。原文には Snort2 / Snort3 の SID も掲載されている。",
+          "summary": "Talosが、2026年8月に報告した UAT-10147 について、押収した攻撃者環境の再構成結果を公開した。APJC地域に集中した65万件超のマススキャン、ArcGIS・CyberPanel・LiteSpeed Cache 等を狙う独自エクスプロイト スクリプト群、CADO-NFS等によるRSA鍵の因数分解試行が示されている。本記事は既知アクターへの帰属を行っておらず、8月報告の UAT-10147 指定子を踏襲する。",
+          "verified_by_analyst": "原文を直接取得して確認した（アクセス日2026-12-31）。公開日2026-12-03、8月報告への参照（「In August 2026, Cisco Talos reported on UAT-10147's use of AI-assisted tools against web servers.」）、マススキャンの地理的集中に関する記述、スキャン対象件数（656,857 / 20,427）、ツール・スクリプト名、2026-05-09のログ項目、IOCがGitHubの2026/12配下にあること、既知アクター名への帰属が行われていないことを直接確認した。本文には中国語話者という記述はなく、URLスラッグにのみ現れる点も確認した。"
         }
       ],
       "related_profiles": [],
@@ -5004,7 +5025,8 @@
         "Talos は BadIIS 検体の PDB パス「C:\\Users\\Administrator\\Desktop\\2025-11-21 (x神订制全站劫持按浏览器语言跳转)\\dll\\Release\\demo.pdb」等から、SEO 詐欺関連のコンポーネントを「x神」(xshen) に medium confidence で関連付けている。xshen はTalos の過去記事で言及された BadIIS の MaaS 提供者と見られるが、原文は UAT-10147 と xshen を同一視しておらず、既存プロファイルにも xshen の名称は存在しない。xshen 自体を独立クラスタとして起こすかは、一次資料を追加で確認した時点で判断する。",
         "deploy_shell.py に含まれるローカルパス「C:\\Users\\dajiba\\Desktop\\phantom-v2\\data\\arsenal\\webshells\\sss.ashx」から運用者の利用者名「dajiba」が判明している。運用者識別子であり帰属には用いない。",
         "QuasarRAT の Campaign ID にベトナム人への蔑称（越南老逼）が設定され、SeoEngineHandler もベトナム向けに構成されているが、Talos はこれを標的傾向の示唆として述べるにとどまる。標的国としてのベトナムは被害サーバーの所在で裏付けられているが、他 4 か国と同列に扱う。",
-        "現時点で一次資料は Cisco Talos の同日公開 2 本のみであり、発行元が同一のためpromotion_policy の「独立した一次資料 2 本以上」を満たさない。政府・CERT・法執行機関の言及、または他ベンダーの独立報告が得られた時点でprofiles/uat-10147 への昇格を検討する。"
+        "現時点で一次資料は Cisco Talos の同日公開 2 本のみであり、発行元が同一のためpromotion_policy の「独立した一次資料 2 本以上」を満たさない。政府・CERT・法執行機関の言及、または他ベンダーの独立報告が得られた時点でprofiles/uat-10147 への昇格を検討する。",
+        "2026-12-03のTalos続報も同一ベンダーによるものであり、昇格閾値（独立した一次資料2本以上）は依然として未充足である。"
       ],
       "analyst_notes": "2026-08-21 の日次チェックで、tech-memo 未収録の新規公開として一次情報源チェックのみで検知した。レビューキューには対応レコードが存在しない。同日公開の 2 本は同一クラスタを扱う連続記事であり、1 クラスタに 2 観測として記録する。"
     },
@@ -13534,6 +13556,242 @@
         "昇格閾値（独立した一次資料2本以上、または政府・CERT・法執行機関の言及）は未充足である。Dragosの単独初報のみ。ただしICSマルウェアの10例目という位置付けと米国水道インフラへの影響規模から、CISA/EPA等の政府側資料が続く可能性があり、次回以降の巡回で確認する。"
       ],
       "analyst_notes": "2026-12-19の日次チェックで検知。本文抽出系統（unmatched_name_candidates）でのみ現れた名称であり、IOC CSVのactor列には現れなかった。日次チェックは同一記事から CyberAv3ngers を [candidate] として拾っているが、原文はその関連を明示的に否定しているため、本エントリは「新規クラスタの記録」と「既存プロファイルへの誤帰属の反証」の両方を目的とする。Dragosは鉱物名による脅威グループ命名規則（BAUXITE等）を用いており、STRUVITE もその系統の指定子である。製品名・マルウェア名ではなくグループ指定子であることを原文で確認済みであるため、excluded_name_collisions ではなく clusters へ登録した。"
+    },
+    {
+      "cluster_id": "unknown-cluster--quickfetch",
+      "primary_name": "QuickFetch（Sansec の命名。Webスキマーを設置する運用グループ。名称は同グループが2026年11月以降使うローダーに由来）",
+      "aliases": [],
+      "entity_type": "group",
+      "status": "tracking",
+      "first_seen": "2026-06-05",
+      "last_seen": "2026-12-23",
+      "time_basis": "Sansec原文は「a group that has placed card skimmers on webshops since at least June 2026」とし、最初の検知を2026-06-05とする。first_seen は当該日（精度day）。last_seen は原文が被害サイトごとに付した日付のうち最新のもの（Xcaret 2026-12-23。直前に Barnes & Noble 2026-12-21、DigiCert 2026-12-22）を採る。原文ページは公開後も追記される運用で、ページ metadata の published は2026-12-22、本走査のアクセスは2026-12-31であるため、上限日は閲覧時点のものである。公開日2026-12-22およびtech-memo日次ファイル日付2026-12-24は観測日・活動期間へ転用しない。",
+      "tracking_detected_on": "2026-12-31",
+      "detected_via": "2026-12-31の日次チェックで、`QuickFetch`（137観測）および `QuickFetch (medium confidence)`（15観測）がIOC CSVのactor列で未一致となり、同時に本文抽出の未登録アクター名候補（記事1件）にも現れた。既存787プロファイル、本台帳、excluded_name_collisions のいずれにも QuickFetch は存在しない。",
+      "attribution": {
+        "state": "unattributed",
+        "actor_type": "financially-motivated-web-skimming",
+        "notes": "Sansec原文は QuickFetch を Web スキマー設置グループとして記述するのみで、国家帰属も既知グループへの帰属も行っていない。CcrtcClient ツールキットについては「The shared paths, message format and name make QuickFetch the most likely operator.」と likely 評価にとどめており、確定帰属ではない。原文は、グループが自ら攻撃を実行する場合とスキマーサービスを他者へ販売する場合の両方があり得るとする。被害サイトの所在国（イタリア・フランス等）や被害企業の国籍から帰属・動機を推定しない。"
+      },
+      "observations": [
+        {
+          "observed_on": "2026-12-31",
+          "publisher": "Sansec",
+          "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+          "title": "QuickFetch supply chain attacks",
+          "published_at": "2026-12-22",
+          "published_at_note": "ページ metadata の published は2026-12-22。ただし被害一覧に2026-12-23付の項目が含まれており、公開後に追記される運用と判断される。本観測は2026-12-31時点で閲覧した版に基づく。",
+          "source_type": "vendor-research",
+          "reliability": "vendor-direct-observation",
+          "activity_period": "2026-06以降: 小規模ECサイト約72件（イタリア・フランスに多く、PrestaShop / OpenCart が中心）へスキマーを設置。初検知は2026-06-05。2026-10: サプライチェーン経由で Fandango（同社通知では顧客データ露出は10-08〜10-11）、UWorld、Perfumer's Apprentice、複数のピザチェーン。2026-11: ArrowPOS、FWRD、Casa del Audio、Penn Station。2026-12: Gap、Lowe's、Spectrum、KÜHL、PacSun、Barnes & Noble（12-21）、DigiCert（12-22）、Supré、Homary、Xcaret（12-23）ほか。原文は一部の対象について準備コードまたはテストコードのみでカード情報窃取は未確認と明記する（The Children's Place ほか）。",
+          "targets": "ECサイトおよびその供給元（決済・予約・アクセシビリティ等のサードパーティスクリプト提供事業者）。原文が挙げる被害・準備対象には小規模EC約72件のほか、Fandango、UWorld、Perfumer's Apprentice、ArrowPOS、FWRD、Casa del Audio、Penn Station、Gap、Lowe's、Spectrum、KÜHL、PacSun、Barnes & Noble、DigiCert、Supré、Homary、Xcaret、Boletia、The Children's Place、SeatEngine 利用会場、UserWay 利用サイトが含まれる。被害の確定範囲は原文の記述に従い、準備段階のみの対象と区別する。",
+          "malware": [
+            "QuickFetch ローダー（2026年11月以降に使用。グループ名の由来）",
+            "カード窃取スキマー（複数亜種）",
+            "CcrtcClient ツールキット（原文は共有パス・メッセージ形式・名称から QuickFetch を most likely operator と評価するにとどめる）"
+          ],
+          "tools": [],
+          "iocs_published": true,
+          "ioc_location": "原文の Indicators of compromise 節に、RSA公開鍵のハッシュ、QuickFetch の制御サーバー、ローダードメイン、S3バケット、CcrtcClient ツールキットのドメイン、SeatEngine スキマーのドメイン、サーバー上のパスが掲載されている。",
+          "summary": "Sansec が、2026年6月以降にECサイトへカードスキマーを設置してきたグループを QuickFetch として報告した。名称は2026年11月以降に使用しているローダーに由来する。小規模EC約72件への直接設置に加え、2026年10月以降はサードパーティスクリプト提供元を侵害するサプライチェーン型へ移行し、Fandango、Barnes & Noble、DigiCert など著名サイトが影響を受けた。CcrtcClient ツールキットとの関連は likely 評価にとどまり、ChatSDK スキマーおよび SeatEngine スキマーのコードは QuickFetch と結び付かないと明記されている。",
+          "verified_by_analyst": "原文を直接取得して確認した（アクセス日2026-12-31）。グループ定義文（「a group that has placed card skimmers on webshops since at least June 2026」）、初検知2026-06-05、被害サイトごとの日付、CcrtcClient への likely 評価、ChatSDK / SeatEngine スキマーを QuickFetch と結び付けないという明示的な切り分け、IOC節の存在を直接確認した。検索結果のスニペットのみを根拠にしていない。"
+        }
+      ],
+      "related_profiles": [
+        {
+          "slug": "magecart",
+          "relation": "no-link-in-source-do-not-merge",
+          "note": "Web スキミングという手口の共通性のみを理由に magecart プロファイルへ寄せ付けない。Sansec原文は Magecart の語も既存グループ名も用いておらず、QuickFetch 以外のグループを名指ししていない。将来の誤統合を防ぐための記録である。"
+        }
+      ],
+      "unresolved_questions": [
+        "CcrtcClient ツールキットの運用者が QuickFetch であるかは原文でも likely 評価にとどまる。別運用者の可能性を排除していない。",
+        "原文が「自ら攻撃を実行するか、スキマーサービスを他者へ販売するか」の両可能性を残しているため、観測されたサイトごとの実行主体が QuickFetch 自身であるとは確定できない。",
+        "被害一覧のうち、カード情報窃取が確認された対象と準備・テストコードのみの対象の切り分けは原文の記述に依存しており、本走査では独立検証していない。",
+        "昇格閾値（独立した一次資料2本以上、または政府・CERT・法執行機関の言及）は未充足である。Sansec の単独報告のみ。",
+        "tech-memo の2026-12-24 IOC CSV（137観測 + medium confidence 15観測）と原文IOC節の対応関係は本走査で突合していない。"
+      ],
+      "analyst_notes": "2026-12-31の日次チェックで検知。IOC CSVのactor列と本文抽出の両系統に現れた。Sansec が実行主体を指すグループ名として明示的に定義しているため、キャンペーン名・マルウェア名ではなくクラスタとして登録した。ローダー名と同名である点には注意が必要で、IOC CSV の malware 列と actor 列が同じ語になり得る。"
+    },
+    {
+      "cluster_id": "unknown-cluster--storm-3429",
+      "primary_name": "Storm-3429（Microsoft の指定子。Ivanti ITSM連携アプリの資格情報を悪用する新興クラスタ）",
+      "aliases": [],
+      "entity_type": "actor-cluster",
+      "status": "tracking",
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-21",
+      "time_basis": "Microsoft原文は、Ivanti勧告が示す最初の活動日として2026-12-17を挙げ、同日以降のログ確認を推奨する。first_seen はこれを下限とする（精度day、根拠はIvanti勧告のMicrosoftによる引用）。Microsoft自身が観測した最初のサービスプリンシパル サインイン成功は2026-12-18 08:13 UTC、シークレット／証明書の追加は12-18〜12-21、広範なサインインの波は12-19 22:16から約7時間半。last_seen は原文が示す最後の活動日2026-12-21（精度day）。公開日2026-12-22およびIvanti勧告の公開日2026-12-21は観測日・活動期間へ転用しない。",
+      "tracking_detected_on": "2026-12-31",
+      "detected_via": "2026-12-31の日次チェックの「確認する一次情報源」巡回（Microsoft Security Blog 公開一覧）で検知。tech-memo daily-news には未収録で、IOC CSV・本文抽出のどちらの系統にも現れていない。既存787プロファイル、本台帳、excluded_name_collisions のいずれにも Storm-3429 は存在しない。",
+      "attribution": {
+        "state": "unattributed-cluster-designator",
+        "actor_type": "unknown",
+        "notes": "Microsoft原文は Storm-3429 を「a designation for the threat actor responsible for this emerging cluster of activity」と定義するのみで、既知アクターへの関連付けも否定も行っていない。原文はサインイン元IPの地理情報が香港に解決されると述べるが、IP所在地から国・国家支援・動機を推定しない（AGENTS.md ガードレール）。エージェント型攻撃フレームワーク（AOF）の使用は「Microsoft assesses that the actor used an agentic offensive framework (AOF) to automate it」としてMicrosoftの評価と明記されており、確定事実ではない。原文は user-agent がスクリプト型ツール一般で広く使われるため単独では本クラスタの識別子にならないと注意喚起している。"
+      },
+      "observations": [
+        {
+          "observed_on": "2026-12-31",
+          "publisher": "Microsoft Security Blog",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/",
+          "title": "Storm-3429 uses AOFs and targets Ivanti integration credentials for Microsoft Graph reconnaissance and mailbox access",
+          "published_at": "2026-12-22",
+          "source_type": "vendor-research",
+          "reliability": "vendor-direct-observation",
+          "activity_period": "2026-12-17: Ivanti勧告が示す最初の活動日（Microsoftがログ確認の起点として引用）。2026-12-18 08:13 UTC: Microsoft Defender Experts が確認した最初のサービスプリンシパル サインイン成功、同日より調査開始。2026-12-18〜12-21: 他アプリケーションへのシークレット・証明書の追加。2026-12-19 22:16 UTC から約7時間半: 広範なサインインの波。2026-12-21 03:20: Ivanti勧告の公開（活動観測日ではない）。",
+          "targets": "各組織が自テナントのMicrosoft Entra IDへ登録した Ivanti ITSM連携用のシングルテナント アプリケーション。攻撃者は組織が Ivanti ITSM 内へ保存していたクライアントシークレットを悪用した。原文は被害業種・被害国をいずれも明示していない。",
+          "malware": [],
+          "tools": [
+            "スクリプト型HTTPクライアント（user-agent: python-requests/2.31.0、Python-urllib/3.12、curl/7.88.1。原文は単独では識別子にならないと明記）",
+            "エージェント型攻撃フレームワーク（AOF）: 自動化に使われたとするMicrosoftの評価"
+          ],
+          "techniques": [
+            "T1199 Trusted Relationship",
+            "T1078.004 Valid Accounts: Cloud Accounts",
+            "T1098.001 Additional Cloud Credentials",
+            "T1552.008 Unsecured Credentials: Chat Messages",
+            "T1555.006 Credentials from Password Stores: Cloud Secrets Management Stores",
+            "T1087.004 Account Discovery: Cloud Account",
+            "T1069.003 Permission Groups Discovery: Cloud Groups",
+            "T1580 Cloud Infrastructure Discovery",
+            "T1114.002 Email Collection: Remote Email Collection",
+            "T1119 Automated Collection"
+          ],
+          "iocs_published": true,
+          "ioc_location": "原文のIOC表に24件のIPアドレスが掲載されている（ハッシュ・ドメインの掲載はない）。Defender用クエリが対象とするのは24件のうち23件で、129.226.67[.]248 はIOC表にのみ現れる。",
+          "summary": "Microsoftは、Ivanti ITSM連携アプリのクライアントシークレットを起点にMicrosoft Entra IDのサービスプリンシパルとしてサインインし、Microsoft Graphでの偵察、他アプリへの資格情報追加、資格情報関連語によるメールボックス検索、Azure Resource Manager経由のストレージキー・クラスタ資格情報取得を行う活動を Storm-3429 として追跡すると公表した。活動は2026-12-17〜12-21に集中し、自動化にはエージェント型攻撃フレームワーク（AOF）が使われたとMicrosoftは評価する。既知アクターとの関連付けは行われていない。",
+          "verified_by_analyst": "原文を直接取得して確認した（アクセス日2026-12-31）。公開日2026-12-22、指定子の定義文（「a designation for the threat actor responsible for this emerging cluster of activity」）、追跡表明（「Microsoft tracks this activity as Storm-3429」）、各活動日時（12-18 08:13 の初回サインイン成功、12-18〜21のシークレット追加、12-19 22:16 からの約7時間半のサインインの波）、Ivanti勧告の日付と12-17という最初の活動日、IOC表の24 IPと23件のクエリ対象という差分、user-agentに関する注意喚起、AOF使用が評価である旨、被害業種・国が未記載であることを直接確認した。"
+        }
+      ],
+      "related_profiles": [],
+      "related_clusters": [],
+      "unresolved_questions": [
+        "被害業種・被害国が原文に明示されていない。被害範囲を確定しない。",
+        "AOFの具体名（ARTEX、CyberStrikeAI等）は原文に記載がない。本リポジトリで追跡中のAOF関連クラスタ（unknown-cluster--cyberstrikeai-operator 等）との関係は未確認であり、AOFを使うという共通点だけで統合しない。",
+        "Ivanti勧告（2026-12-21公開）の原文は本走査で未取得である。勧告が示す最初の活動日2026-12-17はMicrosoftによる引用に依拠している。",
+        "昇格閾値（独立した一次資料2本以上、または政府・CERT・法執行機関の言及）は未充足である。Microsoftの単独報告のみ。",
+        "tech-memo daily-news に本件は未収録である。次回以降の日次取込で記事化された場合、本観測との重複登録に注意する。"
+      ],
+      "analyst_notes": "2026-12-31の一次情報源巡回で検知した、daily-news未収録の新規公開。サインイン元IPの香港への地理解決は原文の記述どおり事実として残すが、帰属根拠としない。Microsoftの Storm-#### は未帰属の新興クラスタに割り当てられる一時指定子であり、将来 Typhoon / Sleet / Blizzard 等の確定名へ移行する可能性があるため、移行が公表された時点で本エントリの扱いを見直す。"
+    },
+    {
+      "cluster_id": "unknown-cluster--plume-castle",
+      "primary_name": "PLUME CASTLE（GTIG の命名。旧追跡名 UNC6851）",
+      "aliases": [
+        {
+          "name": "UNC6851",
+          "scope": "source-reported",
+          "note": "GTIG原文が「formerly tracked as UNC6851」と自らの旧追跡名として明示。命名元ベンダー自身による改称のため source-reported として保持し、他ベンダー名との exact identity へは昇格しない。"
+        }
+      ],
+      "entity_type": "intrusion-set",
+      "status": "tracking",
+      "first_seen": "2025-07",
+      "last_seen": "2026-07",
+      "time_basis": "GTIG原文は侵入活動の期間を「Between July 2025 and July 2026」とする。first_seen / last_seen はいずれも月精度。公開日2026-12-10は観測日・活動期間へ転用しない。個別侵入ごとの日単位の期間は原文の本文で特定していない。",
+      "tracking_detected_on": "2026-12-31",
+      "detected_via": "2026-12-31の日次チェックの「確認する一次情報源」巡回（Google Threat Intelligence 公開一覧）で検知。tech-memo daily-news には未収録で、IOC CSV・本文抽出のどちらの系統にも現れていない。既存787プロファイル、本台帳、excluded_name_collisions のいずれにも PLUME CASTLE / UNC6851 / Storm-2562 は存在しない。",
+      "attribution": {
+        "state": "source-stated-suspicion",
+        "actor_type": "cyber-espionage-cluster",
+        "notes": "GTIG原文は「GTIG assesses with high confidence that the activity described in this report was conducted by PLUME CASTLE, a suspected People's Republic of China (PRC)-nexus cyber espionage cluster」と記す。high confidence はクラスタへの活動の紐付けに対する評価であり、PRC-nexus は suspected（推定）と明示されている点を分離して保持する。動機については原文が「The stealthy tradecraft, long-term access, and theft of data including intellectual property from select targets suggest that the threat group's primary motivation is intelligence gathering, rather than financially motivated cyber crime.」と述べており、これは原文の評価として記録する。標的国や被害企業の所在地から国家支援を推定しない。クラスタ同定の根拠は「GTIG links these intrusions based on shared deployment of the custom COLDSTART malware framework across Internet Information Services (IIS) and Windows Remote Management (WinRM) hosts」であり、共有ツールではなく独自フレームワークの共通展開に依拠する。"
+      },
+      "observations": [
+        {
+          "observed_on": "2026-12-31",
+          "publisher": "Google Threat Intelligence Group (GTIG)",
+          "url": "https://cloud.google.com/blog/topics/threat-intelligence/from-edge-appliances-to-fileless-windows-residency-plume-castle-deploys-flashhill-bootkit-and-coldstart-memory-only-framework",
+          "title": "From Edge Appliances to Fileless Windows Residency: PLUME CASTLE Deploys FLASHHILL Bootkit and COLDSTART Memory-Only Framework",
+          "published_at": "2026-12-10",
+          "source_type": "vendor-research",
+          "reliability": "vendor-direct-observation",
+          "activity_period": "2025-07〜2026-07（原文「Between July 2025 and July 2026」）。原文は長期の滞留期間（extended dwell times）を特徴として挙げる。",
+          "targets": "原文「Identified intrusions targeted telecommunications, aerospace, and other organizations in North America and Europe.」。選定した標的からは知的財産を含むデータの窃取があったとされる。個別の被害組織名は原文に記載がない。",
+          "malware": [
+            "FLASHHILL（NetScalerアプライアンスを標的とするC言語製ブートキット。FreeBSDカーネルのブートシーケンスを横取りしてメモリ上の設定をパッチし、root shellとPHP webshellを設置、SMOKEHILLをロードする）",
+            "COLDSTART（多段・メモリ常駐のC# .NET製ポストエクスプロイト フレームワーク。機能するPEペイロードをディスクへ書かずに動作するよう設計され、9個のコアアセンブリと30個の機能モジュールを持つ）",
+            "SMOKEHILL",
+            "WINDHILL",
+            "PEATWIRE",
+            "FLOATWIRE",
+            "PHASEWIRE"
+          ],
+          "tools": [],
+          "iocs_published": true,
+          "ioc_location": "原文は「we have included indicators of compromise (IOCs) in a GTI Collection for registered users」とし、本文に掲載されているのは Table 3 の19件のネットワーク指標（いずれも Suspected Obfuscation Network IP）である。FLASHHILL、SMOKEHILL、WINDHILL、ASP.NET webshell、COLDSTART 各コンポーネント向けのYARAルールも掲載されている。",
+          "attribution_in_source": "GTIGは high confidence で当該活動を PLUME CASTLE によるものと評価し、同クラスタを suspected PRC-nexus の諜報クラスタと記述する。あわせて moderate confidence で「PLUME CASTLE has effective vulnerability discovery and exploit development resources, or access to a consistent external exploit supply pipeline」と評価する。",
+          "summary": "GTIGが、旧UNC6851を PLUME CASTLE として改称し、2025年7月から2026年7月にかけての侵入を報告した。NetScalerアプライアンスを狙うブートキット FLASHHILL と、メモリ常駐型の.NETポストエクスプロイト フレームワーク COLDSTART を組み合わせ、エッジ機器からWindows上のファイルレス常駐へ至る侵入チェーンを構成する。標的は北米・欧州の通信、航空宇宙ほか。クラスタ同定はIISおよびWinRMホスト上でのCOLDSTART共有展開に依拠する。Microsoftが Storm-2562 として追跡する活動と重複するとされる。",
+          "verified_by_analyst": "原文を直接取得して確認した（アクセス日2026-12-31）。公開日2026-12-10、改称の記述（「formerly tracked as UNC6851」）、Storm-2562との重複記述（「PLUME CASTLE activity overlaps with activity Microsoft tracks as Storm-2562」）、活動期間（Between July 2025 and July 2026）、標的（北米・欧州の通信・航空宇宙ほか）、FLASHHILL / COLDSTART の定義、クラスタ同定根拠、IOCがGTI Collection提供で本文掲載は19件のネットワーク指標である点、YARAルールの存在、帰属評価の確度表現（high confidence / suspected PRC-nexus / moderate confidence）を直接確認した。"
+        }
+      ],
+      "related_profiles": [],
+      "related_clusters": [],
+      "unresolved_questions": [
+        "Microsoft の Storm-2562 は本リポジトリに未登録である。GTIG原文は overlaps と述べるのみで identity を主張していないため、Storm-2562 を PLUME CASTLE の exact alias へ昇格しない。Microsoft側の一次資料を確認するまで保留する。",
+        "原文のIOC本体は GTI Collection（登録者向け）であり、本走査では本文掲載の19件のネットワーク指標とYARAルールのみを確認している。",
+        "初期侵入に使われた脆弱性・CVEの特定は本走査の確認範囲に含めていない。原文は moderate confidence で脆弱性発見・エクスプロイト開発能力または外部供給パイプラインへのアクセスを評価するにとどまる。",
+        "被害組織名が原文に記載されていない。業種と地域以外の被害範囲を確定しない。",
+        "昇格閾値（独立した一次資料2本以上、または政府・CERT・法執行機関の言及）は未充足である。GTIGの単独報告のみ。ただしMicrosoftが Storm-2562 として別途追跡しているため、同社の公開があれば2本目の候補となる。"
+      ],
+      "analyst_notes": "2026-12-31の一次情報源巡回で検知した、daily-news未収録の新規公開。GTIGの新命名体系（ARMORY CASTLE、COLD RELIC 等と同系統の二語名）への移行例であり、旧UNC指定子からの改称が明示されている。ARMORY CASTLE が旧UNC5221として既存プロファイルのaliasへ解決された前例（2026-11のレビュー判断）と異なり、UNC6851は本リポジトリに未登録のため、台帳側で追跡する。"
+    },
+    {
+      "cluster_id": "unknown-cluster--stormbamboo",
+      "primary_name": "StormBamboo（Volexity の命名。同社が中国系の諜報アクターと記述）",
+      "aliases": [],
+      "entity_type": "actor-cluster",
+      "status": "tracking",
+      "first_seen": "2026-03",
+      "last_seen": "2026-09",
+      "time_basis": "Volexity原文は、洪水を題材としたフィッシングを2026年9月初旬に観測したとし（例示メールの観測は2026-09-02）、あわせて2026年3月から9月にかけての別キャンペーン群に触れる。first_seen は2026-03、last_seen は2026-09（いずれも月精度）。ネパール・チベットの洪水発生は2026-08-26で、これは題材となった事象の日付であって攻撃観測日ではない。公開日2026-12-10およびtech-memo日次ファイル日付2026-12-14は観測日・活動期間へ転用しない。",
+      "tracking_detected_on": "2026-12-31",
+      "detected_via": "2026-12-31の日次チェックで、`StormBamboo`（138観測、うちVolexityのGitHub IOC CSV由来116件・ブログ由来22件）がIOC CSVのactor列で未一致となり、同時に本文抽出の未登録アクター名候補（記事1件）にも現れた。既存787プロファイル、本台帳、excluded_name_collisions のいずれにも StormBamboo は存在しない。",
+      "attribution": {
+        "state": "source-stated-suspicion",
+        "actor_type": "cyber-espionage-cluster",
+        "notes": "Volexity原文は本キャンペーンを「a Chinese threat actor it tracks as StormBamboo」「the Chinese espionage threat actor StormBamboo」によるものとする。中国系という記述は原文の表現として保持し、国家支援・動機はこれを根拠に推定しない。重要: 本記事は StormBamboo を Evasive Panda / Daggerfly その他のベンダー名と等置していない。Volexityが過去に別記事で等置していた可能性はあるが、本走査で確認した原文には記載がないため、daggerfly プロファイルへは統合しない。標的がチベット・ネパールの組織であることから帰属を強化しない。"
+      },
+      "observations": [
+        {
+          "observed_on": "2026-12-31",
+          "publisher": "Volexity",
+          "url": "https://www.volexity.com/blog/2026/12/10/stormbamboo-exploits-a-disaster-in-nepal-for-targeted-spear-phishing/",
+          "title": "StormBamboo Exploits a Disaster in Nepal for Targeted Spear Phishing",
+          "published_at": "2026-12-10",
+          "source_type": "vendor-research",
+          "reliability": "vendor-direct-observation",
+          "activity_period": "2026-09初旬: ネパール・チベットの洪水（2026-08-26）の約1週間後に、洪水を題材としたフィッシングを観測。例示されたメールの観測日は2026-09-02。2026-03〜2026-09: チベットの政治・擁護団体等を標的とした別キャンペーン群。",
+          "targets": "200件を超える標的。原文は「primarily Tibetan and Nepalese organizations」とし、一部の国際的な組織も含まれるとする。別キャンペーン群ではチベットの政治団体・擁護団体等が標的。",
+          "malware": [
+            "HEADACHE（独自ローダー）",
+            "SLIVER（オープンソースのバックドア）",
+            "VSHELL（コモディティ バックドア）",
+            "NIMPLANT（オープンソースのバックドア）",
+            "原文が StormBamboo の既知マルウェアとして併記するもの: DARKDROP、DROIDMAIN、FORKSET、MACMA（別名 kAgent / GIMMICK）、NIGHTDOOR（別名 NetMM）、POCOSTICK（別名 MGBot）、PROTOSTAR、SMANAGER（別名 PHANTOMNET / DOWNTOWN）、WACLOADER、WACRELAY"
+          ],
+          "tools": [],
+          "iocs_published": true,
+          "ioc_location": "原文は、本キャンペーン群に関連する指標とYARAシグネチャをVolexityのGitHubリポジトリで公開しているとする（tech-memo のIOC CSVは https://github.com/volexity/threat-intel/blob/main/2026/2026-12-10%20StormBamboo/iocs.csv を参照している）。",
+          "summary": "Volexityが、2026-08-26のネパール・チベット洪水を題材としたスピアフィッシングを2026年9月初旬に観測し、同社が StormBamboo として追跡する中国系の諜報アクターによるものと報告した。標的は200件超で、主にチベット系・ネパール系の組織。独自ローダーHEADACHEに加え、SLIVER・VSHELL・NIMPLANTといった公開・コモディティのバックドアを併用する。原文は2026年3月から9月にかけての別キャンペーン群にも触れる。",
+          "verified_by_analyst": "原文を直接取得して確認した（アクセス日2026-12-31）。公開日2026-12-10、実行主体の記述（「a Chinese threat actor it tracks as StormBamboo」「the Chinese espionage threat actor StormBamboo」）、洪水の発生日2026-08-26と観測時期（2026年9月初旬、例示メール2026-09-02）、標的200件超とその内訳、2026-03〜09の別キャンペーン群、マルウェア名の一覧、IOCとYARAがGitHubで公開されていることを直接確認した。あわせて、本記事が StormBamboo を Evasive Panda / Daggerfly と等置していないことを確認した。"
+        }
+      ],
+      "related_profiles": [
+        {
+          "slug": "daggerfly",
+          "relation": "not-asserted-by-source",
+          "note": "daggerfly プロファイルは Evasive Panda / BRONZE HIGHLAND を overlapping scope のaliasとして持つ。公開情報ではVolexityの StormBamboo をこれらと同一視する記述が過去に存在した可能性があるが、本走査で確認した原文（2026-12-10）はいかなるベンダー名とも等置していない。AGENT.md「alias一致だけでexact identityへ昇格しない」「同名だけで統合しない」に従い、統合も alias 追加も行わず、将来の誤統合を防ぐ記録として残す。Volexity自身が等置を明示した一次資料を確認できた場合に限り、daggerfly 側の alias 追加（vendor・scope・evidence_refs 付き）を提案する。"
+        }
+      ],
+      "related_clusters": [],
+      "unresolved_questions": [
+        "Volexity が StormBamboo を Evasive Panda / Daggerfly と等置しているかを、同社の別の一次資料で確認する必要がある。確認できるまで daggerfly との統合・alias昇格は行わない。",
+        "原文が併記する既知マルウェア群（MACMA、NIGHTDOOR、POCOSTICK 等）は他ベンダーが別クラスタへ帰属させている名称を含む。マルウェア名の一致だけでクラスタ境界を判断しない。",
+        "2026-03〜09の別キャンペーン群は本記事では概要のみで、個別の観測日・標的が特定されていない。",
+        "tech-memo の2026-12-14 IOC CSV（138観測）と原文GitHubのIOC一覧の対応関係は本走査で突合していない。",
+        "昇格閾値（独立した一次資料2本以上、または政府・CERT・法執行機関の言及）は未充足である。Volexityの単独報告のみ。"
+      ],
+      "analyst_notes": "2026-12-31の日次チェックで検知。IOC CSVのactor列・本文抽出の両系統に現れた。既存の daggerfly プロファイルと公開上は結び付けられることが多い名称だが、原文が等置していない以上は別クラスタとして追跡し、related_profiles に not-asserted-by-source として記録する。これは昇格候補の判断ではなく、照合の記録である。"
     }
   ],
   "excluded_name_collisions": [
