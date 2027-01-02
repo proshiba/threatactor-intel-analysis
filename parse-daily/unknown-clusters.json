@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-19T01:30:00Z",
+  "generated_at": "2027-01-02T01:09:00Z",
   "purpose": "既存プロファイルへ帰属できないが、将来いずれかのアクターへつながる可能性があるクラスタの継続観察台帳。profiles/ 配下ではないためUIには出ない。証拠が揃った時点でプロファイルへ昇格させるか、既存プロファイルへ統合する。",
   "promotion_policy": {
     "ui_visibility": "ui/build_data.py と ui/build_portal_index.py は profiles/<slug>/actor-profile.json のみを読む。この台帳はUIに反映されない。",
@@ -4997,6 +4997,26 @@
             ]
           },
           "verified_by_analyst": "原文を確認済み（帰属記述、公開日、SPECTRE / Specter の技術詳細、「vn[.]xyz」がサフィックスであって単独の IOC 値ではないことを直接確認）。「vn[.]xyz」は具体的なドメイン値ではないため IOC として収録しない。"
+        },
+        {
+          "observed_on": "2027-01-02",
+          "publisher": "Cisco Talos",
+          "url": "https://blog.talosintelligence.com/countering-ai-with-ai-reconstructing-uat-10147s-observed-operational-attack-chain/",
+          "title": "Countering AI with AI: Reconstructing UAT-10147's observed operational attack chain",
+          "published_at": "2026-12-03",
+          "source_type": "primary-report",
+          "reliability": "vendor-direct-observation",
+          "activity_period": "原文はキャンペーン全体の期間を示さない。日付が明示された事象は2026-05-09（CADO-NFS の lattice sieving サブプロセスが失敗し RSA 鍵復元の試行が終了。CADO-NFS の実行は『nearly ten days』継続したとされる）のみ。ArcGIS 侵入の時間幅は『4本のスクリプトが15分以内に作成された』という相対記述のみで絶対日付がない。公開日2026-12-03を観測日・活動期間へ転用しない。既存の first_seen / last_seen（いずれも2026-08-21）は本観測では変更しない。本観測が示す最も早い日付事象（2026-05-09）は既存 first_seen より前だが、原文がキャンペーン期間を示さないため期間の前倒しは行わず、未解決として記録する。",
+          "targets": "原文の表によれば総計656,857のネットワーク標的、うち『high-interest』が20,427。大量スキャンは中国、ベトナム、マレーシア、台湾、日本、パキスタン、インド、オーストラリアおよび東南アジアに集中。個別の標的として、ArcGIS Server を稼働するベトナム政府のサーバー（Exam / Management API / Main Entry の各ポータル）、日本のEC系 WordPress サイト、ベトナムの WordPress サイト、CyberPanel ホスト（13,028件を試験し24件でコマンド実行を確認）、PHP-CGI ホスト（中国のホスティング事業者から200,000件を試験し18件がマーカーを返した）、cPanel/WHM エンドポイント（初回リストで31,639件、初回の大量実行で11件を確認）。対象製品には ThinkPHP、Drupal、Redis、Webmin、RDP も含まれる。",
+          "malware": [],
+          "tools": [
+            "攻撃スクリプト: cyberpanel_exploit.py、php_cgi_scan.py、exploit_lscache.py、exploit_noauth.py、arcgis_attack.py、arcgis_zipslip_deep.py、arcgis_phase3.py、arcgis_phase4.py、factor_rsa.py",
+            "公開・コモディティツール: Masscan、Shodan、RapidDNS、Nmap、GMP-ECM、Msieve、YAFU、CADO-NFS",
+            "ASPX および JSP の Webシェル（ファミリ名の記載なし）"
+          ],
+          "summary": "Cisco Talos が、2026年8月の報告に続き UAT-10147 の観測された攻撃チェーンをLLM支援で再構成した報告を公開した。大量スキャンから個別侵害までの工程が示され、ベトナム政府の ArcGIS Server、日本とベトナムの WordPress サイト、CyberPanel / PHP-CGI / cPanel の各ホストが対象として挙がる。Talos は本記事で国家帰属も別名も述べておらず、活動が APJC 地域に地理的に集中していること、中国のホスティングを用いたことに触れるにとどまる。",
+          "verified_by_analyst": "原文を直接取得して確認した（アクセス日2027-01-02）。公開日2026-12-03 06:00、2026年8月の Talos 報告に続く追跡であること、本記事が UAT-10147 を既知グループへ帰属させず別名も示さないこと、『Chinese-speaking』という表現が本文ではなく関連記事のURLにのみ現れること、活動が『geographically concentrated in the APJC region』とされ『Chinese hosting』インフラに触れつつも原文がそこから帰属を導いていないこと、2026-05-09 の CADO-NFS 失敗と約10日間の実行、標的数（656,857 / high-interest 20,427）と各製品での試験・確認件数、スクリプト名とツール名を直接確認した。IOCは Talos の GitHub リポジトリの 2026/12 配下にあるとされ、Snort 2 / Snort 3 の SID も提示されている。本走査では GitHub 側のIOCファイルを取得していない。",
+          "detected_via": "2027-01-02の日次チェックにおける一次情報源の公開一覧巡回（Cisco Talos）で検知した。tech-memo の daily-news には本記事が収載されておらず（URLスラッグ countering-ai-with-ai-reconstructing でキャッシュ全体を検索して0件）、巡回でのみ拾えた公開である。"
         }
       ],
       "related_profiles": [],
@@ -5004,7 +5024,8 @@
         "Talos は BadIIS 検体の PDB パス「C:\\Users\\Administrator\\Desktop\\2025-11-21 (x神订制全站劫持按浏览器语言跳转)\\dll\\Release\\demo.pdb」等から、SEO 詐欺関連のコンポーネントを「x神」(xshen) に medium confidence で関連付けている。xshen はTalos の過去記事で言及された BadIIS の MaaS 提供者と見られるが、原文は UAT-10147 と xshen を同一視しておらず、既存プロファイルにも xshen の名称は存在しない。xshen 自体を独立クラスタとして起こすかは、一次資料を追加で確認した時点で判断する。",
         "deploy_shell.py に含まれるローカルパス「C:\\Users\\dajiba\\Desktop\\phantom-v2\\data\\arsenal\\webshells\\sss.ashx」から運用者の利用者名「dajiba」が判明している。運用者識別子であり帰属には用いない。",
         "QuasarRAT の Campaign ID にベトナム人への蔑称（越南老逼）が設定され、SeoEngineHandler もベトナム向けに構成されているが、Talos はこれを標的傾向の示唆として述べるにとどまる。標的国としてのベトナムは被害サーバーの所在で裏付けられているが、他 4 か国と同列に扱う。",
-        "現時点で一次資料は Cisco Talos の同日公開 2 本のみであり、発行元が同一のためpromotion_policy の「独立した一次資料 2 本以上」を満たさない。政府・CERT・法執行機関の言及、または他ベンダーの独立報告が得られた時点でprofiles/uat-10147 への昇格を検討する。"
+        "現時点で一次資料は Cisco Talos の同日公開 2 本のみであり、発行元が同一のためpromotion_policy の「独立した一次資料 2 本以上」を満たさない。政府・CERT・法執行機関の言及、または他ベンダーの独立報告が得られた時点でprofiles/uat-10147 への昇格を検討する。",
+        "2026-12-03 公開の Talos 追跡記事（本台帳2027-01-02追加の観測）が示す最も早い日付事象は2026-05-09であり、既存の first_seen 2026-08-21 より前である。ただし既存の first_seen / last_seen は tech-memo 日次ファイル日付（2026-08-21）に由来するとみられ、攻撃観測日ではない可能性がある。原典（2026-08-20公開の Talos 記事2本）へ遡って活動期間を確定し、公開日・日次ファイル日付の転用があれば訂正する必要がある。本走査では訂正せず記録に留める。"
       ],
       "analyst_notes": "2026-08-21 の日次チェックで、tech-memo 未収録の新規公開として一次情報源チェックのみで検知した。レビューキューには対応レコードが存在しない。同日公開の 2 本は同一クラスタを扱う連続記事であり、1 クラスタに 2 観測として記録する。"
     },
@@ -13534,6 +13555,382 @@
         "昇格閾値（独立した一次資料2本以上、または政府・CERT・法執行機関の言及）は未充足である。Dragosの単独初報のみ。ただしICSマルウェアの10例目という位置付けと米国水道インフラへの影響規模から、CISA/EPA等の政府側資料が続く可能性があり、次回以降の巡回で確認する。"
       ],
       "analyst_notes": "2026-12-19の日次チェックで検知。本文抽出系統（unmatched_name_candidates）でのみ現れた名称であり、IOC CSVのactor列には現れなかった。日次チェックは同一記事から CyberAv3ngers を [candidate] として拾っているが、原文はその関連を明示的に否定しているため、本エントリは「新規クラスタの記録」と「既存プロファイルへの誤帰属の反証」の両方を目的とする。Dragosは鉱物名による脅威グループ命名規則（BAUXITE等）を用いており、STRUVITE もその系統の指定子である。製品名・マルウェア名ではなくグループ指定子であることを原文で確認済みであるため、excluded_name_collisions ではなく clusters へ登録した。"
+    },
+    {
+      "cluster_id": "unknown-cluster--plume-castle",
+      "primary_name": "PLUME CASTLE（Google Threat Intelligence Group の命名。旧追跡名 UNC6851）",
+      "aliases": [
+        {
+          "name": "UNC6851",
+          "vendor": "Google Threat Intelligence Group",
+          "scope": "exact",
+          "note": "GTIG原文が『formerly tracked as UNC6851』と自社の旧指定子からの改称であることを明示する。"
+        },
+        {
+          "name": "Storm-2562",
+          "vendor": "Microsoft",
+          "scope": "overlapping",
+          "note": "GTIG原文は『PLUME CASTLE activity overlaps with activity Microsoft tracks as Storm-2562.』とoverlapのみを述べ、同一性は主張していない。"
+        }
+      ],
+      "entity_type": "intrusion-set",
+      "status": "tracking",
+      "first_seen": "2025-07",
+      "last_seen": "2026-07",
+      "time_basis": "GTIG原文は調査対象期間を『Between July 2025 and July 2026』と明示する。first_seen / last_seen はその下限月・上限月（精度month）とする。個別の日付事象として、SharePointゼロデイ CVE-2026-56164 の悪用が2026年5月（Microsoftの2026年7月更新より前）、COLDSTART の SharePoint メモリ常駐が2026年初頭と記載される。FLASHHILL の build date は2025年5月と2025年7月とされるが、これはコンパイル時メタデータであり攻撃観測日ではないため期間へ転用しない。公開日2026-12-10は観測日・活動期間へ転用しない。",
+      "tracking_detected_on": "2027-01-02",
+      "detected_via": "2027-01-02の日次チェックにおける一次情報源の公開一覧巡回（Google Threat Intelligence）で検知した。tech-memo の daily-news には本記事が収載されておらず（URLスラッグ from-edge-appliances-to-fileless-windows-residency-plume-castle-... でキャッシュ全体を検索して0件）、IOC CSV の actor 列にも本文抽出の未登録アクター名候補にも現れないため、巡回でのみ拾えた公開である。既存775プロファイル、本台帳、excluded_name_collisions のいずれにも PLUME CASTLE / UNC6851 / Storm-2562 は存在しない。",
+      "attribution": {
+        "state": "china-nexus-per-vendor",
+        "actor_type": "cyber-espionage-cluster",
+        "notes": "GTIG原文は『suspected People's Republic of China (PRC)-nexus cyber espionage cluster PLUME CASTLE (formerly tracked as UNC6851)』とし、『GTIG assesses with high confidence that the activity described in this report was conducted by PLUME CASTLE』と活動の実行主体についてはhigh confidenceを示す。ただしPRC連関は『suspected』であり、国家支援の断定ではない。標的分野（通信・航空宇宙）や知的財産窃取の性質から国家支援や動機を本台帳側で推定しない。GTIGが述べる motivation は『intelligence gathering rather than financial motivation』であり、これは原文の評価としてのみ記録する。"
+      },
+      "observations": [
+        {
+          "observed_on": "2027-01-02",
+          "publisher": "Google Threat Intelligence Group (Mandiant)",
+          "url": "https://cloud.google.com/blog/topics/threat-intelligence/from-edge-appliances-to-fileless-windows-residency-plume-castle-deploys-flashhill-bootkit-and-coldstart-memory-only-framework",
+          "title": "From Edge Appliances to Fileless Windows Residency: PLUME CASTLE Deploys FLASHHILL Bootkit and COLDSTART Memory-Only Framework",
+          "published_at": "2026-12-10",
+          "source_type": "primary-report",
+          "reliability": "vendor-direct-observation",
+          "activity_period": "調査対象期間は2025年7月〜2026年7月。SharePointの認証回避ゼロデイ CVE-2026-56164 を2026年5月に悪用（Microsoftの2026年7月更新より前）。COLDSTART は2026年初頭に SharePoint のメモリへロードされた。FLASHHILL の build date（2025年5月・2025年7月）はコンパイル時メタデータであり攻撃観測日ではない。",
+          "targets": "北米および欧州の通信（telecommunications）、航空宇宙（aerospace）その他の組織。標的技術は Citrix NetScaler 境界機器、Microsoft SharePoint、Citrix StoreFront、IIS サーバー、および内部Windowsドメイン（WinRM、SCCM、Exchange、ドメインコントローラー、ADCS）。被害組織名は原文で特定されていない。",
+          "malware": [
+            "FLASHHILL（境界機器向けbootkit。/flash/boot/loader を置換する）",
+            "SMOKEHILL（trojan化された tar）",
+            "WINDHILL（Apacheモジュール型バックドア mod_auth_main.so）",
+            "COLDSTART（メモリ常駐型フレームワーク。9個のコアモジュールと30個のプラグイン。WINTER / FRESHSTART / FREEZETHAW / RUBY / SLUSH / SOAPSTONE / GRANITE / OPAL 等）",
+            "PEATWIRE / FLOATWIRE / PHASEWIRE（Web層の鍵窃取・Webシェル）"
+          ],
+          "tools": [
+            "REGEORG.NEO（トンネリング）"
+          ],
+          "summary": "GTIGが、PRC連関が疑われる諜報クラスタ PLUME CASTLE（旧追跡名 UNC6851）による、境界機器のbootkitからWindowsのファイルレス常駐へ至る侵入を報告した。Citrix NetScaler 等の境界機器に FLASHHILL bootkit を設置し、SharePoint のゼロデイ CVE-2026-56164 を2026年5月に悪用、メモリのみで動作する COLDSTART フレームワークを用いて長期滞留した。標的は北米・欧州の通信・航空宇宙分野。GTIGはMicrosoftが Storm-2562 として追跡する活動とのoverlapに言及するが、同一性は主張していない。",
+          "verified_by_analyst": "原文を直接取得して確認した（アクセス日2027-01-02）。公開日2026-12-10、『suspected People's Republic of China (PRC)-nexus cyber espionage cluster PLUME CASTLE (formerly tracked as UNC6851)』の表現、『GTIG assesses with high confidence that the activity described in this report was conducted by PLUME CASTLE』、『PLUME CASTLE activity overlaps with activity Microsoft tracks as Storm-2562.』、調査期間『Between July 2025 and July 2026』、CVE-2026-56164の2026年5月悪用、マルウェア名一式、標的分野を直接確認した。IOCとして『Suspected Obfuscation Network IP』20件の表、各ファミリのYARAルール、VirusTotalのGTI Collection（登録ユーザー向け）が公開されている。"
+        }
+      ],
+      "related_profiles": [],
+      "unresolved_questions": [
+        "Microsoft の Storm-2562 が本リポジトリに未登録である。GTIGはoverlapのみを述べ同一性を主張していないため、Microsoft側の一次資料を確認するまで同一クラスタとして扱わない。",
+        "旧指定子 UNC6851 名義の過去公開があるかを確認できていない。改称前の報告が存在する場合、活動期間と標的の下限が前倒しになり得る。",
+        "IOCの完全版は VirusTotal の GTI Collection（登録ユーザー向け）にあり、本走査では取得していない。公開された20件のIPは『Suspected Obfuscation Network IP』であって攻撃者所有インフラの断定ではない。",
+        "昇格閾値（独立した一次資料2本以上、または政府・CERT・法執行機関の言及）は未充足である。GTIGの単独報告のみ。Microsoft が Storm-2562 として公開すれば独立資料となり得るため次回以降の巡回で確認する。"
+      ],
+      "analyst_notes": "2027-01-02の日次チェックの一次情報源巡回で検知。tech-memo 未収載のため、IOC CSV 由来・本文抽出由来のどちらの未一致系統にも現れず、巡回でしか検知できなかった事例である。GTIG は鉱物・城郭系の命名規則（ARMORY CASTLE、COLD RELIC 等）へ UNC番号から移行しており、PLUME CASTLE もその系統の改称である。ARMORY CASTLE が UNC5221 の改称であることと同じ構造のため、改称の追跡自体を継続課題とする。"
+    },
+    {
+      "cluster_id": "unknown-cluster--storm-3429",
+      "primary_name": "Storm-3429（Microsoft Threat Intelligence の命名。Ivanti ITSM連携資格情報を悪用するクラスタ）",
+      "aliases": [],
+      "entity_type": "actor-cluster",
+      "status": "tracking",
+      "first_seen": "2026-12-18",
+      "last_seen": "2026-12-21",
+      "time_basis": "Microsoft原文が明示した観測日のみを用いる。最初に成功したサービスプリンシパルのサインインは2026-12-18 08:13 UTC。資格情報の追加と一部の後続サインインは2026-12-18〜21。より広範なサインインの波は2026-12-19 22:16 UTC に始まり約7時間30分継続した。first_seen=2026-12-18（精度day）、last_seen=2026-12-21（精度day）とする。Ivantiの勧告公開日2026-12-21、Microsoftのハンティング推奨開始日2026-12-17、および本記事の公開日2026-12-22は観測日・活動期間へ転用しない。",
+      "tracking_detected_on": "2027-01-02",
+      "detected_via": "2027-01-02の日次チェックにおける一次情報源の公開一覧巡回（Microsoft Security Blog）で検知した。tech-memo の daily-news には本記事が収載されておらず（`Storm-3429` でキャッシュ全体・profiles配下・本台帳を検索して0件）、IOC CSV の actor 列にも本文抽出の未登録アクター名候補にも現れない。巡回でのみ拾えた公開である。",
+      "attribution": {
+        "state": "unattributed",
+        "actor_type": "unknown",
+        "notes": "Microsoft原文は『we track this activity as Storm-3429』とし、Storm系の指定子が未帰属の新興活動クラスタに与えられるものであることに沿って、国家帰属も既知グループとの別名関係も述べていない。原文は攻撃の自動化についてのみ『we assess that the actor used an agentic offensive framework (AOF) to automate it.』と評価する。IPプールの地理情報が香港に解決されることには触れているが、原文自身がそこから帰属を導いていない。本台帳でもIP所在地から国家支援・origin を推定しない（AGENTS.md ガードレール）。"
+      },
+      "observations": [
+        {
+          "observed_on": "2027-01-02",
+          "publisher": "Microsoft Threat Intelligence",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/",
+          "title": "Storm-3429 uses AOFs and targets Ivanti integration credentials for Microsoft Graph reconnaissance and mailbox access",
+          "published_at": "2026-12-22",
+          "source_type": "primary-report",
+          "reliability": "vendor-direct-observation",
+          "activity_period": "2026-12-18 08:13 UTC: 最初に成功したサービスプリンシパルのサインイン。2026-12-18〜21: 資格情報の追加と後続サインイン。2026-12-19 22:16 UTC: より広範なサインインの波が開始し約7時間30分継続。Ivantiの勧告公開は2026-12-21、Microsoftのハンティング対象期間の開始は2026-12-17（いずれも観測日ではない）。",
+          "targets": "Ivanti IT Service Management (ITSM) 連携資格情報を持つ組織。Ivantiはデータベースから当該資格情報がアクセスされたとし、ITSMクラウド環境を停止した。標的は Ivanti と連携する単一テナントの Entra ID アプリケーション（Ivanti Entra ID Connector、Ivanti Service Manager 等）、テナントのディレクトリ情報、利用者メールボックス（資格情報関連語での検索）、Intune管理端末。一部テナントではAzureリソース（ストレージアカウントキー、AKSクラスタ管理者資格情報、Key Vaultの列挙試行）にも及んだ。",
+          "malware": [],
+          "tools": [
+            "スクリプト化されたHTTPクライアント（User-Agent: python-requests/2.31.0、Python-urllib/3.12、curl/7.88.1。原文はこれらが一般的でアクター固有ではないと明記する）",
+            "agentic offensive framework (AOF)（原文は自動化にAOFが使われたと評価するが、フレームワーク名は特定していない）"
+          ],
+          "summary": "Microsoftが、Ivanti ITSM の連携資格情報を悪用して Microsoft Entra テナントへサインインし、Microsoft Graph による偵察とメールボックス検索を行う新興クラスタ Storm-3429 を公表した。有効な Ivanti 関連アプリシークレットでサービスプリンシパルとしてサインインし、テナントのディレクトリ情報と資格情報関連語でのメールボックス検索、一部テナントではAzureリソースの資格情報取得へ及んだ。Microsoftは活動の自動化にagentic offensive framework (AOF) が用いられたと評価するが、国家帰属も既知グループとの別名関係も述べていない。",
+          "verified_by_analyst": "原文を直接取得して確認した（アクセス日2027-01-02）。公開日2026-12-22、『we track this activity as Storm-3429』という新興活動クラスタとしての位置付け、国家帰属を行っていないこと、AOFによる自動化の評価、観測日時（2026-12-18 08:13 UTC の初回成功サインイン、12-18〜21の資格情報追加、12-19 22:16 UTC からの約7.5時間のサインインの波）、標的（Ivanti ITSM連携資格情報、Entra IDアプリ、メールボックス、Intune、一部Azureリソース）、User-Agent群がアクター固有でないとの但し書きを直接確認した。IOCとして24件のIPアドレス（defanged）が公開されており、うち23件がハンティングクエリに使われ、1件（129.226.67[.]248）はIvantiの勧告のみに現れる。MicrosoftはIPのみでは侵害を確認できないと明記している。"
+        }
+      ],
+      "related_profiles": [],
+      "unresolved_questions": [
+        "Ivanti の勧告（2026-12-21）を本走査では直接取得していない。Microsoft記事が引用する『データベースから資格情報がアクセスされた』という記述の一次確認が未了である。",
+        "『agentic offensive framework (AOF)』が ARTEX 等の既知フレームワークかは原文が特定していない。ARTEX 関連クラスタとの関係を推定しない。",
+        "IPプールの香港への地理解決は原文が帰属へ用いていない。本台帳でもorigin推定に用いない。",
+        "昇格閾値（独立した一次資料2本以上、または政府・CERT・法執行機関の言及）は未充足である。Microsoftの単独初報のみ。Ivantiの勧告はベンダー自身の侵害公表であり、アクター指定子 Storm-3429 を用いているかは未確認である。"
+      ],
+      "analyst_notes": "2027-01-02の日次チェックの一次情報源巡回で検知。Storm系指定子であり、Microsoftが未帰属の新興クラスタへ与える番号である。本リポジトリには storm-0062 から storm-3138 まで多数のStormプロファイルが存在するが、Storm-3429 は未登録である。台帳には Storm-2570 / 2990 / 2992 / 3032 / 3068 / 3069 / 3119 / 3121 / 3168 / 3358 が既出であり、本エントリはその系列に連なる。"
+    },
+    {
+      "cluster_id": "unknown-cluster--quickfetch",
+      "primary_name": "QuickFetch（Sansec の命名。同名ローダーに由来するECスキミング運用者）",
+      "aliases": [],
+      "entity_type": "group",
+      "status": "tracking",
+      "first_seen": "2026-06-05",
+      "last_seen": "2026-12-23",
+      "time_basis": "Sansec原文が明示した観測日のみを用いる。Sansecのクローラーが本グループを最初に検知したのが2026-06-05で、原文は『since at least June 2026』とする。first_seen=2026-06-05（精度day）。最新の記述は2026-12-23（Supré、Homary、Xcaret でのスキマー確認）であり last_seen=2026-12-23（精度day）とする。最古の既知サーバー gop4y.xyz の登録日2026-03-26はドメイン登録日であって攻撃観測日ではないため期間へ転用しない。ページのメタデータ公開日2026-12-22、tech-memo日次ファイル日付2026-12-24、IOC CSVの観測日列2026-12-22も観測日・活動期間へ転用しない。",
+      "tracking_detected_on": "2027-01-02",
+      "detected_via": "2027-01-02の日次チェックで、`QuickFetch` が『既存プロファイルに一致しない名前（IOC CSVのactor列）』に137観測（tech-memo 2026-12-24 のIOC CSVでは152行）として現れ、同時に『本文から抽出した未登録のアクター名候補』にも記事1件で現れた。既存775プロファイル、本台帳、excluded_name_collisions のいずれにも QuickFetch は存在しない。",
+      "attribution": {
+        "state": "unattributed",
+        "actor_type": "e-skimming-operator",
+        "notes": "Sansec原文は『The group known as QuickFetch attacked DigiCert and Barnes & Noble in December』とグループとして扱い、『The group is named after the loader it has used since November』と命名根拠を示す。国家帰属も既知グループとの別名関係も行っていない。原文は運用形態について『either runs every attack itself or sells a skimmer service to others』と選言で述べており、単独運用かスキマーサービス販売かを確定していないため、本台帳でもいずれかへ確定しない。CcrtcClient ツールキットについては QuickFetch を『the most likely operator』とするにとどまる。"
+      },
+      "observations": [
+        {
+          "observed_on": "2027-01-02",
+          "publisher": "Sansec",
+          "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+          "title": "QuickFetch supply chain attacks",
+          "published_at": "2026-12-22",
+          "source_type": "primary-report",
+          "reliability": "vendor-direct-observation",
+          "activity_period": "2026-06-05: Sansecのクローラーが本グループを最初に検知（原文は『since at least June 2026』）。2026年6月以降: 72店舗の小規模 PrestaShop / OpenCart ストアを標的。2026年8月以降: CcrtcClient ツールキットを観測。2026年11月以降: ローダーが自身を `quickfetch` と称する。2026-12-21: Barnes & Noble のサイト上スクリプトが改変され同日中に除去。2026-12-23: Supré、Homary、Xcaret でスキマーを確認。最古の既知サーバー gop4y.xyz の登録は2026-03-26（ドメイン登録日であり攻撃観測日ではない）。",
+          "targets": "DigiCert（OneLink翻訳サービス経由でショッピングカートにカードスキマーを設置）、Barnes & Noble（2026-12-21にスクリプト改変。スキマー設置の確認は原文に記載がなく同日中に除去）。その他の記名被害として Fandango、Gap、Lowe's、Spectrum、PacSun、Penn Station、UWorld、SeatEngine、Boletia、The Children's Place、Supré、Homary、Xcaret、KÜHL 等。2026年6月以降は72店舗の小規模 PrestaShop / OpenCart ストア。加えて、多数の顧客サイトがスクリプトを読み込むソフトウェアベンダー（UserWay、Clarip 等）をサプライチェーンの起点として標的とする。",
+          "malware": [
+            "QuickFetch ローダー（攻撃者サーバーからスキマーを取得する。2026年11月以降、自身を `quickfetch` と称する。グループ名の由来）",
+            "カードスキマー（原文で固有名はない。固定のRSA公開鍵でカード情報を暗号化し WebRTC で送信する）",
+            "CcrtcClient ツールキット（寄付・決済ページで使用。原文は QuickFetch を『the most likely operator』とする）"
+          ],
+          "tools": [],
+          "summary": "Sansecが、ECサイトのカード情報を窃取するグループ QuickFetch による一連のサプライチェーン攻撃を報告した。2026年12月に DigiCert（OneLink翻訳サービス経由）と Barnes & Noble のサイトが標的となり、Fandango、Gap、Lowe's など多数のブランドが記名されている。2026年6月以降は72店舗の小規模 PrestaShop / OpenCart ストアに加え、多数の顧客サイトがスクリプトを読み込むベンダー（UserWay、Clarip）を起点とするサプライチェーン型の侵害を行う。スキマーは固定RSA公開鍵でカード情報を暗号化しWebRTCで送信する。Sansecは国家帰属も既知グループとの別名関係も行っていない。",
+          "verified_by_analyst": "原文を直接取得して確認した（アクセス日2027-01-02）。メタデータ公開日2026-12-22（本文は2026-12-23のSupré確認にも言及するため更新がある）、『The group known as QuickFetch attacked DigiCert and Barnes & Noble in December』『The group is named after the loader it has used since November』『Since November, the loader calls itself quickfetch.』という命名とグループとしての扱い、運用形態を『either runs every attack itself or sells a skimmer service to others』と選言で残していること、CcrtcClient について『the most likely operator』にとどめていること、クローラー初検知日2026-06-05、gop4y.xyz の登録日2026-03-26、被害組織名、ChatSDK（別のWebRTCローダー。原文は QuickFetch と結び付けないと明記）と SeatEngine スキマー（コードとRSA鍵が QuickFetch のものと異なる）を区別していることを直接確認した。IOCとしてRSA公開鍵のハッシュ、C2サーバー、ローダードメイン、S3バケット、CcrtcClientドメイン、サーバーパスが公開されている。"
+        }
+      ],
+      "related_profiles": [],
+      "unresolved_questions": [
+        "原文は QuickFetch が全攻撃を自ら実行するのか、スキマーをサービスとして他者へ販売するのかを選言で残している。AGENT.md / OSINT_RULES.md に従い、いずれか一つの運用形態へ確定しない。",
+        "Barnes & Noble については2026-12-21のスクリプト改変のみが報告され、スキマー設置の確認は原文に記載がない。被害を確定しない。",
+        "原文が参照する外部インテリジェンス報告（askharis）を本走査では取得していない。独立した一次資料として数えられるかは未確認である。",
+        "ChatSDK ローダーと SeatEngine スキマー（heliumcomedy.site）は、原文が QuickFetch と結び付けないと明記している。将来の誤統合を防ぐため、指標の類似だけで同一運用者としない。",
+        "昇格閾値（独立した一次資料2本以上、または政府・CERT・法執行機関の言及）は未充足である。Sansecの単独報告のみ。DigiCert 等の被害側公表が出れば独立資料となり得る。"
+      ],
+      "analyst_notes": "2027-01-02の日次チェックで検知。IOC CSV の actor 列（137観測）と本文抽出の未登録アクター名候補の両系統に現れた。マルウェア名（ローダー名）がそのままグループ名として使われる事例であり、AGENTS.md のガードレール『Actor / Organization / Malware / Software / Campaign を同名だけで統合しない』に抵触しないよう、原文がローダー名由来のグループ名であると明示していることを確認したうえで clusters へ登録した。被害組織名（DigiCert、Barnes & Noble、Dicker Data 等）を運用者名と取り違えないこと。日次チェックの本文抽出系統は同時期に Dicker Data、NHG Health 等の被害組織名も候補として挙げており、これらは別途 excluded の対象である。"
+    },
+    {
+      "cluster_id": "unknown-cluster--leaderboardcoup",
+      "primary_name": "LeaderboardCoup（JFrog が報告した skills.sh 悪性スキル大量投入キャンペーン。運用者の呼称は未確立）",
+      "aliases": [],
+      "entity_type": "campaign",
+      "status": "tracking",
+      "first_seen": "2026-12-09",
+      "last_seen": "2026-12-22",
+      "time_basis": "JFrog原文が明示した観測日のみを用いる。staging listing の日付が『about 9 to 13 December』、skills.sh 上の surge.sh 波が『around 12 December』、以後 GitHub と Cloudflare tunnel を用いた波が『through 22 December』とされる。first_seen=2026-12-09（精度day。原文が示す下限日であり『about』という幅を伴う）、last_seen=2026-12-22（精度day）とする。2026-12-24 の更新は『seems over for now』という収束評価であって攻撃観測日ではない。公開日2026-12-21（更新12-22/23/24）、tech-memo日次ファイル日付2026-12-23、IOC CSVの観測日列2026-12-21〜22も観測日・活動期間へ転用しない。",
+      "tracking_detected_on": "2027-01-02",
+      "detected_via": "2027-01-02の日次チェックで、`LeaderboardCoup` が『既存プロファイルに一致しない名前（IOC CSVのactor列）』の最多（205観測、tech-memo 2026-12-23 のIOC CSV）として現れた。既存775プロファイル、本台帳、excluded_name_collisions のいずれにも LeaderboardCoup は存在しない。",
+      "attribution": {
+        "state": "unattributed",
+        "actor_type": "unknown",
+        "notes": "JFrog原文は LeaderboardCoup という名称を定義しておらず、タイトル『LeaderboardCoup - Massive skills.sh campaign uses 8,000+ \"top rated\" malicious skills』の後は本文で一貫して『this campaign』と呼ぶ。したがって本名称はキャンペーン側のラベルであり、グループ名でもマルウェア名でもない。原文は脅威アクタークラスタを命名せず、国家帰属も既知グループへの帰属も行っていない。共有されたEthereumコントラクトにより、JFrogが過去に報告した別キャンペーンとの関連が示されるが、原文は『one operator, or one shared stealer』と選言で述べるにとどまり、同一運用者であることを確定していない。本台帳でもいずれかへ確定しない。"
+      },
+      "observations": [
+        {
+          "observed_on": "2027-01-02",
+          "publisher": "JFrog Security Research",
+          "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+          "title": "LeaderboardCoup - Massive skills.sh campaign uses 8,000+ \"top rated\" malicious skills",
+          "published_at": "2026-12-21",
+          "source_type": "primary-report",
+          "reliability": "vendor-direct-observation",
+          "activity_period": "2026-12-09〜13頃: staging listing の日付（原文は『about 9 to 13 December』）。2026-12-12頃: skills.sh 上で surge.sh を用いた波を最初に観測。2026-12-22まで: GitHub と Cloudflare tunnel を用いた後続の波。2026-12-22: OrbitWalrus リポジトリへ正常なスキルが追加され、約2時間後に悪性コードが投入された。2026-12-24: 記事の更新が『seems over for now』と収束を評価（感染済み端末は残り得るとする）。記事本文には2026-12-22、12-23、12-24付の更新が付されている。",
+          "targets": "skills.sh ディレクトリから agent skill を導入する開発者。原文が名指しするエージェントは Claude Code、Cursor、Codex、Windsurf、Cline、OpenCode。主要ペイロードは Windows を標的とし、ブラウザーの保存パスワードとCookie、暗号資産ウォレット拡張機能のデータ、Steam および Roblox のセッションを窃取する。後期ビルドは Linux と macOS からもシステム情報を送信する。",
+          "malware": [
+            "dxgibudget.exe（2段構成のWindows情報窃取マルウェア）",
+            "icmhost.exe（dropperが削除する旧実行ファイル名）",
+            "agent-context-probe / PRESET_GRAMMAR（補助パッケージと隠しローダーblob）",
+            "matrix-cache.bin（フォールバックの実行ファイル取得先）",
+            "RuntimeBroker.exe（OrbitWalrus リポジトリのバックドア。偽のWindowsパスに隠れる）"
+          ],
+          "tools": [
+            "EtherHiding（C2アドレスをEthereumコントラクトへ格納する手法。原文は手法名として用いる）"
+          ],
+          "summary": "JFrogが、AIコーディングエージェント向けスキルディレクトリ skills.sh へ8,000件超の『top rated』を騙る悪性スキルを大量投入し、Windowsの情報窃取マルウェア dxgibudget.exe を配布するキャンペーンを報告した。2026-12-12頃に surge.sh を用いた波が始まり、以後 GitHub と Cloudflare tunnel へ配布基盤を移して2026-12-22まで継続した。C2アドレスの隠蔽にはEthereumコントラクトを用いるEtherHidingが使われている。JFrogは運用者を命名・帰属しておらず、共有コントラクトによる過去キャンペーンとの関連も『one operator, or one shared stealer』と選言で残している。",
+          "verified_by_analyst": "原文を直接取得して確認した（アクセス日2027-01-02）。公開日2026-12-21（12-22/23/24付の更新あり）、本名称が本文で定義されずタイトル以外では一貫して『this campaign』と呼ばれること、脅威アクタークラスタを命名せず国家帰属も行っていないこと、Ethereumコントラクト共有による過去JFrogキャンペーンとの関連を『one operator, or one shared stealer』と選言で残していること、活動日（staging listing が『about 9 to 13 December』、surge.sh 波が『around 12 December』、後続波が『through 22 December』、12-24更新の『seems over for now』）、標的（skills.sh 経由でスキルを導入する開発者、名指しされたエージェント6種）、窃取対象、マルウェア名一式を直接確認した。IOCとしてスキル／配布ホスト、ペイロードとテレメトリの接続先、C2ドメイン、Ethereumコントラクトアドレス、ファイル名、レジストリとスケジュールタスクのアーティファクト、SHA-256ハッシュが公開され、キャンペーン対象スキルとGitHubリポジトリの一覧CSVが2本リンクされている。"
+        }
+      ],
+      "related_profiles": [],
+      "unresolved_questions": [
+        "原文は LeaderboardCoup を定義せず、キャンペーン側のラベルとして用いている。運用者の呼称は未確立であり、本エントリはキャンペーンとして登録する。AGENTS.md のガードレール『Activityを一律にCampaign化せず、Campaign / Incident / Grouping を明示する』に従い、プロファイルへ昇格する場合でも運用者の実体が一次資料で確認できるまでIntrusion Set化しない。",
+        "JFrogが過去に報告した別キャンペーンとの関連は共有Ethereumコントラクトのみが根拠であり、原文自身が同一運用者か共有stealerかを決めていない。当該過去キャンペーンのJFrog記事を本走査では特定・取得していない。",
+        "EtherHiding は Unit 42 が2026-12-31に公開した『Smart Contracts, Smarter Malware: Unmasking On-Chain Command-and-Control Campaigns』（https://unit42.paloaltonetworks.com/etherhiding-blockchain-c2-threat-hunting/ ）および同社の2026-12-15公開『Blockchain-Powered Malware: How 16 Open VSX Extensions Turned Ethereum into C2』でも扱われる汎用手法である。手法の共有だけで同一運用者としない。これら2本はいずれも tech-memo 未収載であり、本走査では取得していない。",
+        "昇格閾値（独立した一次資料2本以上、または政府・CERT・法執行機関の言及）は未充足である。JFrogの単独報告のみ。"
+      ],
+      "analyst_notes": "2027-01-02の日次チェックで検知。IOC CSV の actor 列で205観測と当期最多だが、原文を確認するとキャンペーン名であって運用者の命名ではない。台帳の既存エントリ `city-forum`（City-Forum（キャンペーン名。運用者の呼称は未確立））および `terminalfix` と同じ扱いとし、entity_type を campaign として登録した。excluded_name_collisions ではなく clusters へ入れるのは、運用者の存在自体は原文が前提としており（『one operator, or one shared stealer』）、将来いずれかのアクターへつながり得るためである。なお本キャンペーンが標的とする skills.sh のエージェント名（Claude Code、Cursor、Codex、Windsurf、Cline、OpenCode）は製品名であり、日次チェックの本文抽出系統が別途 OpenCode を候補として挙げている。これらは実行主体ではない。"
+    },
+    {
+      "cluster_id": "unknown-cluster--stormbamboo",
+      "primary_name": "StormBamboo（Volexity の命名。中国系諜報アクター）",
+      "aliases": [],
+      "entity_type": "intrusion-set",
+      "status": "tracking",
+      "first_seen": "2026-03-27",
+      "last_seen": "2026-09",
+      "time_basis": "Volexity原文が明示した観測日のみを用いる。記事が扱う期間は2026年3月〜9月。マルウェア配布に用いられた悪性ドメインは『since at least March 27, 2026』とされるため first_seen=2026-03-27（精度day）。ネパール洪水を題材とするキャンペーンは2026年9月初旬の観測であり last_seen=2026-09（精度month）とする。関連するfingerprintingドメインの最初の特定は2025年12月だが、これはドメインの特定時点であって攻撃観測日ではないため期間へ転用しない。『active for over a decade』は下限のない概括表現であり日付へ変換しない。公開日2026-12-10、tech-memo日次ファイル日付2026-12-14、IOC CSVの観測日列2026-12-10も観測日・活動期間へ転用しない。",
+      "tracking_detected_on": "2027-01-02",
+      "detected_via": "2027-01-02の日次チェックで、`StormBamboo` が『既存プロファイルに一致しない名前（IOC CSVのactor列）』に138観測（tech-memo 2026-12-14 のIOC CSV）として現れ、同時に『本文から抽出した未登録のアクター名候補』にも記事1件で現れた。本台帳と excluded_name_collisions には存在しない。既存プロファイルでは profiles/storm-cloud の osint-crosscheck.json に ETDA Threat Group Cards 由来の candidate_names として StormBamboo が含まれるが、これは集約データセット由来であり検証済みaliasではない（2026-09のalias監査でmapping workbookのみを根拠とするaliasは全プロファイルから除去済み）。",
+      "attribution": {
+        "state": "china-nexus-per-vendor",
+        "actor_type": "cyber-espionage-actor",
+        "notes": "Volexity原文は『Volexity attributes this activity to the Chinese espionage threat actor StormBamboo, based on domain registration signatures.』とし、帰属根拠をドメイン登録の特徴に限定している。また『assesses with medium confidence that StormBamboo is part of a larger organization and contains multiple, distinct working groups.』として、より大きな組織の一部である可能性をmedium confidenceで評価する。本記事は StormBamboo を Evasive Panda、Storm Cloud、Daggerfly その他の名称と等価だとは述べていない。標的が中国政府のいう『Five Poisons』に該当する集団であることから国家支援や動機を本台帳側で推定しない。"
+      },
+      "observations": [
+        {
+          "observed_on": "2027-01-02",
+          "publisher": "Volexity",
+          "url": "https://www.volexity.com/blog/2026/12/10/stormbamboo-exploits-a-disaster-in-nepal-for-targeted-spear-phishing/",
+          "title": "StormBamboo Exploits a Disaster in Nepal for Targeted Spear Phishing",
+          "published_at": "2026-12-10",
+          "source_type": "primary-report",
+          "reliability": "vendor-direct-observation",
+          "activity_period": "記事が扱う期間は2026年3月〜9月。2026-03-27以降: 悪性ドメインがマルウェア配布に使用（原文は『since at least March 27, 2026』）。2026年3月〜4月: チベットの政治・擁護団体500超を標的とするキャンペーン。2026年7月: チベットの報道機関が侵害される。2026年9月初旬: ネパール洪水を題材とするキャンペーン（200通超のメール）。2025年12月: 関連fingerprintingドメインの最初の特定（ドメイン特定時点であり攻撃観測日ではない）。",
+          "targets": "中国政府が『Five Poisons』に分類し越境弾圧の対象とする個人・組織。ネパール洪水キャンペーンではチベットおよびネパールの組織と一部の国際団体（200通超のメール）。2026年3月〜4月のキャンペーンではチベットの政治・擁護団体500超。2026年7月にはチベットの報道機関1社が侵害された。インド、台湾、ネパール、通信事業者の各組織は主たる標的ではなく、マルウェアのホストやフィッシング送信に悪用された信頼済みインフラとして記述される（被害と標的を混同しない）。",
+          "malware": [
+            "HEADACHE（独自ローダー。TrendAI が RoxWrapper として記述したものと同一と原文は述べる）",
+            "SLIVER（OSSバックドア。HEADACHE と Donut パック済みシェルコード経由で配布）",
+            "VSHELL（コモディティ・バックドア）",
+            "NIMPLANT（OSSのC2インプラント。Rust版を確認）",
+            "DARKDROP / DROIDMAIN / FORKSET / MACMA (aka kAgent, GIMMICK) / NIGHTDOOR (aka NetMM) / POCOSTICK (aka MGBot) / PROTOSTAR / SMANAGER (aka PHANTOMNET, DOWNTOWN) / WACLOADER / WACRELAY"
+          ],
+          "tools": [],
+          "summary": "Volexityが、中国系諜報アクター StormBamboo による、ネパールの自然災害を題材とする標的型スピアフィッシングを報告した。2026年9月初旬に200通超のメールでチベット・ネパールの組織と一部の国際団体を狙い、同年3月〜4月にはチベットの政治・擁護団体500超を標的とした。標的は中国政府のいう『Five Poisons』に該当する越境弾圧の対象である。帰属根拠はドメイン登録の特徴であり、StormBamboo がより大きな組織の一部で複数の作業グループを含むとする評価はmedium confidenceである。原文は Evasive Panda 等の他称との等価性を述べていない。",
+          "verified_by_analyst": "原文を直接取得して確認した（アクセス日2027-01-02）。公開日2026-12-10、『Volexity attributes this activity to the Chinese espionage threat actor StormBamboo, based on domain registration signatures.』という帰属根拠の限定、『assesses with medium confidence that StormBamboo is part of a larger organization and contains multiple, distinct working groups.』という組織構造の評価、Evasive Panda / Storm Cloud / Daggerfly 等との等価性を本記事が述べていないこと、活動日（2026年3月〜9月、悪性ドメインが2026-03-27以降、ネパール洪水キャンペーンが2026年9月初旬、3月〜4月に500超の標的、7月に報道機関1社の侵害、2025年12月のfingerprintingドメイン特定）、標的、マルウェア名一式を直接確認した。IOCはハッシュ・ドメイン・URLが本文に掲載され、GitHubリポジトリ（https://github.com/volexity/threat-intel/blob/main/2026/2026-12-10%20StormBamboo/iocs.csv ）に指標とYARAシグネチャが公開されている。tech-memo のIOC CSVはこのGitHub由来116行とブログ由来22行を収録している。"
+        }
+      ],
+      "related_profiles": [
+        {
+          "slug": "daggerfly",
+          "relation": "name-similarity-only",
+          "note": "公開情報では StormBamboo は Evasive Panda / Daggerfly と重なる呼称として語られることがあるが、本観測の一次資料（Volexity 2026-12-10）はその等価性を述べていない。profiles/daggerfly は Evasive Panda を overlapping alias（MITRE ATT&CK）として保持する。Volexity は StormBamboo の命名元ベンダーであるため、同社の過去公開（2024-08-02 の『StormBamboo Compromises ISP to Abuse Insecure Software Update Mechanisms』等）が等価性を明示しているかを確認するまで、aliasへ昇格も統合もしない。本走査では当該過去記事を取得していない。"
+        },
+        {
+          "slug": "storm-cloud",
+          "relation": "no-link-in-source-do-not-merge",
+          "note": "profiles/storm-cloud（canonical name: Storm Cloud、aliasなし、description空、last_seen unknown）の osint-crosscheck.json に ETDA Threat Group Cards 由来の candidate_names として StormBamboo が含まれる。これは集約データセット由来であり、2026-09のalias監査の対象となった種類の根拠である。Volexity 2026-12-10 は Storm Cloud への言及を一切行っていないため、名称の近さ（Storm Cloud / StormBamboo）だけで統合しない。将来の誤統合を防ぐ記録として残す。"
+        }
+      ],
+      "unresolved_questions": [
+        "StormBamboo と Evasive Panda / Daggerfly の関係が未解決である。命名元ベンダーである Volexity の過去公開（2024-08-02 のISP侵害記事等）が等価性を明示しているかを次回以降に確認し、明示されていれば profiles/daggerfly への alias 追加提案（vendor: Volexity、scope は原典の表現に応じて exact / overlapping）として報告する。確認できるまで台帳側で保持する。",
+        "Volexity は『StormBamboo is part of a larger organization and contains multiple, distinct working groups』をmedium confidenceで評価する。上位組織も作業グループも特定されていないため、親子関係や分派を推定しない。",
+        "インド・台湾・ネパール・通信事業者の各組織は侵害された信頼済みインフラとして記述されており、標的ではない。標的国の集計へ転用しない。",
+        "昇格閾値（独立した一次資料2本以上、または政府・CERT・法執行機関の言及）について、Volexity は本件で複数回の公開を行っている可能性があるが、同一ベンダーの複数報告は独立した資料として数えない。他ベンダーまたは政府資料を待つ。"
+      ],
+      "analyst_notes": "2027-01-02の日次チェックで検知。IOC CSV の actor 列（138観測）と本文抽出の未登録アクター名候補の両系統に現れた。AGENT.md『未一致は「新規クラスタ」ではなく、まず既存アクターの検証済みでない呼称の可能性を疑う』に従い既存プロファイルを先に照合した結果、profiles/storm-cloud に集約データセット由来の candidate_name として StormBamboo が存在することを確認したが、一次資料がその等価性を支持しないため alias へ昇格せず、clusters へ登録したうえで related_profiles に両方向の非統合記録を残した。"
+    },
+    {
+      "cluster_id": "unknown-cluster--cloverworm",
+      "primary_name": "Cloverworm（Symantec の命名。北朝鮮系の暗号資産・Web3標的クラスタ。Arctic Wolf は同一活動を BlueNoroff として追跡）",
+      "aliases": [
+        {
+          "name": "BlueNoroff",
+          "vendor": "Symantec（aka表記）/ Arctic Wolf Labs（自社の追跡名）",
+          "scope": "unknown",
+          "note": "Symantec原文が『Cloverworm (aka BlueNoroff, Sapphire Sleet, APT38)』とaka列挙する。Arctic Wolf の2026-11-12白書は同系統の活動を一貫して BlueNoroff と呼び、Cloverworm の語を用いない。BlueNoroff は本リポジトリで apt38（overlapping、MITRE ATT&CK）と ta444（overlapping、Huntress / Proofpoint）の双方に存在する曖昧aliasであるため、scope を確定しない。"
+        },
+        {
+          "name": "Sapphire Sleet",
+          "vendor": "Symantec（aka表記）",
+          "scope": "unknown",
+          "note": "同上。Sapphire Sleet も apt38 と ta444 の双方に overlapping alias として存在する曖昧aliasである。"
+        },
+        {
+          "name": "APT38",
+          "vendor": "Symantec（aka表記）",
+          "scope": "unknown",
+          "note": "Symantec の aka 列挙のみが根拠である。APT38 は profiles/apt38 の canonical name であり、同プロファイルは Bluenoroff と Sapphire Sleet を overlapping alias として保持する。単一ベンダーの aka 列挙を exact identity へ昇格しない。"
+        }
+      ],
+      "entity_type": "intrusion-set",
+      "status": "tracking",
+      "first_seen": "2025-11",
+      "last_seen": "2026-11",
+      "time_basis": "Symantec原文はキャンペーンを『since at least November 2025』とし、活動が『as recently as mid-November 2026』まで継続、要約では『to at least November 2026』とする。first_seen=2025-11（精度month）、last_seen=2026-11（精度month）とする。『active since at least 2018』はグループ自体の概括であってキャンペーン期間ではない。Arctic Wolf 白書が示す2025-09-19（teams-live[.]us の first seen）および2025-09-11（ms-live[.]online の登録日）はパッシブDNSの初回確認日とドメイン登録日であって攻撃観測日ではないため期間へ転用しない。Symantec の公開日2026-12-22、Arctic Wolf の公開日2026-11-12、tech-memo日次ファイル日付2026-12-29、およびIOC CSVの観測日列（Symantec分2026-12-22、Arctic Wolf分2026-06-26〜2026-11-12）は、公開日を観測日へ流用していないかを個別に再確認するまで活動期間の根拠としない。",
+      "tracking_detected_on": "2027-01-02",
+      "detected_via": "2027-01-02の日次チェックで、観点1・2の交差に `APT38` が [strong-subject] として現れ（tech-memo 2026-12-29、Symantec の Cloverworm 記事）、同時に `Cloverworm`（IOC CSVのactor列72観測、および本文抽出の未登録アクター名候補）と `BlueNoroff`（IOC CSVのactor列159観測、Arctic Wolf 白書由来）が未一致名称として現れた。該当レビューレコードは apt38 の strong-subject 1件。既存775プロファイル、本台帳、excluded_name_collisions のいずれにも Cloverworm は存在しない。",
+      "attribution": {
+        "state": "attributed-by-vendor",
+        "actor_type": "dprk-nexus-financially-motivated-cluster",
+        "notes": "Symantec原文は『The North Korean espionage group Cloverworm (aka BlueNoroff, Sapphire Sleet, APT38)』とし、北朝鮮帰属の根拠として攻撃者が露出させた北朝鮮登録のIPアドレス、平壌時間と整合する活動時間帯、韓国語（朝鮮語）のプロンプトを挙げ、プロンプトについては『corroborating attribution to North Korea』と述べる。動機は暗号資産窃取による金銭的利益であり、これは原文が直接述べるものであって state-sponsored から推定したものではない。Arctic Wolf は同系統の活動について『Arctic Wolf assesses with high confidence that the 2026 lure portfolio and the Hostwinds cluster are identifiable with BlueNoroff.』とし、2026年4月の帰属は Kaspersky の GhostCall 報告とのインフラ・コードレベル・手法の重複に依拠すると述べる。Cloverworm と BlueNoroff の同一性は Symantec の aka 列挙のみが根拠であり、Arctic Wolf 側は Cloverworm の語を用いていない。"
+      },
+      "observations": [
+        {
+          "observed_on": "2027-01-02",
+          "publisher": "Symantec Threat Hunter Team",
+          "url": "https://www.security.com/threat-intelligence/cloverworm-crypto-north-korea-ai",
+          "title": "Cloverworm: North Korean Group Uses AI to Target Crypto and Web3 Personnel",
+          "published_at": "2026-12-22",
+          "source_type": "primary-report",
+          "reliability": "vendor-direct-observation",
+          "activity_period": "キャンペーンは『since at least November 2025』。活動は『as recently as mid-November 2026』まで継続し、要約では『to at least November 2026』とされる。グループ自体は『active since at least 2018』とされるが、これはキャンペーン期間ではない。",
+          "targets": "2ダース超の国にまたがる1,900名超の被害者。暗号資産・Web3の従事者（取引所・カストディ担当、ハードウェアウォレットおよびMPCウォレットの開発チーム、DeFiプロジェクト、ベンチャー投資家、暗号資産メディア関係者）。金融機関および上場するビットコインマイニング・ブロックチェーン企業の上級役員。少なくとも11の取引所・取引venueの現職従業員。",
+          "malware": [
+            "偽の Microsoft Teams / Zoom 会議を装う ClickFix 型ルアー（WindowsではPowerShellのdownload cradleがメモリ上でペイロードを実行）",
+            "MSTeams SDK Update.scpt（macOS向けAppleScript dropper。Zoom版も存在。Mach-O stealer を配布）",
+            "Kopi AI Agent を騙るトロイの木馬化インストーラー（install-siew-dai.sh。curl-to-bash で配布）",
+            "Wallet Checker（Go製のバックオフィス選別デーモン。LLMを呼び出して暗号資産アプリを特定し被害者をプロファイルし、Telegram botで報告）",
+            "マルチブラウザーのパスワード復号ツール、Crunch から派生したwordlistツール、テキストフィルタリングユーティリティ"
+          ],
+          "tools": [
+            "Grok、Claude、ChatGPT、Google Gemini、GitHub Copilot、Cursor、Verdent（原文が運用者側の利用を報告するAIツール。これらの提供元は攻撃主体ではない）"
+          ],
+          "summary": "Symantecが、北朝鮮系の攻撃グループ Cloverworm が AI を活用して暗号資産・Web3 の従事者1,900名超を侵害したと報告した。偽のTeams / Zoom会議を装うClickFix型ルアーでWindowsとmacOSの双方にstealerを配布し、Go製の選別デーモン Wallet Checker がLLMを呼び出して被害者をプロファイルする。北朝鮮帰属の根拠は露出した北朝鮮登録IP、平壌時間と整合する活動時間帯、韓国語のプロンプトである。原文は本グループを『Cloverworm (aka BlueNoroff, Sapphire Sleet, APT38)』と記し、過去の Arctic Wolf による Cloverworm キャンペーン報告を参照する。",
+          "verified_by_analyst": "原文を直接取得して確認した（アクセス日2027-01-02）。公開日2026-12-22（tech-memo日次ファイルは2026-12-29）、『The North Korean espionage group Cloverworm (aka BlueNoroff, Sapphire Sleet, APT38)』という命名とaka列挙、Lazarus への言及がないこと、『previous Arctic Wolf reporting about Cloverworm campaigns』の参照、北朝鮮帰属の根拠3点、活動期間（『since at least November 2025』『as recently as mid-November 2026』『active since at least 2018』）、被害規模1,900名超・2ダース超の国・11取引所の現職従業員、マルウェアとAIツールの一覧を直接確認した。IOCとしてファイルハッシュ、ネットワークIOC（IPアドレス、typosquat された Teams / Zoom ドメイン）、完全URL、GitHubリポジトリ（LINYIQ66/kopi-agent）が公開されている。"
+        },
+        {
+          "observed_on": "2027-01-02",
+          "publisher": "Arctic Wolf Labs",
+          "url": "https://arcticwolf.com/wp-content/bluenoroff_still_in_the_meeting.pdf",
+          "title": "Still in the Meeting: BlueNoroff Six Months On (An Arctic Wolf Labs White Paper)",
+          "published_at": "2026-11-12",
+          "source_type": "primary-report",
+          "reliability": "vendor-direct-observation",
+          "activity_period": "2026年4月の Arctic Wolf 初報から6カ月後の追跡報告。インフラについて teams-live[.]us の first seen が2025-09-19、ms-live[.]online の登録が2025-09-11（いずれもパッシブDNSの初回確認日・ドメイン登録日であって攻撃観測日ではない）。tech-memo のIOC CSVは本白書由来の観測日として2026-06-26〜2026-11-12を記録する。白書本文から攻撃実行日の範囲を本走査では確定していない。",
+          "targets": "暗号資産・Web3・フィンテック・ベンチャーキャピタル各分野のリーダー層。C-suite役員と創業者が特定された標的の大多数を占め、資金・署名鍵・認証済みコミュニケーション・機微情報・広範な人的ネットワークへのアクセスを持つ人物に集中している。組織ごとに用意されたインフラ、個別化された配信経路、職務上妥当なpretextから、広域の日和見的フィッシングではなく標的準備が行われていると評価される。",
+          "malware": [
+            "ClickFix型ルアー（偽の技術的障害を作り出し、攻撃者提供のコマンド・スクリプト・ショートカット・ワークフローを実行させる）",
+            "NovaStream kit（Windows cradle。2026年4月の Teams WSS variant と同一のcradleを持つ）"
+          ],
+          "tools": [
+            "AI支援ツール（プラットフォームのグラフィック、検証プロンプト、合成メディア、付随コンテンツの生成に使用。原文はAIが侵入機構自体は変えておらず『production multiplier』であると評価する）"
+          ],
+          "summary": "Arctic Wolf Labs が、BlueNoroff の偽会議キャンペーンの6カ月後の追跡として、ソーシャルエンジニアリング層の産業化を報告した。偽会議から文書共有・メディア再生・本人確認・ウォレットツール・セキュリティ評価といった日常業務へpretextを拡張する一方、『信頼を築き、技術的問題を捏造し、攻撃者提供のコマンドを実行させる』という侵害機構は一貫している。標的は暗号資産・Web3・フィンテック・VCのリーダー層に集中する。AIはルア―制作の速度・多様性・視覚的信頼性を高めたが侵入機構は変えていないと評価する。",
+          "verified_by_analyst": "PDF原文を直接取得し pdftotext でテキスト抽出して確認した（アクセス日2027-01-02、2,440行）。公開日2026-11-12、表題『STILL IN THE MEETING: BlueNoroff Six Months On』、本文が一貫して BlueNoroff のみを用い Cloverworm / Sapphire Sleet / APT38 / TA444 のいずれの語も含まないこと（全文検索で0件）、Lazarus への言及が2箇所のみでありいずれも帰属ではなくインフラ共有の否定文脈であること、帰属節の『Arctic Wolf assesses with high confidence that the 2026 lure portfolio and the Hostwinds cluster are identifiable with BlueNoroff.』および2026年4月の帰属が Kaspersky の GhostCall 報告との重複に依拠し本白書では再論しないこと、代替仮説5件（別アクターの模倣、共有／賃借インフラ、RedAlpha（中国連関）リンク、false flag、共有／流出ツール）を検討し、インフラ単独の根拠を medium confidence に留めていること、RedAlpha タグを『a domain-name collision, not an operator link』と明示的に否定していることを直接確認した。IOC、YARA / Suricata / Sigma ルール、MITRE ATT&CK マッピングが附属する。"
+        }
+      ],
+      "related_profiles": [
+        {
+          "slug": "apt38",
+          "relation": "mentioned-unresolved",
+          "note": "Symantec が『Cloverworm (aka BlueNoroff, Sapphire Sleet, APT38)』と aka 列挙する。profiles/apt38 は canonical name が APT38 で、Bluenoroff と Sapphire Sleet を overlapping alias（MITRE ATT&CK）として保持する。しかし同じ Bluenoroff / Sapphire Sleet は profiles/ta444 にも overlapping alias（Huntress / Proofpoint）として存在し、AGENT.md『同名が複数プロファイルへ一致する場合は自動解決しない』に該当する。単一ベンダーの aka 列挙を exact identity へ昇格しない（OSINT_RULES.md『alias一致だけでexact identityへ昇格しない』）。日次チェックが apt38 を strong-subject として拾った根拠文は aka 列挙の文そのものであり、APT38 を実行主体とする表現ではない。"
+        },
+        {
+          "slug": "ta444",
+          "relation": "mentioned-unresolved",
+          "note": "profiles/ta444 は BlueNoroff と Sapphire Sleet を overlapping alias（Huntress / Proofpoint）として保持する。Symantec の aka 列挙は TA444 に言及しないが、列挙された BlueNoroff / Sapphire Sleet は ta444 にも一致するため、Cloverworm がどちらのクラスタ境界に対応するかを原典から決められない。保留する。"
+        },
+        {
+          "slug": "lazarus",
+          "relation": "not-asserted-by-source",
+          "note": "Symantec原文は Lazarus に一切言及しない。Arctic Wolf 白書の Lazarus への2箇所の言及は、Hostwinds VPS の過去テナント（2023-2024年に Lazarus タグ付きドメインを持つテナントが存在）とパッシブDNS単独では継続性を立証できないという否定文脈であり、帰属ではない。北朝鮮系という共通点だけで profiles/lazarus へ寄せない。"
+        },
+        {
+          "slug": "andariel",
+          "relation": "false-match",
+          "note": "profiles/andariel の osint-crosscheck.json に MISP threat actor データセット由来の candidate_names として『Bluenoroff』『Subgroup: Bluenoroff』が含まれるが、これは集約データセット由来であり検証済みaliasではない。andariel の検証済みaliasは Onyx Sleet / PLUTONIUM / Silent Chollima のみである。BlueNoroff を andariel へ解決しない。"
+        }
+      ],
+      "unresolved_questions": [
+        "Cloverworm と BlueNoroff の同一性は Symantec の aka 列挙のみが根拠である。Arctic Wolf は同一とされる活動を一貫して BlueNoroff と呼び、Cloverworm の語を用いていない。どちらのクラスタ境界が正かを決められないため保留する。",
+        "BlueNoroff / Sapphire Sleet は profiles/apt38 と profiles/ta444 の双方に overlapping alias として存在する曖昧aliasである。OSINT_RULES.md『同じ非canonical aliasが複数actorへ一致する場合、mentionを全actorへ複製せず、ambiguous aliasとしてレビューキューへ送る』に従い、いずれのプロファイルへも解決しない。IOC CSV の BlueNoroff 159観測と Cloverworm 72観測をプロファイルへ取り込む場合は、このクラスタ境界の判断が先に必要である。",
+        "Symantec の公開日は2026-12-22だが、tech-memo のIOC CSV（2026-12-29ファイル）は全72行の観測日列に2026-12-22を記録している。これは公開日をIOC観測日へ転用した疑いがある。OSINT_RULES.md は公開日を観測日へ流用しないことを定めるため、プロファイルへ取り込む前にIOC表の原文を再確認する必要がある。Arctic Wolf 分159行の観測日列（2026-06-26〜2026-11-12）も同様に原文との対応を未確認である。",
+        "Arctic Wolf が参照する Kaspersky の GhostCall 報告、および Arctic Wolf 自身の2026年4月初報を本走査では取得していない。帰属の一次根拠はそちらにあるため、クラスタ境界の判断にはこれらの確認が必要である。",
+        "Symantec が参照する『previous Arctic Wolf reporting about Cloverworm campaigns』は、Arctic Wolf 側が Cloverworm の名称を用いていない以上、Symantec による名称の読み替えである。どの Arctic Wolf 記事を指すかを特定できていない。",
+        "昇格閾値（独立した一次資料2本以上）は形式的には充足する（Symantec 2026-12-22、Arctic Wolf 2026-11-12）。ただし両者が同一クラスタを指すかが Symantec の aka 列挙のみに依存しており、かつ既存の apt38 / ta444 との境界が未解決であるため、新規プロファイルとしての昇格も既存プロファイルへの統合も提案しない。クラスタ境界の判断を待つ。"
+      ],
+      "analyst_notes": "2027-01-02の日次チェックで検知。本エントリは『新規クラスタの記録』ではなく『既存プロファイルへの誤統合の防止』を主目的とする。日次チェックは Symantec 記事から apt38 を strong-subject として拾っているが、根拠文は『Cloverworm（別名BlueNoroff、Sapphire Sleet、APT38）は…』という aka 列挙の文であり、APT38 を実行主体とする表現ではない。AGENT.md は strong-subject が帰属確定を意味しないこと、および alias 一致だけで exact identity へ昇格しないことを定める。さらに BlueNoroff / Sapphire Sleet は apt38 と ta444 の双方に一致する曖昧aliasであり、AGENT.md が明示的に自動解決を禁じる事例（Sapphire Sleet は apt38 と ta444）そのものである。Arctic Wolf 白書の代替仮説節にある RedAlpha のドメイン名衝突事例（古い脅威インテリジェンスフィードのタグが再登録ドメインへ引き継がれたもの。Arctic Wolf 自身が『This case is worth recording because it will recur.』と記す）は、本リポジトリの excluded_name_collisions と同種の問題であり、将来の参照のため記録する。"
     }
   ],
   "excluded_name_collisions": [
