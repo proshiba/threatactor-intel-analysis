@@ -13376,8 +13376,8 @@
       "entity_type": "ransomware-group",
       "status": "tracking",
       "first_seen": "2026-10",
-      "last_seen": "2026-11-21",
-      "time_basis": "ReversingLabs原文は本SSO vishingキャンペーンを「active since late October 2026」と記す。first_seenは当該下限月とし精度はmonthである。個別に日付が明示されたのはドメイン登録日（最古は2026-10-26、Henry Schein系は2026-11-08）とリークサイトの掲載日（初掲載2026-11-17、AutoZone 2026-11-19、Lucid Motors 2026-11-21）であり、last_seenは原文が明示した最後の掲載日2026-11-21を採る。ドメイン登録日とリークサイト掲載日は攻撃の実行観測日そのものではないため、activity_periodへ区別して記載する。公開日2026-11-23およびtech-memo日次ファイル日付2026-11-26は観測日・活動期間へ転用しない。",
+      "last_seen": "2026-12",
+      "time_basis": "ReversingLabs原文は本SSO vishingキャンペーンを「active since late October 2026」と記す。first_seenは当該下限月とし精度はmonthである。個別に日付が明示されたのはドメイン登録日（最古は2026-10-26、Henry Schein系は2026-11-08）とリークサイトの掲載日（初掲載2026-11-17、AutoZone 2026-11-19、Lucid Motors 2026-11-21）であり、last_seenは原文が明示した最後の掲載日2026-11-21を採る。ドメイン登録日とリークサイト掲載日は攻撃の実行観測日そのものではないため、activity_periodへ区別して記載する。公開日2026-11-23およびtech-memo日次ファイル日付2026-11-26は観測日・活動期間へ転用しない。 / 2027-01-02追記: HIBP（2026-12-30登録）がVail Resortsの侵害発生を2026年12月とするため、last_seen を 2026-12（精度month）へ更新した。HIBPの登録日およびtech-memo日次ファイル日付2027-01-01は観測日へ転用していない。",
       "tracking_detected_on": "2026-12-19",
       "detected_via": "2026-12-19の日次チェックで、観点1・2の交差に `Inception` (`inception`) が [structured-actor-field] / [strong-subject] として現れた。照合先 profiles/inception は MITRE ATT&CK G0100（2014年以降のCloud Atlas系サイバースパイ、主に露を標的）であり、本件の恐喝ブランドとは無関係の同名別エンティティである。IOC CSVのactor列および記事本文の双方で `Inception` が exact 一致したため自動照合が誤って espionage プロファイルへ寄せた。レビューキューのレコード daily-record--7aa1c35a5a38dd734b2f7ef4（ReversingLabs記事）と daily-record--d0396f003cf4668c6019753b（Microsoft記事）が該当する。",
       "attribution": {
@@ -13421,6 +13421,22 @@
           ],
           "summary": "**本観測はInceptionへの帰属を支持しない反証として記録する。** Microsoft原文は実行主体を一切命名しておらず、活動を名前のない「threat actors」に帰するのみである。原文は ARTEX が「has been used by multiple unrelated actors across campaigns」であるため、その使用は「does not by itself link the operation to any one campaign or threat actor」と明記し、さらに特定フレームワークへの帰属について「lower confidence」と述べる。Inception、ShinyHunters、Storm-0940、Storm-3358、VAPOR PANDA のいずれも原文に現れない。",
           "verified_by_analyst": "原文を直接取得して確認した（アクセス日2026-12-19）。公開日2026-12-14、実行主体の命名が存在しないこと、ARTEXが複数の無関係アクターに使用されるため単独では帰属根拠にならないとMicrosoft自身が明記していること、Inception/ShinyHunters/Storm-0940/Storm-3358/VAPOR PANDAのいずれも言及が無いこと、攻撃タイムライン（UTC）、被害範囲、IOCの提示を直接確認した。日次チェックが本記事から拾った `Inception` の一致は、tech-memo側の関連リンク欄（「[InceptionがARTEXを用いた攻撃活動を実施](https://github....」）に由来するものであり、Microsoft原文の主張ではない。"
+        },
+        {
+          "observed_on": "2027-01-02",
+          "publisher": "Have I Been Pwned (Troy Hunt)",
+          "url": "https://haveibeenpwned.com/Breach/Vail",
+          "title": "Vail Resorts (HIBP breach entry)",
+          "published_at": "2026-12-30",
+          "source_type": "aggregator-breach-index",
+          "reliability": "aggregator",
+          "activity_period": "HIBPは侵害の発生を2026年12月（精度month）、HIBPへの登録を2026-12-30とする。侵害の開始日・終了日は示されていない。HIBPへの登録日2026-12-30、tech-memo日次ファイル日付2027-01-01は観測日・活動期間へ転用しない。",
+          "targets": "Vail Resorts（米国を本拠とする世界大手のスキーリゾート運営企業）。影響は一意のメールアドレス8,900,000件。データ区分は12種（生年月日、メールアドレス、家族の氏名、性別、所得水準、職位、氏名、クレジットカード情報の一部、電話番号、住所、購買履歴、アンケート回答）。本文は pay rate と Epic Pass の購買にも触れるが、pay rate はデータ区分の一覧に含まれていない。",
+          "malware": [],
+          "tools": [],
+          "summary": "HIBPが、Vail Resorts から窃取されたデータを Inception 恐喝グループが自社リークサイトへ公開したとして、メールアドレス8,900,000件を索引へ登録した。HIBPはInceptionが事前にVail Resortsを標的として名指ししていたとも記す。",
+          "verified_by_analyst": "HIBPのエントリ原文を直接取得して確認した（アクセス日2027-01-02）。侵害発生2026年12月、HIBP登録日2026-12-30、『the Inception extortion group, which subsequently published the data on its leak site』という名指しとリークサイトでの公開、同グループがVail Resortsを標的として名指ししていたこと、8.9Mの一意メールアドレスと12のデータ区分を直接確認した。ただしHIBPが引用する出典はVail Resorts自身の公表ではなくVail Dailyの報道記事であり、アクター名の帰属は二次情報とリークサイトの自称に依拠する。HIBPが直接観測しているのはデータセットそのものであって攻撃活動ではない。Vail Resorts自身の公表は本走査では確認していない。",
+          "detected_via": "2027-01-02の日次チェックで、観点1・2の該当として `inception` が [context-only] で現れた（tech-memo 2027-01-01）。マッチ先 profiles/inception は MITRE ATT&CK G0100 の Inception / Cloud Atlas であり、本エントリの恐喝ブランドとは別クラスタである。当該レビューレコードは profiles/inception への名称衝突として不採用とし、観測は本クラスタへ記録する。"
         }
       ],
       "related_profiles": [
@@ -13440,7 +13456,8 @@
         "リークサイトに掲載された7社のうち、侵害を公表した組織は記事掲載時点で存在しない。被害組織の確定にはいずれかの一次確認（当該企業の開示、SEC 8-K、規制当局届出等）が必要である。",
         "lureドメインに名前が現れるだけのブランド（Nintendo、McDonald's、Starbucks、Anthropic、Tesla、Warner Bros. 等）を被害組織として扱わないこと。原文もブランドの騙りであって侵害の確認ではないと区別している。",
         "昇格閾値（独立した一次資料2本以上、または政府・CERT・法執行機関の言及）は未充足である。ReversingLabsの単独初報のみで、Microsoft記事は帰属を支持しない反証として記録した。",
-        "ARTEXを用いたサプライチェーン攻撃（Microsoft 2026-12-14）とInceptionの関係は、Microsoft原文が実行主体を命名していないため不明である。tech-memoの関連リンク欄の記載を帰属根拠にしない。"
+        "ARTEXを用いたサプライチェーン攻撃（Microsoft 2026-12-14）とInceptionの関係は、Microsoft原文が実行主体を命名していないため不明である。tech-memoの関連リンク欄の記載を帰属根拠にしない。",
+        "Vail Resorts 自身による侵害公表を確認できていない。HIBPが引用する出典は Vail Daily の報道であり、アクター名 Inception の帰属はリークサイトの自称と二次報道に依拠する。被害規模8.9Mと12のデータ区分はHIBPがデータセットを直接処理した結果だが、攻撃活動そのものの観測ではない。"
       ],
       "analyst_notes": "2026-12-19の日次チェックで検知。本エントリの主眼は2点ある。第1に、2026年11月に出現した恐喝ブランド Inception を未帰属クラスタとして記録すること。第2に、既存の profiles/inception（MITRE G0100 / Cloud Atlas）への誤照合を恒久的に記録し、将来の誤統合を防ぐことである。日次チェックはIOC CSVのactor列と記事本文の双方で `Inception` を exact 一致として espionage プロファイルへ寄せており、[strong-subject] の評価まで付与されたが、これは名称衝突であって帰属根拠ではない。あわせて、Microsoft 2026-12-14 原文が実行主体を一切命名せず、ARTEXの使用が単独では帰属根拠にならないと明記している事実を反証観測として保存した。RULES.mdの非交渉ガードレール（alias一致だけでexact identityへ昇格しない、unresolved / partially-supported の主張を追加根拠なしに確定値へ昇格しない）に従う。"
     },
